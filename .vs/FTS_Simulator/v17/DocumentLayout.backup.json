@@ -1,0 +1,543 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Station_de_test\\Github\\FTS_Simulator\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\instruments\\interconnectio_sim.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:instruments\\interconnectio_sim.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\viewmodels\\dutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:viewmodels\\dutviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\viewmodels\\dmmviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:viewmodels\\dmmviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\viewmodels\\dutviewmodel_devices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:viewmodels\\dutviewmodel_devices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\dutprofiles\\dutcommonrelaybank.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:dutprofiles\\dutcommonrelaybank.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\instsimulator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:instsimulator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\instruments\\keysight_e3644a.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:instruments\\keysight_e3644a.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\instruments\\tektronix_tbs1052b.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:instruments\\tektronix_tbs1052b.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\instruments\\fluke_8808a.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:instruments\\fluke_8808a.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\viewmodels\\interconnectioviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:viewmodels\\interconnectioviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\instruments\\keysight_34401a.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:instruments\\keysight_34401a.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\instruments\\keysight_33120a.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:instruments\\keysight_33120a.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\fts_simulator.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:fts_simulator.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\package.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:package.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\signalmap.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:signalmap.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\tappackage.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:tappackage.targets||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\simulationconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:simulationconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\instruments\\simulationsetup.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:instruments\\simulationsetup.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\45295768691f8390fbec6c7c6e738e6ef19358a6d26c1990f835aac52db50d35\\XamlReader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\models\\logentry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:models\\logentry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\dutprofiles\\dutcommunication.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:dutprofiles\\dutcommunication.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\7dcf6a7238e2ce00c227437ad494967e0dcaac83107f85adc8159adf25c9bf91\\Interop.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\2ffd1c19be79e05c111cba67f59d9697391c29636876d10db5800df3a2d6cfcf\\WaitHandle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\dutprofiles\\dutinstruments_only.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:dutprofiles\\dutinstruments_only.xml||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\views\\dutview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:views\\dutview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:viewmodels\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\viewmodels\\psuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:viewmodels\\psuviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\signalmaploader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:signalmaploader.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\views\\interconnectioview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:views\\interconnectioview.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|c:\\station_de_test\\github\\fts_simulator\\fts_simulator.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{E7A9F5F8-1DA0-788F-8081-D932DC4D5239}|FTS_Simulator.csproj|solutionrelative:fts_simulator.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 10,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cf577b8c-4134-11d2-83e5-00c04f9902c1}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{6324226f-61b6-4f28-92ee-18d4b5fe1e48}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DmmViewModel.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\DmmViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\DmmViewModel.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\DmmViewModel.cs",
+              "RelativeToolTip": "ViewModels\\DmmViewModel.cs",
+              "ViewState": "AgIAAHcAAAAAAAAAAAApwIkAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-29T14:43:53.014Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Tektronix_TBS1052B.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Tektronix_TBS1052B.xml",
+              "RelativeDocumentMoniker": "Instruments\\Tektronix_TBS1052B.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Tektronix_TBS1052B.xml",
+              "RelativeToolTip": "Instruments\\Tektronix_TBS1052B.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-29T00:54:19.497Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Keysight_E3644A.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Keysight_E3644A.xml",
+              "RelativeDocumentMoniker": "Instruments\\Keysight_E3644A.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Keysight_E3644A.xml",
+              "RelativeToolTip": "Instruments\\Keysight_E3644A.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-29T00:54:11.045Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Keysight_34401A.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Keysight_34401A.xml",
+              "RelativeDocumentMoniker": "Instruments\\Keysight_34401A.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Keysight_34401A.xml",
+              "RelativeToolTip": "Instruments\\Keysight_34401A.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-29T00:53:50.435Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Keysight_33120A.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Keysight_33120A.xml",
+              "RelativeDocumentMoniker": "Instruments\\Keysight_33120A.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Keysight_33120A.xml",
+              "RelativeToolTip": "Instruments\\Keysight_33120A.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-29T00:53:51.481Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Fluke_8808A.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Fluke_8808A.xml",
+              "RelativeDocumentMoniker": "Instruments\\Fluke_8808A.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\Fluke_8808A.xml",
+              "RelativeToolTip": "Instruments\\Fluke_8808A.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-29T00:52:14.437Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "InterconnectIO_Sim.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\InterconnectIO_Sim.xml",
+              "RelativeDocumentMoniker": "Instruments\\InterconnectIO_Sim.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\InterconnectIO_Sim.xml*",
+              "RelativeToolTip": "Instruments\\InterconnectIO_Sim.xml*",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-29T00:49:20.316Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "SimulationConfig.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\SimulationConfig.cs",
+              "RelativeDocumentMoniker": "SimulationConfig.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\SimulationConfig.cs",
+              "RelativeToolTip": "SimulationConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-28T00:13:59.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "XamlReader.cs",
+              "DocumentMoniker": "C:\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\45295768691f8390fbec6c7c6e738e6ef19358a6d26c1990f835aac52db50d35\\XamlReader.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\45295768691f8390fbec6c7c6e738e6ef19358a6d26c1990f835aac52db50d35\\XamlReader.cs",
+              "ToolTip": "C:\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\45295768691f8390fbec6c7c6e738e6ef19358a6d26c1990f835aac52db50d35\\XamlReader.cs [Read Only]",
+              "RelativeToolTip": "..\\..\\..\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\45295768691f8390fbec6c7c6e738e6ef19358a6d26c1990f835aac52db50d35\\XamlReader.cs [Read Only]",
+              "ViewState": "AgIAAHEBAAAAAAAAAAAwwIgBAAACAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-28T00:06:05.22Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "SimulationSetup.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\SimulationSetup.xml",
+              "RelativeDocumentMoniker": "Instruments\\SimulationSetup.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Instruments\\SimulationSetup.xml",
+              "RelativeToolTip": "Instruments\\SimulationSetup.xml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-27T23:53:57.944Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DutViewModel_Devices.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\DutViewModel_Devices.cs",
+              "RelativeDocumentMoniker": "ViewModels\\DutViewModel_Devices.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\DutViewModel_Devices.cs",
+              "RelativeToolTip": "ViewModels\\DutViewModel_Devices.cs",
+              "ViewState": "AgIAAOsDAAAAAAAAAADwvwoEAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-27T23:50:06.005Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "LogEntry.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Models\\LogEntry.cs",
+              "RelativeDocumentMoniker": "Models\\LogEntry.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Models\\LogEntry.cs",
+              "RelativeToolTip": "Models\\LogEntry.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-27T15:45:53.508Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DutCommonRelayBank.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\DutProfiles\\DutCommonRelayBank.xml",
+              "RelativeDocumentMoniker": "DutProfiles\\DutCommonRelayBank.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\DutProfiles\\DutCommonRelayBank.xml",
+              "RelativeToolTip": "DutProfiles\\DutCommonRelayBank.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-23T14:01:37.135Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "DutCommunication.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\DutProfiles\\DutCommunication.xml",
+              "RelativeDocumentMoniker": "DutProfiles\\DutCommunication.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\DutProfiles\\DutCommunication.xml",
+              "RelativeToolTip": "DutProfiles\\DutCommunication.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-23T13:45:29.611Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "WaitHandle.cs",
+              "DocumentMoniker": "C:\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\2ffd1c19be79e05c111cba67f59d9697391c29636876d10db5800df3a2d6cfcf\\WaitHandle.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\2ffd1c19be79e05c111cba67f59d9697391c29636876d10db5800df3a2d6cfcf\\WaitHandle.cs",
+              "ToolTip": "C:\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\2ffd1c19be79e05c111cba67f59d9697391c29636876d10db5800df3a2d6cfcf\\WaitHandle.cs [Read Only]",
+              "RelativeToolTip": "..\\..\\..\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\2ffd1c19be79e05c111cba67f59d9697391c29636876d10db5800df3a2d6cfcf\\WaitHandle.cs [Read Only]",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAqwIQAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-23T00:32:08.293Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Interop.cs",
+              "DocumentMoniker": "C:\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\7dcf6a7238e2ce00c227437ad494967e0dcaac83107f85adc8159adf25c9bf91\\Interop.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\7dcf6a7238e2ce00c227437ad494967e0dcaac83107f85adc8159adf25c9bf91\\Interop.cs",
+              "ToolTip": "C:\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\7dcf6a7238e2ce00c227437ad494967e0dcaac83107f85adc8159adf25c9bf91\\Interop.cs [Read Only]",
+              "RelativeToolTip": "..\\..\\..\\Users\\Daniel\\AppData\\Local\\Temp\\.vsdbgsrc\\7dcf6a7238e2ce00c227437ad494967e0dcaac83107f85adc8159adf25c9bf91\\Interop.cs [Read Only]",
+              "ViewState": "AgIAAOEEAAAAAAAAAAAqwPIEAAAGAAAAAQAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-23T00:30:28.306Z",
+              "EditorCaption": " [Read Only]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "DutInstruments_Only.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\DutProfiles\\DutInstruments_Only.xml",
+              "RelativeDocumentMoniker": "DutProfiles\\DutInstruments_Only.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\DutProfiles\\DutInstruments_Only.xml",
+              "RelativeToolTip": "DutProfiles\\DutInstruments_Only.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-12T00:12:28.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "DutView.xaml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Views\\DutView.xaml",
+              "RelativeDocumentMoniker": "Views\\DutView.xaml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Views\\DutView.xaml",
+              "RelativeToolTip": "Views\\DutView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-09-12T00:01:57.096Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "PsuViewModel.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\PsuViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\PsuViewModel.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\PsuViewModel.cs",
+              "RelativeToolTip": "ViewModels\\PsuViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-11T00:08:27.525Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "SignalMapLoader.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\SignalMapLoader.cs",
+              "RelativeDocumentMoniker": "SignalMapLoader.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\SignalMapLoader.cs",
+              "RelativeToolTip": "SignalMapLoader.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-06T19:48:38.925Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DutViewModel.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\DutViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\DutViewModel.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\DutViewModel.cs",
+              "RelativeToolTip": "ViewModels\\DutViewModel.cs",
+              "ViewState": "AgIAAHIBAAAAAAAAAIAwwIUBAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-05T15:19:27.62Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "FTS_Simulator.csproj",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\FTS_Simulator.csproj",
+              "RelativeDocumentMoniker": "FTS_Simulator.csproj",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\FTS_Simulator.csproj",
+              "RelativeToolTip": "FTS_Simulator.csproj",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAYwCgAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-08-30T18:23:52.594Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "FTS_Simulator",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\FTS_Simulator.csproj",
+              "RelativeDocumentMoniker": "FTS_Simulator.csproj",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\FTS_Simulator.csproj",
+              "RelativeToolTip": "FTS_Simulator.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-08-30T18:23:45.189Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\MainViewModel.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\MainViewModel.cs",
+              "RelativeToolTip": "ViewModels\\MainViewModel.cs",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAYwI4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-29T00:21:47.823Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SignalMap.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\SignalMap.xml",
+              "RelativeDocumentMoniker": "SignalMap.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\SignalMap.xml",
+              "RelativeToolTip": "SignalMap.xml",
+              "ViewState": "AgIAABwAAAAAAAAAAAAmwCkAAAC4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-08-27T00:43:17.74Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MainWindow.xaml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\MainWindow.xaml",
+              "RelativeDocumentMoniker": "MainWindow.xaml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\MainWindow.xaml",
+              "RelativeToolTip": "MainWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-08-24T16:23:38.141Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "InterconnectIOViewModel.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\InterconnectIOViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\InterconnectIOViewModel.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\ViewModels\\InterconnectIOViewModel.cs",
+              "RelativeToolTip": "ViewModels\\InterconnectIOViewModel.cs",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAYwHcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-15T16:27:01.082Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "InterconnectIOView.xaml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\Views\\InterconnectIOView.xaml",
+              "RelativeDocumentMoniker": "Views\\InterconnectIOView.xaml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\Views\\InterconnectIOView.xaml",
+              "RelativeToolTip": "Views\\InterconnectIOView.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-08-15T16:25:18.008Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "InstSimulator.cs",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\InstSimulator.cs",
+              "RelativeDocumentMoniker": "InstSimulator.cs",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\InstSimulator.cs",
+              "RelativeToolTip": "InstSimulator.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAkwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-15T16:05:17.964Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "TapPackage.targets",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\TapPackage.targets",
+              "RelativeDocumentMoniker": "TapPackage.targets",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\TapPackage.targets",
+              "RelativeToolTip": "TapPackage.targets",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003801|",
+              "WhenOpened": "2026-09-28T00:43:31.358Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "package.xml",
+              "DocumentMoniker": "C:\\Station_de_test\\Github\\FTS_Simulator\\package.xml",
+              "RelativeDocumentMoniker": "package.xml",
+              "ToolTip": "C:\\Station_de_test\\Github\\FTS_Simulator\\package.xml",
+              "RelativeToolTip": "package.xml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003576|",
+              "WhenOpened": "2026-09-28T00:43:14.095Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

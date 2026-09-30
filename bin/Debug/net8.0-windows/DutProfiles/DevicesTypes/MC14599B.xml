@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Reference DeviceType for the generic logic-device engine (LoadLogicDeviceType in
+  DutViewModel_Devices.cs). Drop a file like this under DeviceTypes\<Type>.xml, next to
+  the DutProfile (or next to the .exe), and <Device type="<Type>" name="..."/> in any
+  DutProfile will pick it up automatically - no C# changes needed.
+
+  Scope: address-selected, 1-bit-per-address memory devices (registers/latches). Not a
+  general logic simulator.
+-->
+<DeviceType>
+
+  <Pin name="A0" dir="in" tie="low"/>
+  <Pin name="A1" dir="in" tie="low"/>
+  <Pin name="A2" dir="in" tie="low"/>
+  <Pin name="DATA" dir="in" tie="low"/>
+  <Pin name="WD" dir="in" tie="high"/>     <!-- write disable: default tie = writes blocked -->
+  <Pin name="CE" dir="in" tie="high"/>     <!-- chip enable -->
+  <Pin name="WR" dir="in" tie="high"/>     <!-- write/read: high = write -->
+  <Pin name="RESET" dir="in" tie="low"/>
+  <Pin name="VDD" dir="power"/>   <!-- wireable for the schematic, not modelled -->
+  <Pin name="VSS" dir="power"/>
+  <Pin name="Q0" dir="out"/> <Pin name="Q1" dir="out"/> <Pin name="Q2" dir="out"/> <Pin name="Q3" dir="out"/>
+  <Pin name="Q4" dir="out"/> <Pin name="Q5" dir="out"/> <Pin name="Q6" dir="out"/> <Pin name="Q7" dir="out"/>
+
+  <!-- 8 addressable 1-bit cells; AddressBus lists pins MSB..LSB. -->
+  <Memory name="latches" bits="8"/>
+  <AddressBus pins="A2,A1,A0"/>
+
+  <!-- Q0..Q7: always reflect the latches, regardless of CE/WR/WD. -->
+  <Output pin="Q{n}" n="0..7" expr="latches[{n}]"/>
+
+  <!-- DATA: outputs the addressed latch only while CE=1, WR=0 (read mode), RESET=0. -->
+  <Output pin="DATA" expr="latches[addr]" when="!RESET;CE;!WR"/>
+
+  <!-- First matching row wins, top to bottom - same priority as the datasheet table. -->
+  <Rule when="RESET"            do="latches[*]=0"/>
+  <Rule when="!RESET;CE;WR;!WD" do="latches[addr]=DATA"/>
+
+</DeviceType>

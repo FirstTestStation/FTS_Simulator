@@ -1,0 +1,2193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">Tuturial #6: CommonRelayBank</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
+          <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Analog.RelayAction" Id="12bc381f-d775-465f-9150-138668c2fc92">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <RelayLPR1>Open_Only</RelayLPR1>
+              <RelayLPR2>Open_Only</RelayLPR2>
+              <RelayHPR1>Open_Only</RelayHPR1>
+              <RelaySSR1>Open_Only</RelaySSR1>
+              <Relay5VDUT>Open_Only</Relay5VDUT>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Isolated Relay Control</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Analog.OCAction" Id="9610b36d-3f3c-4294-b405-3fd87b927b70">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <OC1>Open</OC1>
+              <OC2>Open</OC2>
+              <OC3>Open</OC3>
+              <OC1r>NoRead</OC1r>
+              <OC2r>NoRead</OC2r>
+              <OC3r>NoRead</OC3r>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Collector Transistor Control</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Digital.Portscfg" Id="98661789-a351-4194-9953-526eb1f02a34">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <Selectedfct>Write_only</Selectedfct>
+              <PublishResults>true</PublishResults>
+              <P0Byte>
+                <Value>0</Value>
+                <IsEnabled>true</IsEnabled>
+              </P0Byte>
+              <P1Byte>
+                <Value>0</Value>
+                <IsEnabled>true</IsEnabled>
+              </P1Byte>
+              <P0b7>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b7>
+              <P0b6>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b6>
+              <P0b5>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b5>
+              <P0b4>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b4>
+              <P0b3>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b3>
+              <P0b2>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b2>
+              <P0b1>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b1>
+              <P0b0>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b0>
+              <P1b7>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b7>
+              <P1b6>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b6>
+              <P1b5>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b5>
+              <P1b4>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b4>
+              <P1b3>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b3>
+              <P1b2>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b2>
+              <P1b1>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b1>
+              <P1b0>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b0>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Dual Ports 8-bits Direction Write/Read</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.GPIO.GpioIO" Id="f475d91b-c2b9-497d-96f3-743ca39707b0">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedgAct>Write_only</SelectedgAct>
+              <PublishResults>true</PublishResults>
+              <M1IO0>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </M1IO0>
+              <M1IO1>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </M1IO1>
+              <S1IO8>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </S1IO8>
+              <S1IO9>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </S1IO9>
+              <FLAG>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </FLAG>
+              <CTRL>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </CTRL>
+              <M0_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </M0_Gpios>
+              <S1_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </S1_Gpios>
+              <S2_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </S2_Gpios>
+              <S3_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </S3_Gpios>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">GPIO Input/Output Bit Write/Read</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.OpenBank" Id="5da0dde1-5590-46a1-9d64-e9209a7e3fb8">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <OpenBank1>true</OpenBank1>
+              <OpenBank2>true</OpenBank2>
+              <OpenBank3>true</OpenBank3>
+              <OpenBank4>true</OpenBank4>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open All Bank Before Test</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="dd43b0b1-c39a-4fd8-b3f1-5b77c3bc3ccc">
+          <Message>Select DutCommonRelayBank on FTS_Simulator</Message>
+          <Title>DutProfile</Title>
+          <Buttons>OkCancel</Buttons>
+          <PositiveAnswer>Pass</PositiveAnswer>
+          <NegativeAnswer>Aborted</NegativeAnswer>
+          <UseTimeout>false</UseTimeout>
+          <Timeout>5</Timeout>
+          <DefaultAnswer>NotSet</DefaultAnswer>
+          <ShowPicture>false</ShowPicture>
+          <PictureSource />
+          <PictureDescription />
+          <Name Metadata="Step Name">Dialog to Select DUT</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="FTS_DMM.DmmFunction" Id="7a20b87e-1c27-4f5c-a5a2-3b4f11b93ea5">
+          <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+          <TargetDisplay>Primary</TargetDisplay>
+          <Function>DC Volt</Function>
+          <SelectedRange>20V</SelectedRange>
+          <SelectedSpeed>Fast</SelectedSpeed>
+          <SelectedTrigger>Internal</SelectedTrigger>
+          <Name Metadata="Step Name">DMM Function to DCVolt</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="InterconnectIOBox.Relay.RBank" Id="ad3a3165-c389-40fb-b43c-e3bec80997eb">
+          <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+          <SelectedBank>BANK2</SelectedBank>
+          <CH0>Close</CH0>
+          <CH1>_</CH1>
+          <CH2>_</CH2>
+          <CH3>_</CH3>
+          <CH4>_</CH4>
+          <CH5>_</CH5>
+          <CH6>_</CH6>
+          <CH7>_</CH7>
+          <COM>_</COM>
+          <VerifyRoute>false</VerifyRoute>
+          <PublishResults>false</PublishResults>
+          <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+          <Name Metadata="Step Name">Close Bank2 CH0</Name>
+          <ChildTestSteps />
+          <OpenTap.Description>Will be close to read VS1 to VS15</OpenTap.Description>
+        </TestStep>
+        <TestStep type="InterconnectIOBox.Relay.RBank" Id="5261cb62-e880-4b2c-a5ae-0efa95eeb01b">
+          <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+          <SelectedBank>BANK3</SelectedBank>
+          <CH0>Close</CH0>
+          <CH1>_</CH1>
+          <CH2>_</CH2>
+          <CH3>_</CH3>
+          <CH4>_</CH4>
+          <CH5>_</CH5>
+          <CH6>_</CH6>
+          <CH7>_</CH7>
+          <COM>_</COM>
+          <VerifyRoute>false</VerifyRoute>
+          <PublishResults>false</PublishResults>
+          <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+          <Name Metadata="Step Name">Close Bank3 CH0</Name>
+          <ChildTestSteps />
+          <OpenTap.Description>Will be close to route Bank2/Bank1 through Bank3 to the DMM</OpenTap.Description>
+        </TestStep>
+        <TestStep type="InterconnectIOBox.Relay.RBank" Id="c506a9d3-07ac-4970-b242-4181a8affd35">
+          <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+          <SelectedBank>BANK4</SelectedBank>
+          <CH0>Close</CH0>
+          <CH1>_</CH1>
+          <CH2>_</CH2>
+          <CH3>_</CH3>
+          <CH4>_</CH4>
+          <CH5>_</CH5>
+          <CH6>_</CH6>
+          <CH7>_</CH7>
+          <COM>_</COM>
+          <VerifyRoute>false</VerifyRoute>
+          <PublishResults>false</PublishResults>
+          <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+          <Name Metadata="Step Name">Close Bank4 CH0</Name>
+          <ChildTestSteps />
+          <OpenTap.Description>Will be close to route Bank3/Bank2/Bank1 through Bank4 to the DMM</OpenTap.Description>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="bda3c558-704b-479f-8918-df9c9f106b0c" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">Bank 1 Test</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="bd0d2399-7bd5-4e18-be04-5c95d2df0979">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH0</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH0</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="98d55705-c08d-43b4-abc8-a74a7687f4b7">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>0.14</LowLimit>
+              <HighLimit>0.16</HighLimit>
+              <MeasuredValue>0.15</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS0</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="ef176835-ba84-4429-bbaa-75d7fe7731d0">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH8</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH8</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>
+                <Base64>Q09NIHJlbGF5IGlzIHN3aXRjaGVkIHRvIGJyaW5nIG5lZ2F0aXZlIHNpZGUgb2YgZGlmZmVyZW50aWFsIHJlbGF5IHRvIHBvc2l0aXZlDQpzaWRlIChDT01fSCk=</Base64>
+              </OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="24bcebd4-5f87-4dcf-be9d-ac53e798453b">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>0.24</LowLimit>
+              <HighLimit>0.26</HighLimit>
+              <MeasuredValue>0.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="8d38f9e3-c80c-4d49-84ea-9f9929b5552c">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH1</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="8e89a72c-3bfa-4de4-a696-a6cba27a2551">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>0.49</LowLimit>
+              <HighLimit>0.51</HighLimit>
+              <MeasuredValue>0.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="dcf41023-551c-424e-aba2-a6cafcfbff56">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH9</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH9</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>
+                <Base64>Q09NIHJlbGF5IGlzIHN3aXRjaGVkIHRvIGJyaW5nIG5lZ2F0aXZlIHNpZGUgb2YgZGlmZmVyZW50aWFsIHJlbGF5IHRvIHBvc2l0aXZlDQpzaWRlIChDT01fSCk=</Base64>
+              </OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="818680dd-fde0-4420-a21c-80564c061b30">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>0.74</LowLimit>
+              <HighLimit>0.76</HighLimit>
+              <MeasuredValue>0.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS3</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="496f60c7-d108-4ef5-9a63-e8bf512cd7dd">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH2</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="0d81ba5e-8c2f-48bc-960b-00d3e950319a">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>0.99</LowLimit>
+              <HighLimit>1.01</HighLimit>
+              <MeasuredValue>1</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS4</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="8a6b0297-cb00-4804-8dc8-7743cf17a8ca">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH10</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH10</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>
+                <Base64>Q09NIHJlbGF5IGlzIHN3aXRjaGVkIHRvIGJyaW5nIG5lZ2F0aXZlIHNpZGUgb2YgZGlmZmVyZW50aWFsIHJlbGF5IHRvIHBvc2l0aXZlDQpzaWRlIChDT01fSCk=</Base64>
+              </OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="fc29bd47-4025-406e-a012-465a9581ad52">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>1.24</LowLimit>
+              <HighLimit>1.26</HighLimit>
+              <MeasuredValue>1.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS5</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="0f949210-811e-41c7-925f-9ea7e2e16cb4">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH3</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH3</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="46e762a9-ede2-4a59-b69f-1a93f594e94f">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>1.49</LowLimit>
+              <HighLimit>1.51</HighLimit>
+              <MeasuredValue>1.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS6</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="8c97e516-eee5-47f5-9ce6-c72ebd92bcd1">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH11</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH11</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>
+                <Base64>Q09NIHJlbGF5IGlzIHN3aXRjaGVkIHRvIGJyaW5nIG5lZ2F0aXZlIHNpZGUgb2YgZGlmZmVyZW50aWFsIHJlbGF5IHRvIHBvc2l0aXZlDQpzaWRlIChDT01fSCk=</Base64>
+              </OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="fb4855ec-82d3-4595-b2ed-81e78649ac73">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>1.74</LowLimit>
+              <HighLimit>1.76</HighLimit>
+              <MeasuredValue>1.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS7</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="f791bb18-0ad4-44bf-9ab9-fc23d262a9c8">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH4</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH4</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="96c75e4e-6fe1-4840-83d6-22821b0dee45">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>1.99</LowLimit>
+              <HighLimit>2.01</HighLimit>
+              <MeasuredValue>2</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS8</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="217e47dd-ddf9-49a3-bbfa-df69f3d62e95">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH12</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH12</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>
+                <Base64>Q09NIHJlbGF5IGlzIHN3aXRjaGVkIHRvIGJyaW5nIG5lZ2F0aXZlIHNpZGUgb2YgZGlmZmVyZW50aWFsIHJlbGF5IHRvIHBvc2l0aXZlDQpzaWRlIChDT01fSCk=</Base64>
+              </OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="853f2897-d196-452b-b6cb-ea93c818f7d4">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>2.24</LowLimit>
+              <HighLimit>2.26</HighLimit>
+              <MeasuredValue>2.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS9</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="27280e0c-f57b-4676-90be-9510894a25fb">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH5</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH5</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="b22ebe89-f410-4773-b16d-a35da32cff6c">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>2.49</LowLimit>
+              <HighLimit>2.51</HighLimit>
+              <MeasuredValue>2.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS10</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="ff8a8a3d-1988-447c-8774-3d63f6b765f7">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH13</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH13</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>
+                <Base64>Q09NIHJlbGF5IGlzIHN3aXRjaGVkIHRvIGJyaW5nIG5lZ2F0aXZlIHNpZGUgb2YgZGlmZmVyZW50aWFsIHJlbGF5IHRvIHBvc2l0aXZlDQpzaWRlIChDT01fSCk=</Base64>
+              </OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="57907a1e-02b4-468e-ac8c-bd87e5a462cf">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>2.74</LowLimit>
+              <HighLimit>2.76</HighLimit>
+              <MeasuredValue>2.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS11</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="bcc94389-cbbe-4ccc-923a-c3a2b9c29d30">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH6</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH6</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="b423bb00-59eb-4819-9eb3-d736dea891d5">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>2.99</LowLimit>
+              <HighLimit>3.01</HighLimit>
+              <MeasuredValue>3</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS12</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="8b6e29d4-44a0-416e-981d-388460947026">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH14</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH14</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>
+                <Base64>Q09NIHJlbGF5IGlzIHN3aXRjaGVkIHRvIGJyaW5nIG5lZ2F0aXZlIHNpZGUgb2YgZGlmZmVyZW50aWFsIHJlbGF5IHRvIHBvc2l0aXZlDQpzaWRlIChDT01fSCk=</Base64>
+              </OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="090d68d6-96b0-4c6b-a818-0e3496103ce5">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>3.24</LowLimit>
+              <HighLimit>3.26</HighLimit>
+              <MeasuredValue>3.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS13</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="54853a2b-892a-4667-a50d-687857fb52b1">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH7</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH7</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="2bed2183-9c3d-4b41-91e4-15f78853e681">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>3.49</LowLimit>
+              <HighLimit>3.51</HighLimit>
+              <MeasuredValue>3.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS14</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="ae5ca812-57b5-490e-a8d0-b32c036f80cc">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>CH15</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank1 CH15</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>
+                <Base64>Q09NIHJlbGF5IGlzIHN3aXRjaGVkIHRvIGJyaW5nIG5lZ2F0aXZlIHNpZGUgb2YgZGlmZmVyZW50aWFsIHJlbGF5IHRvIHBvc2l0aXZlDQpzaWRlIChDT01fSCk=</Base64>
+              </OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="a0c9d78b-86e5-4ce2-9f68-adfd392e8b39">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>3.74</LowLimit>
+              <HighLimit>3.76</HighLimit>
+              <MeasuredValue>3.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS15</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="6a500182-35f5-4aed-a9b3-35d39cbcf2fd" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">Bank 2 Test</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="1f9a7b47-f339-45c6-93a9-7ecb5bf8dd6e">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH1</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="e2c73e21-7f54-496f-805d-7b02baef278e">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>3.99</LowLimit>
+              <HighLimit>4.01</HighLimit>
+              <MeasuredValue>4</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS16</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="3a2a9cfa-74f7-46c5-a4ec-d24444cdadc5">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH9</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH9</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="1bd15cf3-ea4b-4de1-8fb2-e84d741c4808">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>4.24</LowLimit>
+              <HighLimit>4.26</HighLimit>
+              <MeasuredValue>4.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS17</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="0215b225-1e6d-4c64-89d5-e05014c2e2d3">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH2</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="f9fd8a69-3d4f-4c96-9264-75fa8559a7e4">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>4.49</LowLimit>
+              <HighLimit>4.51</HighLimit>
+              <MeasuredValue>4.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS18</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="d06c1cc3-c4a1-4186-9b1e-9f1619535e8c">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH10</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH10</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="472008ee-90e3-48c8-84ae-dda2d4b41764">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>4.74</LowLimit>
+              <HighLimit>4.76</HighLimit>
+              <MeasuredValue>4.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS19</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="534ef5eb-0821-4f3f-a7fe-aefd892d5dd4">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH3</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH3</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="bea4090c-c012-4ae8-aee2-a359bc87bcd1">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>4.99</LowLimit>
+              <HighLimit>5.01</HighLimit>
+              <MeasuredValue>5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS20</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="e2049e54-1264-4cea-8670-52ec6d275768">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH11</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH11</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="c66ccdbe-0d26-493e-9c0b-764b0c387ce5">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>5.24</LowLimit>
+              <HighLimit>5.26</HighLimit>
+              <MeasuredValue>5.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS21</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="fb8df9a9-aa35-498f-a1af-db311772aa75">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH4</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH4</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="d4646fe5-5c03-404a-9241-358fe0f8928c">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>5.49</LowLimit>
+              <HighLimit>5.51</HighLimit>
+              <MeasuredValue>5.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS22</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="e1d9b112-9207-430d-a398-79346cb847a4">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH12</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH12</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="8541b688-45e7-4fa5-a260-54588c291912">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>5.74</LowLimit>
+              <HighLimit>5.76</HighLimit>
+              <MeasuredValue>0.000130978422</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS23</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="c70340ec-d431-4011-ab2e-ea5c8356e272">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH5</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH5</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="d55a0ebe-4640-496c-9187-354846e42c36">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>5.99</LowLimit>
+              <HighLimit>6.01</HighLimit>
+              <MeasuredValue>6</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS24</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="90c3e3f8-1402-482c-8690-364c1c8c8289">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH13</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH13</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="501f9be2-e9c0-4239-8918-f7ea1772518f">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>6.24</LowLimit>
+              <HighLimit>6.26</HighLimit>
+              <MeasuredValue>6.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS25</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="9743e979-9f0b-49c6-99df-961ac8e56cc3">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH6</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH6</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="11f06588-143d-4ebf-9ff5-2c968036bfd4">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>6.49</LowLimit>
+              <HighLimit>6.51</HighLimit>
+              <MeasuredValue>6.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS26</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="dbf5dab5-d2d5-4349-9b1b-ef33227bdb62">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH14</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH14</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="4191c29f-7ac7-4a6a-99be-1fb3b26194a8">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>6.74</LowLimit>
+              <HighLimit>6.76</HighLimit>
+              <MeasuredValue>6.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS27</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="3f928759-1e75-4b97-a980-bfb80302b54b">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH7</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH7</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="189862ae-f916-4b55-b452-77094abd0ef4">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>6.99</LowLimit>
+              <HighLimit>7.01</HighLimit>
+              <MeasuredValue>-0.000988900962</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS28</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="a0adc198-6573-4f28-bc27-2a2f849d1e92">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>CH15</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank2 CH15</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="67b58e95-a5b1-45e9-a629-7fd7726e1895">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>7.24</LowLimit>
+              <HighLimit>7.26</HighLimit>
+              <MeasuredValue>7.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS29</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="68ee6318-8c4e-4daa-94da-62dea8325d00" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">Bank 3 Test</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="e4f5afed-2d0c-4533-97ce-b07a24b48711">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH1</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="49456cd8-63b9-4ed5-9a4a-c1f1e3a3580c">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>7.49</LowLimit>
+              <HighLimit>7.51</HighLimit>
+              <MeasuredValue>7.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS30</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="f5715d66-b2e4-4c02-b110-a4b666f1dbfe">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH9</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH9</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="a4a51ff7-3682-4e94-b48b-4179fe6e520d">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>7.74</LowLimit>
+              <HighLimit>7.76</HighLimit>
+              <MeasuredValue>7.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS31</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="41467d39-1f81-4dff-bd80-325750172846">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH2</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="0e1d5b14-7c27-4d4c-b91f-ab51fe8fc50e">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>7.99</LowLimit>
+              <HighLimit>8.01</HighLimit>
+              <MeasuredValue>8</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS32</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="de86dbe4-cd49-4785-9554-ca4c4a2199ad">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH10</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH10</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="8e677bcb-8a91-4866-a217-e2d55a7ed82c">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>8.24</LowLimit>
+              <HighLimit>8.26</HighLimit>
+              <MeasuredValue>8.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS33</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="92457afb-253d-4d7b-b41c-f2adfdc61a5e">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH3</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH3</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="71e09611-ff0f-46d1-8774-f90bb84b6c8e">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>8.49</LowLimit>
+              <HighLimit>8.51</HighLimit>
+              <MeasuredValue>8.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS34</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="3aebf981-356c-4795-b411-f194981f0052">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH11</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH11</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="69c460a7-0b3f-452a-82be-09ba6b029e3e">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>8.74</LowLimit>
+              <HighLimit>8.76</HighLimit>
+              <MeasuredValue>8.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS35</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="fe8a8b60-297b-4d49-b3d3-722377d58a0e">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH4</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH4</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="6a42fab0-b82d-45f2-a800-a6de34f05d24">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>8.99</LowLimit>
+              <HighLimit>9.01</HighLimit>
+              <MeasuredValue>9</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS36</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="1933b159-617d-4ea4-a197-f7304329bb9e">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH12</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH12</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="d6ed07a3-b214-4c1d-aad9-0341e08e9c24">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>9.24</LowLimit>
+              <HighLimit>9.26</HighLimit>
+              <MeasuredValue>9.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS37</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="386ebc2c-2359-4bb1-8523-aa700902c30d">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH5</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH5</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="fa85547c-ad64-4819-b20c-aac1784778bc">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>9.49</LowLimit>
+              <HighLimit>9.51</HighLimit>
+              <MeasuredValue>9.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS38</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="a843e489-1435-4b7b-996f-355b95fcb646">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH13</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH13</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="440be1ca-9914-469f-9cd5-718f9f3fafeb">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>9.74</LowLimit>
+              <HighLimit>9.76</HighLimit>
+              <MeasuredValue>9.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS39</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="3153f1e6-08a2-4991-9cea-7efe7ebbd929">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH6</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH6</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="54afb573-815b-4cd6-bfa1-34fa186e2ca8">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>9.99</LowLimit>
+              <HighLimit>10.01</HighLimit>
+              <MeasuredValue>10</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS40</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="d01d10d0-9907-4d50-951f-d0e59804bce7">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH14</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH14</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="47983dba-feb1-4748-9123-9ee2af8e02d7">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>10.24</LowLimit>
+              <HighLimit>10.26</HighLimit>
+              <MeasuredValue>10.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS41</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="5c2f496b-ef55-49e6-9292-a11e95388e78">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH7</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH7</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="2588bd20-ee8b-4153-a5fe-fdd7bca3abaf">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>10.49</LowLimit>
+              <HighLimit>10.51</HighLimit>
+              <MeasuredValue>10.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS42</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="e4a48324-035b-4ea5-906b-6dfc113cf1fc">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>CH15</CBank3>
+              <CBank4>_</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank3 CH15</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="5596c10d-67cc-4ed0-8553-6f2a95d002b4">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>10.74</LowLimit>
+              <HighLimit>10.76</HighLimit>
+              <MeasuredValue>10.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS43</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="ad9ee546-08c5-4bb2-a85a-8a4535f67cc3" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">Bank 4 Test</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="ef046674-4fe1-4baa-a54f-38793bb78e93">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH1</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="4cdaf00b-961b-4285-8401-bb67283a2d11">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>10.99</LowLimit>
+              <HighLimit>11.01</HighLimit>
+              <MeasuredValue>11</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS44</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="99a4c752-ed9c-47bf-a9b6-1b182629589f">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH9</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH9</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="4abf0d3a-203b-4f8f-8f7d-c33f4aac0aa7">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>11.24</LowLimit>
+              <HighLimit>11.26</HighLimit>
+              <MeasuredValue>11.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS45</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="f7a02789-d2f0-49da-bfcd-3271d6122830">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH2</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="fc97129b-5952-4620-8ef3-8881c4b5906c">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>11.49</LowLimit>
+              <HighLimit>11.51</HighLimit>
+              <MeasuredValue>0.000584997749</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS46</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="fcfcd061-f420-4fe6-b157-3ea29c58c669">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH10</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH10</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="016e5e8b-64ba-428f-a431-c60fd3d66f46">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>11.74</LowLimit>
+              <HighLimit>11.76</HighLimit>
+              <MeasuredValue>11.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS47</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="05abd9e9-1ee9-4a38-8cc9-e77d753a23b1">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH3</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH3</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="430dec91-86d4-4bd9-af77-d44b6b3db0d4">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>11.99</LowLimit>
+              <HighLimit>12.01</HighLimit>
+              <MeasuredValue>12</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS48</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="1cf6b5db-49b8-4737-8e0e-121c514cb6bf">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH11</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH11</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="5fe7be47-2d32-4397-b147-42890c9dcad4">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>12.24</LowLimit>
+              <HighLimit>12.26</HighLimit>
+              <MeasuredValue>12.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS49</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="3eeffc69-6458-4779-8b2e-8a60805a1766">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH4</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH4</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="cf936cc6-c788-4732-b4b7-0a9b75d1ab7f">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>12.49</LowLimit>
+              <HighLimit>12.51</HighLimit>
+              <MeasuredValue>12.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS50</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="c3ab6fbe-5378-4b7a-869f-20f149e9ea77">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH12</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH12</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="200de593-4eb4-4c32-bfbd-0829fcc858e6">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>12.74</LowLimit>
+              <HighLimit>12.76</HighLimit>
+              <MeasuredValue>12.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS51</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="5f2b498b-0828-4ee6-93de-dae45ee82058">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH5</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH5</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="1fa7c5ac-8f01-401f-a9f9-56fa57d5aefe">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>12.99</LowLimit>
+              <HighLimit>13.01</HighLimit>
+              <MeasuredValue>13</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS52</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="0a94f5ef-6674-4360-ab3e-d1ef0da3d6fd">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH13</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH13</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="1d73b876-f8e5-4d7e-8091-41f679ade172">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>13.24</LowLimit>
+              <HighLimit>13.26</HighLimit>
+              <MeasuredValue>13.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS53</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="74b11a88-2130-4ccf-a1ae-3bad447ea07c">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH6</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH6</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="85fca1e9-804f-4042-88a3-305dac1b88e2">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>13.49</LowLimit>
+              <HighLimit>13.51</HighLimit>
+              <MeasuredValue>13.5</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS54</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="886cfc5a-3156-4c34-a180-2eaccb91e61f">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH14</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH14</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>COM relay switched to bring negative side of differential relay to positive side (COM_H)</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="7d13e286-1734-4439-8f43-cef7433fe193">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>13.74</LowLimit>
+              <HighLimit>13.76</HighLimit>
+              <MeasuredValue>13.75</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS55</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="c792b9b6-c0e7-419a-bc00-cda0aed02325">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH7</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH7</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="ba4d1627-4c0b-4ef8-afb0-4870db65186a">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>13.99</LowLimit>
+              <HighLimit>14.01</HighLimit>
+              <MeasuredValue>14</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS56</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.ExBank" Id="582064ec-c186-4c2e-b0de-3201a4f8810c">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <CBank1>_</CBank1>
+              <CBank2>_</CBank2>
+              <CBank3>_</CBank3>
+              <CBank4>CH15</CBank4>
+              <VerifyRoute>true</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Exclusive Close Relay Bank4 CH15</Name>
+              <ChildTestSteps />
+              <OpenTap.Description>NOTE: DutComRelaysBanks.xml wires both B46_L and B47_L to VS55 - same node as Bank4 CH14. Confirm with the drawing before trusting this measurement.</OpenTap.Description>
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="c7e7aaee-1153-4ed2-8f2f-1aae2602f015">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>14.24</LowLimit>
+              <HighLimit>14.26</HighLimit>
+              <MeasuredValue>14.25</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure VS57</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="InterconnectIOBox.Relay.OpenBank" Id="2bf5abfb-a57a-4b59-b3af-e89a9a6667a2">
+          <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+          <OpenBank1>true</OpenBank1>
+          <OpenBank2>true</OpenBank2>
+          <OpenBank3>true</OpenBank3>
+          <OpenBank4>true</OpenBank4>
+          <VerifyRoute>false</VerifyRoute>
+          <PublishResults>false</PublishResults>
+          <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+          <Name Metadata="Step Name">Open All Bank After Test</Name>
+          <ChildTestSteps />
+        </TestStep>
+      </ChildTestSteps>
+      <OpenTap.Description>
+        <Base64>TXVsdGlwbGUgdm9sdGFnZXMgd2lsbCBiZSB2YWxpZGF0ZWQgdXNpbmcgcmVsYXlzIGJhbmtzIHVzZWQNCmluIGNvbW1vbiBtb2RlIGNvbmZpZ3VyYXRpb24=</Base64>
+      </OpenTap.Description>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
+    <Package Name="FTS_DMM" Version="^1.0.0" />
+  </Package.Dependencies>
+</TestPlan>

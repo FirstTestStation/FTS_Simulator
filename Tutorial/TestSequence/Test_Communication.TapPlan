@@ -1,0 +1,1090 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">Tuturial #7: Communication</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
+          <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Analog.RelayAction" Id="12bc381f-d775-465f-9150-138668c2fc92">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <RelayLPR1>Open_Only</RelayLPR1>
+              <RelayLPR2>Open_Only</RelayLPR2>
+              <RelayHPR1>Open_Only</RelayHPR1>
+              <RelaySSR1>Open_Only</RelaySSR1>
+              <Relay5VDUT>Open_Only</Relay5VDUT>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Isolated Relay Control</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Analog.OCAction" Id="9610b36d-3f3c-4294-b405-3fd87b927b70">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <OC1>Open</OC1>
+              <OC2>Open</OC2>
+              <OC3>Open</OC3>
+              <OC1r>NoRead</OC1r>
+              <OC2r>NoRead</OC2r>
+              <OC3r>NoRead</OC3r>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Collector Transistor Control</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Digital.Portscfg" Id="98661789-a351-4194-9953-526eb1f02a34">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <Selectedfct>Write_only</Selectedfct>
+              <PublishResults>true</PublishResults>
+              <P0Byte>
+                <Value>0</Value>
+                <IsEnabled>true</IsEnabled>
+              </P0Byte>
+              <P1Byte>
+                <Value>0</Value>
+                <IsEnabled>true</IsEnabled>
+              </P1Byte>
+              <P0b7>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b7>
+              <P0b6>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b6>
+              <P0b5>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b5>
+              <P0b4>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b4>
+              <P0b3>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b3>
+              <P0b2>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b2>
+              <P0b1>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b1>
+              <P0b0>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b0>
+              <P1b7>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b7>
+              <P1b6>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b6>
+              <P1b5>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b5>
+              <P1b4>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b4>
+              <P1b3>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b3>
+              <P1b2>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b2>
+              <P1b1>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b1>
+              <P1b0>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b0>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Dual Ports 8-bits Direction Write/Read</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.GPIO.GpioIO" Id="f475d91b-c2b9-497d-96f3-743ca39707b0">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedgAct>Write_only</SelectedgAct>
+              <PublishResults>true</PublishResults>
+              <M1IO0>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </M1IO0>
+              <M1IO1>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </M1IO1>
+              <S1IO8>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </S1IO8>
+              <S1IO9>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </S1IO9>
+              <FLAG>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </FLAG>
+              <CTRL>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </CTRL>
+              <M0_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </M0_Gpios>
+              <S1_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </S1_Gpios>
+              <S2_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </S2_Gpios>
+              <S3_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </S3_Gpios>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">GPIO Input/Output Bit Write/Read</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.OpenBank" Id="5da0dde1-5590-46a1-9d64-e9209a7e3fb8">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <OpenBank1>true</OpenBank1>
+              <OpenBank2>true</OpenBank2>
+              <OpenBank3>true</OpenBank3>
+              <OpenBank4>true</OpenBank4>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Single Bank</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="dd43b0b1-c39a-4fd8-b3f1-5b77c3bc3ccc">
+          <Message>Select DutCommunication on FTS_Simulator</Message>
+          <Title>DutProfile</Title>
+          <Buttons>OkCancel</Buttons>
+          <PositiveAnswer>Pass</PositiveAnswer>
+          <NegativeAnswer>Aborted</NegativeAnswer>
+          <UseTimeout>false</UseTimeout>
+          <Timeout>5</Timeout>
+          <DefaultAnswer>NotSet</DefaultAnswer>
+          <ShowPicture>false</ShowPicture>
+          <PictureSource />
+          <PictureDescription />
+          <Name Metadata="Step Name">Dialog to Select DUT</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="373f6ad7-759d-4424-8e2d-1718c296f149">
+          <Name Metadata="Step Name">I2C Validation</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Communication.ItcCfg" Id="0073d699-97a8-4752-976c-595c782f05a0">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ItcAct>Write_read</ItcAct>
+              <PublishResults>false</PublishResults>
+              <Enable>true</Enable>
+              <Disable>false</Disable>
+              <Baud>100000</Baud>
+              <Address>80</Address>
+              <SelectD>_8</SelectD>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">
+                <Base64>IEkyQyBDb25maWcgOCBCaXRz</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="7280707a-97c8-4b78-af39-7ce36bf64356">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>Write_only</ISAct>
+              <SelectedCom>I2C</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>0</WriteRegister>
+              <WriteData>85</WriteData>
+              <ReadRegister>0</ReadRegister>
+              <ExpectedRead>0</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">I2C Write  Reg 0 = 0x55</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="8601c823-8a6a-44b6-876a-f3869671c0b6">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>read_test</ISAct>
+              <SelectedCom>I2C</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>0</WriteRegister>
+              <WriteData>55</WriteData>
+              <ReadRegister>0</ReadRegister>
+              <ExpectedRead>170</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">I2C Read Reg 0</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="85eea21e-3534-467e-be69-c24747d72614">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>Write_only</ISAct>
+              <SelectedCom>I2C</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>4</WriteRegister>
+              <WriteData>170</WriteData>
+              <ReadRegister>0</ReadRegister>
+              <ExpectedRead>0</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">I2C Write  Reg 4 = 0xAA</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="97014a11-4ea9-4482-8b99-984e1036dda5">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>read_test</ISAct>
+              <SelectedCom>I2C</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>0</WriteRegister>
+              <WriteData>55</WriteData>
+              <ReadRegister>4</ReadRegister>
+              <ExpectedRead>85</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">I2C Read Reg 4</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.ItcCfg" Id="42678c21-ff75-4c09-89b4-e4f55bd605a1">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ItcAct>Write_read</ItcAct>
+              <PublishResults>false</PublishResults>
+              <Enable>true</Enable>
+              <Disable>false</Disable>
+              <Baud>100000</Baud>
+              <Address>80</Address>
+              <SelectD>_16</SelectD>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">I2C Config 16 Bits</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="751261d9-7334-431f-9fe8-bde23407adf9">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>Write_only</ISAct>
+              <SelectedCom>I2C</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>0</WriteRegister>
+              <WriteData>4660</WriteData>
+              <ReadRegister>0</ReadRegister>
+              <ExpectedRead>0</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">I2C Write  Reg 8 = 0x1234</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="fe405a66-4089-47d0-b91f-1c1d83c94afa">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>read_test</ISAct>
+              <SelectedCom>I2C</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>0</WriteRegister>
+              <WriteData>55</WriteData>
+              <ReadRegister>0</ReadRegister>
+              <ExpectedRead>60875</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">I2C Read Reg 8</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="2effe66f-a519-4f8b-8d2b-c33758df3d7d" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">SERIAL Validation</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Communication.SerialCfg" Id="d12c4816-9953-4124-a5d5-478ff8dfdb2f">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SerialAct>Write_read</SerialAct>
+              <PublishResults>false</PublishResults>
+              <Enable>true</Enable>
+              <Disable>false</Disable>
+              <Baud>115200</Baud>
+              <Stimeout>2000</Stimeout>
+              <SelectP>None</SelectP>
+              <SelectD>_8</SelectD>
+              <SelectS>_1</SelectS>
+              <SelectE>LF</SelectE>
+              <SelectH>ON</SelectH>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Serial Config N81, 115200</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.SerialCom" Id="de5c2545-ae81-4c01-b81b-e7bcc1fe2c68">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SerialAct>Write_read</SerialAct>
+              <wdata>AT</wdata>
+              <rdata>OK</rdata>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Serial Write AT</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.SerialCom" Id="f0b3bfa7-d48a-4ea9-93e2-0ebf4d5c381e">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SerialAct>Write_read</SerialAct>
+              <wdata>GET:ID</wdata>
+              <rdata>SIM SERIAL 1</rdata>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Serial Write GET:ID</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="e3969d60-bf26-446f-a515-08d0c56724c6" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">
+            <Base64>U1BJIFZhbGlkYXRpb24g</Base64>
+          </Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Communication.SpiCfg" Id="db4a4698-a3e0-4cff-8158-1ab67f8dad41">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SpiAct>Write_read</SpiAct>
+              <PublishResults>false</PublishResults>
+              <Enable>true</Enable>
+              <Disable>false</Disable>
+              <Baud>100000</Baud>
+              <SelectM>Mode0_CS0_CPOL0_CPHA0</SelectM>
+              <SelectCs>_5</SelectCs>
+              <SelectD>_8</SelectD>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">SPI Config 8 Bits</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="5386e5f8-c75f-4451-bf97-50a726efbdd6">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>Write_only</ISAct>
+              <SelectedCom>SPI</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>1</WriteRegister>
+              <WriteData>85</WriteData>
+              <ReadRegister>0</ReadRegister>
+              <ExpectedRead>0</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">
+                <Base64>U1BJIFdyaXRlICBSZWcgMSA9IDB4NTUg</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="1e089dee-87e9-476e-9045-9893539dd40e">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>read_test</ISAct>
+              <SelectedCom>SPI</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>0</WriteRegister>
+              <WriteData>55</WriteData>
+              <ReadRegister>1</ReadRegister>
+              <ExpectedRead>170</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">
+                <Base64>U1BJIFJlYWQgUmVnIDEg</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="7b5e5afb-bb59-4d6b-983e-2f2876b24745">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>Write_only</ISAct>
+              <SelectedCom>SPI</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>5</WriteRegister>
+              <WriteData>170</WriteData>
+              <ReadRegister>0</ReadRegister>
+              <ExpectedRead>0</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">SPI Write  Reg 5 = 0xAA</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="2626eebc-b686-40ad-90c5-cfd9ee4f557c">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>read_test</ISAct>
+              <SelectedCom>SPI</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>0</WriteRegister>
+              <WriteData>55</WriteData>
+              <ReadRegister>5</ReadRegister>
+              <ExpectedRead>85</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">SPI Read Reg 5</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.SpiCfg" Id="3459e46d-372a-406f-9d16-eefbd01c33e9">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SpiAct>Write_read</SpiAct>
+              <PublishResults>false</PublishResults>
+              <Enable>true</Enable>
+              <Disable>false</Disable>
+              <Baud>100000</Baud>
+              <SelectM>Mode2_CS0_CPOL1_CPHA0</SelectM>
+              <SelectCs>_5</SelectCs>
+              <SelectD>_16</SelectD>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">SPI Config 16 Bits</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="b11af1fc-7462-4634-8563-810b17aeedfd">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>Write_only</ISAct>
+              <SelectedCom>I2C</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>10</WriteRegister>
+              <WriteData>17767</WriteData>
+              <ReadRegister>0</ReadRegister>
+              <ExpectedRead>0</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">
+                <Base64>STJDIFdyaXRlICBSZWcgMTAgPSAweDQ1Njcg</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Communication.I2cSpiCom" Id="ff77f00f-d04c-4a3c-ab46-f9b13ce3662e">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <ISAct>read_test</ISAct>
+              <SelectedCom>I2C</SelectedCom>
+              <NumericMode>true</NumericMode>
+              <StringMode>false</StringMode>
+              <WriteRegister>0</WriteRegister>
+              <WriteData>55</WriteData>
+              <ReadRegister>10</ReadRegister>
+              <ExpectedRead>47768</ExpectedRead>
+              <WriteDataStr />
+              <ExpectedReadStr />
+              <ReadLength>1</ReadLength>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">I2C Read Reg 10</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+      </ChildTestSteps>
+      <OpenTap.Description>Test of communication devices</OpenTap.Description>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
+  </Package.Dependencies>
+</TestPlan>

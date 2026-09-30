@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generated from Tutorial7.drawio — review before use in FTS_SIMULATOR -->
+<DutProfile name="DutCommunication">
+
+<Device type="SpiSlave" name="SPIDEV" response="invert"/>
+<Device type="I2cSlave" name="SI2C" address="0x50"/>
+  <Device type="SerialDevice" name="SSERIAL" echo="false" cts="high">
+    <Rule send="AT" reply="OK"/>
+    <Rule send="GET:ID" reply="SIM SERIAL 1"/>
+  </Device>
+
+
+<Wire from="USPI0_CLK" to="SPIDEV_SCLK"/>
+<Wire from="USPI0_TX" to="SPIDEV_MOSI"/>
+<Wire from="USPI0_RX" to="SPIDEV_MISO"/>
+<Wire from="USPI0_CS" to="SPIDEV_CS"/>
+
+<Wire from="SERIAL_TX" to="SSERIAL_RX"/>
+<Wire from="SERIAL_RX" to="SSERIAL_TX"/>
+<Wire from="SERIAL_RTS" to="SSERIAL_CTS"/>
+<Wire from="SERIAL_CTS" to="SSERIAL_RTS"/>
+
+<Wire from="I2C_SDA" to="SI2C_SDA"/>
+<Wire from="I2C_SCL" to="SI2C_SCL"/>
+
+
+<Fault label="Fault #1"   wireFrom="SERIAL_RX" wireTo="SSERIAL_TX"/>
+<Fault label="Fault #2"   wireFrom="USPI0_CLK" wireTo="SPIDEV_SCLK"/>
+<Fault label="Fault #3"   wireFrom="I2C_SDA" wireTo="SI2C_SDA"/>
+
+</DutProfile>

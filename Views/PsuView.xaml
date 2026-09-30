@@ -1,0 +1,47 @@
+<UserControl x:Class="FTS_Simulator.Views.PsuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="POWER SUPPLY" Style="{StaticResource PanelTitle}"/>
+            <TextBlock Text="{Binding ModelName, StringFormat='  {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Port, StringFormat=' · {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding Channels}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#FF262626" CornerRadius="4" Padding="6" Margin="0,3">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Name}" Foreground="White" FontWeight="Bold" FontFamily="Consolas" FontSize="11" Width="34" VerticalAlignment="Center"/>
+                                <Border Style="{StaticResource StatusPill}">
+                                    <TextBlock Text="{Binding Mode}" Foreground="{StaticResource LcdGreen}" FontFamily="Consolas" FontSize="10"/>
+                                </Border>
+                                <TextBlock Text="{Binding OutputOn, StringFormat='  OUT={0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Border Style="{StaticResource LcdDisplay}" Margin="0,4,0,4">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <TextBlock Style="{StaticResource LcdReadoutSmall}">
+                                        <Run Text="{Binding ReadoutVoltage, StringFormat=F2, Mode=OneWay}"/>
+                                        <Run Text="V"/>
+                                    </TextBlock>
+                                    <TextBlock Text="   "/>
+                                    <TextBlock Style="{StaticResource LcdReadoutSmall}">
+                                        <Run Text="{Binding ReadoutCurrent, StringFormat=F3, Mode=OneWay}"/>
+                                        <Run Text="A"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding SetVoltage, StringFormat='Vset {0:F2}V'}" Style="{StaticResource RackLabel}" Margin="0,0,10,0"/>
+                                <TextBlock Text="{Binding SetCurrentLimit, StringFormat='Ilim {0:F2}A'}" Style="{StaticResource RackLabel}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

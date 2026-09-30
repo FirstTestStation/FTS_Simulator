@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="FTS_Simulator.Views.DutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:FTS_Simulator.Views">
+
+    <UserControl.Resources>
+        <views:BoolToStyleMultiConverter x:Key="BoolToStyleMultiConverter"/>
+
+        <Style x:Key="DutDot" TargetType="Ellipse">
+            <Setter Property="Width" Value="10"/>
+            <Setter Property="Height" Value="10"/>
+            <Setter Property="Fill" Value="#FF2A2A2A"/>
+            <Setter Property="Stroke" Value="#FF474747"/>
+            <Setter Property="StrokeThickness" Value="0.75"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="#FF16222E" BorderBrush="#FF34506B" BorderThickness="1" CornerRadius="4">
+        <DockPanel Margin="12,8,12,10">
+
+            <DockPanel DockPanel.Dock="Top" LastChildFill="True">
+                <!-- Status for the currently loaded XML only (not a history log) -->
+                <Border DockPanel.Dock="Right" Background="#FF0F1820" BorderBrush="#FF34506B"
+                        BorderThickness="1" CornerRadius="2" Padding="6,2" Margin="10,0,0,0"
+                        VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="STATUS" Foreground="#FF6E8A9E" FontFamily="Consolas"
+                                   FontSize="8" FontWeight="Bold" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding ProfileStatusMessage}" Foreground="#FFB0B8C0"
+                                   FontFamily="Consolas" FontSize="9" Margin="6,0,0,0"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="DEVICE UNDER TEST" Style="{StaticResource PanelTitle}"/>
+                    <TextBlock Text="{Binding DutName, StringFormat='  {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
+
+                    <!-- DUT profile picker: every *.xml found in the profiles folder, swaps
+                         Connections/Faults live when a different one is selected. -->
+                    <ComboBox ItemsSource="{Binding AvailableProfiles}" SelectedItem="{Binding SelectedProfile}"
+                              FontFamily="Consolas" FontSize="10" Width="160" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Bottom row: simulated-device boxes on the right (filling right to left),
+                 fault-injection buttons (up to 3, defined in the DUT profile XML) on the left -->
+            <DockPanel DockPanel.Dock="Bottom" LastChildFill="True" Margin="0,8,0,0">
+
+                <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding Devices}"
+                              FlowDirection="RightToLeft" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border FlowDirection="LeftToRight" Background="#FF0F1820" BorderBrush="#FF34506B"
+                                    BorderThickness="1" CornerRadius="4" Padding="10,4" Margin="8,0,0,0"
+                                    ToolTip="{Binding Tip}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" Foreground="{StaticResource LcdGreen}" FontFamily="Consolas"
+                                               FontSize="13" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="SIM" Foreground="{StaticResource LcdGreen}" FontFamily="Consolas"
+                                               FontSize="10" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <ItemsControl ItemsSource="{Binding Faults}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding Label}" Margin="0,0,6,0"
+                                    Command="{Binding DataContext.ToggleFaultCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}">
+                                <Button.Style>
+                                    <MultiBinding Converter="{StaticResource BoolToStyleMultiConverter}">
+                                        <Binding Path="Active"/>
+                                        <Binding Source="{StaticResource FaultButton}"/>
+                                        <Binding Source="{StaticResource ClearFaultButton}"/>
+                                    </MultiBinding>
+                                </Button.Style>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </DockPanel>
+
+            <!-- Connections to the InterconnectIO board, resolved by signal name -->
+            <ItemsControl ItemsSource="{Binding Connections}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Columns="4"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="4,3">
+                            <Ellipse>
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse" BasedOn="{StaticResource DutDot}">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Signal.IsActive}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource LcdGreen}"/>
+                                                <Setter Property="Stroke" Value="{StaticResource LcdGreen}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <TextBlock Text="{Binding DutLabel}" Foreground="#FF888888"
+                                       FontFamily="Consolas" FontSize="9" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DockPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DutProfile>
+
+  <!--
+    ============================================================================
+    MC14599B — 8-Bit Addressable Latch (Motorola/ON Semiconductor)
+    ============================================================================
+    Modelled pins (see Mc14599bDevice in DutViewModel_Devices.cs):
+      A0, A1, A2   target latch address (A2 = MSB)
+      DATA         serial input while writing / addressed latch output while
+                    reading (bidirectional pin: high-Z outside a read cycle)
+      WD           Write Disable (active high = writes blocked)
+      RESET        Master Reset (active high = all latches cleared to 0)
+      CE           Chip Enable  (must be high to write or read)
+      WR           Write/Read  (high = write, low = read)
+      Q0..Q7       parallel outputs, always reflect the state of the 8 latches
+
+    Truth table (from the Motorola MC14099B/MC14599B datasheet):
+
+      +====+====+====+=======+=====================+================+==========+
+      | CE | WR | WD | RESET | Addressed latch     | Other latches  | DATA pin |
+      +====+====+====+=======+=====================+================+==========+
+      | 0  | X  | X  |   0   | no change            | no change      | Z (HiZ)  |
+      | 1  | 1  | 0  |   0   | = DATA (write)        | no change      | input    |
+      | 1  | 1  | 1  |   0   | no change             | no change      | Z (HiZ)  |
+      | 1  | 0  | X  |   0   | no change             | no change      | = Qn     |
+      | X  | X  | X  |   1   | 0                    | 0              | Z/0      |
+      +====+====+====+=======+=====================+================+==========+
+      X = don't care
+      Z = high impedance
+      Qn = current state of the addressed latch
+
+    Summary:
+      - RESET=1                -> all latches are cleared to 0, regardless of anything else.
+      - CE=1, WR=1, WD=0        -> write: the addressed latch (A2:A0) takes the level of DATA.
+      - CE=1, WR=1, WD=1        -> write disabled, no latch changes.
+      - CE=1, WR=0              -> read: DATA outputs the state of the addressed latch (Qn).
+      - CE=0                    -> DATA is high impedance, no write possible.
+      - Q0..Q7 ALWAYS reflect the latches, regardless of CE/WR/WD (parallel outputs,
+        never high impedance).
+
+    CAUTION (real-part timing constraint, not modelled here):
+      A0/A1/A2 must not change while WD is active low, to avoid an unintended
+      write during the address transition.
+  -->
+  <Device type="Mc14599b" name="U5" ce="high" wr="high" wd="high" reset="low" />
+
+  <!-- InterconnectIO wiring: address + write data -->
+  <Wire from="PR0_0" to="U5_A0" />
+  <Wire from="PR0_1" to="U5_A1" />
+  <Wire from="PR0_2" to="U5_A2" />
+  <Wire from="PR0_3" to="U5_DATA" />
+  <Wire from="PR0_4" to="U5_WD" />
+  <Wire from="PR0_5" to="U5_CE" />
+  <Wire from="PR0_6" to="U5_WR" />
+  <Wire from="PR0_7" to="U5_RESET" />
+
+  <!-- Reading the 8 parallel outputs Q0..Q7 -->
+  <Wire from="PR1_0" to="U5_Q0" />
+  <Wire from="PR1_1" to="U5_Q1" />
+  <Wire from="PR1_2" to="U5_Q2" />
+  <Wire from="PR1_3" to="U5_Q3" />
+  <Wire from="PR1_4" to="U5_Q4" />
+  <Wire from="PR1_5" to="U5_Q5" />
+  <Wire from="PR1_6" to="U5_Q6" />
+  <Wire from="PR1_7" to="U5_Q7" />
+  
+  <Wire from="PWR_5V" to="DIG_PWR_IN"/>
+  <Wire from="PWR_5V" to="U5_VDD"/>
+  <Wire from="GND" to="U5_VSS"/>
+  
+<Fault label="Fault #1"   wireFrom="PR0_0" wireTo="U5_A0"/>
+<Fault label="Fault #2"   wireFrom="PR0_3" wireTo="U5_DATA"/>
+<Fault label="Fault #3"   wireFrom="PR0_5" wireTo="U5_CE"/>
+</DutProfile>

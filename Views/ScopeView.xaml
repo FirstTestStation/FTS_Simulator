@@ -1,0 +1,65 @@
+<UserControl x:Class="FTS_Simulator.Views.ScopeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="OSCILLOSCOPE" Style="{StaticResource PanelTitle}"/>
+            <TextBlock Text="{Binding ModelName, StringFormat='  {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Port, StringFormat=' · {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+            <!-- Left: the trace itself, plus state/timebase directly under its own screen -->
+            <StackPanel>
+                <Border Style="{StaticResource LcdDisplay}">
+                    <Grid Width="260" Height="120" ClipToBounds="True">
+                        <ItemsControl ItemsSource="{Binding Channels}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Grid/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Polyline Points="{Binding Points}"
+                                              Stroke="{Binding TraceColor}"
+                                              StrokeThickness="1.3"
+                                              Visibility="{Binding Enabled, Converter={StaticResource BoolToVis}}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <TextBlock Text="{Binding Running, StringFormat='State: {0}'}" Style="{StaticResource RackLabel}"/>
+                    <TextBlock Text="{Binding TimePerDiv, StringFormat='   Timebase: {0:E1} s/div'}" Style="{StaticResource RackLabel}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Right: per-channel data, one compact vertical card per channel -->
+            <ItemsControl ItemsSource="{Binding Channels}" Margin="8,0,0,0" VerticalAlignment="Top">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#FF262626" CornerRadius="3" Padding="5" Margin="0,0,0,4" Width="110">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="8" Height="8" Fill="{Binding TraceColor}" Margin="0,0,4,0"/>
+                                    <TextBlock Text="{Binding Name}" Foreground="White" FontFamily="Consolas" FontSize="11"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding Enabled, StringFormat='ON={0}'}" Style="{StaticResource RackLabel}" Margin="0,2,0,0"/>
+                                <TextBlock Text="{Binding VoltsPerDiv, StringFormat='{}{0:F2}V/d'}" Style="{StaticResource RackLabel}"/>
+                                <!-- These come from the connected probe (Probe == null when
+                                     nothing is plugged in) — same values pushed into the real
+                                     MEASU:...:VAL?/FREQ? queries, see ScopeViewModel. -->
+                                <TextBlock Text="{Binding Probe.Frequency, StringFormat='{}{0:F0}Hz', FallbackValue=—, TargetNullValue=—}" Style="{StaticResource RackLabel}"/>
+                                <TextBlock Text="{Binding Probe.Amplitude, StringFormat='{}{0:F2}Vpk', FallbackValue=—, TargetNullValue=—}" Style="{StaticResource RackLabel}"/>
+                                <TextBlock Text="{Binding Probe.Shape, FallbackValue=—, TargetNullValue=—}" Style="{StaticResource RackLabel}"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

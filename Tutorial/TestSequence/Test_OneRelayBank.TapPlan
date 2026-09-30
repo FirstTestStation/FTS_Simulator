@@ -1,0 +1,1590 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestPlan type="OpenTap.TestPlan">
+  <Steps>
+    <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
+      <Name Metadata="Step Name">Tuturial #4: OneRelayBank</Name>
+      <ChildTestSteps>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
+          <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Analog.RelayAction" Id="12bc381f-d775-465f-9150-138668c2fc92">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <RelayLPR1>Open_Only</RelayLPR1>
+              <RelayLPR2>Open_Only</RelayLPR2>
+              <RelayHPR1>Open_Only</RelayHPR1>
+              <RelaySSR1>Open_Only</RelaySSR1>
+              <Relay5VDUT>Open_Only</Relay5VDUT>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Isolated Relay Control</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Analog.OCAction" Id="9610b36d-3f3c-4294-b405-3fd87b927b70">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <OC1>Open</OC1>
+              <OC2>Open</OC2>
+              <OC3>Open</OC3>
+              <OC1r>NoRead</OC1r>
+              <OC2r>NoRead</OC2r>
+              <OC3r>NoRead</OC3r>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Collector Transistor Control</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Digital.Portscfg" Id="98661789-a351-4194-9953-526eb1f02a34">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <Selectedfct>Write_only</Selectedfct>
+              <PublishResults>true</PublishResults>
+              <P0Byte>
+                <Value>0</Value>
+                <IsEnabled>true</IsEnabled>
+              </P0Byte>
+              <P1Byte>
+                <Value>0</Value>
+                <IsEnabled>true</IsEnabled>
+              </P1Byte>
+              <P0b7>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b7>
+              <P0b6>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b6>
+              <P0b5>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b5>
+              <P0b4>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b4>
+              <P0b3>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b3>
+              <P0b2>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b2>
+              <P0b1>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b1>
+              <P0b0>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P0b0>
+              <P1b7>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b7>
+              <P1b6>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b6>
+              <P1b5>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b5>
+              <P1b4>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b4>
+              <P1b3>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b3>
+              <P1b2>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b2>
+              <P1b1>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b1>
+              <P1b0>
+                <Value>Input</Value>
+                <IsEnabled>false</IsEnabled>
+              </P1b0>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Dual Ports 8-bits Direction Write/Read</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.GPIO.GpioIO" Id="f475d91b-c2b9-497d-96f3-743ca39707b0">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedgAct>Write_only</SelectedgAct>
+              <PublishResults>true</PublishResults>
+              <M1IO0>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </M1IO0>
+              <M1IO1>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </M1IO1>
+              <S1IO8>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </S1IO8>
+              <S1IO9>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </S1IO9>
+              <FLAG>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </FLAG>
+              <CTRL>
+                <Value>Low</Value>
+                <IsEnabled>true</IsEnabled>
+              </CTRL>
+              <M0_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </M0_Gpios>
+              <S1_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </S1_Gpios>
+              <S2_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </S2_Gpios>
+              <S3_Gpios>
+                <GpioBitRow>
+                  <Pin>0</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>1</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>2</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>3</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>4</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>5</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>6</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>7</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>8</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>9</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>10</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>11</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>12</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>13</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>14</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>15</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>16</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>17</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>18</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>19</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>20</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>21</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>22</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>23</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>24</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>25</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>26</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>27</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+                <GpioBitRow>
+                  <Pin>28</Pin>
+                  <IsEnabled>false</IsEnabled>
+                  <Value>Low</Value>
+                </GpioBitRow>
+              </S3_Gpios>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">GPIO Input/Output Bit Write/Read</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.OpenBank" Id="5da0dde1-5590-46a1-9d64-e9209a7e3fb8">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <OpenBank1>true</OpenBank1>
+              <OpenBank2>true</OpenBank2>
+              <OpenBank3>true</OpenBank3>
+              <OpenBank4>true</OpenBank4>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>false</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Single Bank</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.DialogStep" Id="dd43b0b1-c39a-4fd8-b3f1-5b77c3bc3ccc">
+          <Message>Select DutOneRelayBank on FTS_Simulator</Message>
+          <Title>DutProfile</Title>
+          <Buttons>OkCancel</Buttons>
+          <PositiveAnswer>Pass</PositiveAnswer>
+          <NegativeAnswer>Aborted</NegativeAnswer>
+          <UseTimeout>false</UseTimeout>
+          <Timeout>5</Timeout>
+          <DefaultAnswer>NotSet</DefaultAnswer>
+          <ShowPicture>false</ShowPicture>
+          <PictureSource />
+          <PictureDescription />
+          <Name Metadata="Step Name">Dialog to Select DUT</Name>
+          <ChildTestSteps />
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="373f6ad7-759d-4424-8e2d-1718c296f149">
+          <Name Metadata="Step Name">1.0 DAC Validation</Name>
+          <ChildTestSteps>
+            <TestStep type="InterconnectIOBox.Analog.WriteDac" Id="e2dbcb85-a6fe-40cd-9dac-f558981ed9b3">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedAct>Write_only</SelectedAct>
+              <Vdefault>false</Vdefault>
+              <SetVolt>2.3</SetVolt>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Set DAC Value 2.3V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="2e4a8000-c63b-45f6-bce9-569f1bc693e0">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>Close</CH0>
+              <CH1>_</CH1>
+              <CH2>_</CH2>
+              <CH3>_</CH3>
+              <CH4>_</CH4>
+              <CH5>_</CH5>
+              <CH6>_</CH6>
+              <CH7>Close</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close CH0 and  DMM</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="101c346d-832e-4bfa-9e26-9192548ef895">
+              <DelaySecs>0.25</DelaySecs>
+              <Name Metadata="Step Name">Delay Close relay DMM</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="2a2e3eed-605d-4a5e-b66c-dbbf1864258a">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>2.25</LowLimit>
+              <HighLimit>2.35</HighLimit>
+              <MeasuredValue>2.3</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure DAC</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="969d9b12-664c-4ab2-8946-f572c73ddf21">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>Close</CH0>
+              <CH1>_</CH1>
+              <CH2>_</CH2>
+              <CH3>_</CH3>
+              <CH4>_</CH4>
+              <CH5>Close</CH5>
+              <CH6>_</CH6>
+              <CH7>Open</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close CH0 and  ADC0</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Analog.ReadADC" Id="9aaedb0f-1840-4c8a-bf7e-d239cce7e181">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedAdc>ADC0</SelectedAdc>
+              <LowerLimit>2.25</LowerLimit>
+              <UpperLimit>2.35</UpperLimit>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">
+                <Base64>TWVhc3VyZSBBREMwIA==</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="1c7b18c1-f5b2-4fcc-8f95-b4bb8ab6ff42">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>Close</CH0>
+              <CH1>_</CH1>
+              <CH2>_</CH2>
+              <CH3>_</CH3>
+              <CH4>_</CH4>
+              <CH5>Open</CH5>
+              <CH6>Close</CH6>
+              <CH7>_</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close CH0 and  ADC1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Analog.ReadADC" Id="d6dfb20a-3577-497e-ba0f-79d8b1d8d0aa">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedAdc>ADC1</SelectedAdc>
+              <LowerLimit>2.25</LowerLimit>
+              <UpperLimit>2.35</UpperLimit>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Measure ADC1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="6babd2a8-983b-4e0c-bd8a-debbbecd9d89">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>Close</CH0>
+              <CH1>_</CH1>
+              <CH2>_</CH2>
+              <CH3>Close</CH3>
+              <CH4>_</CH4>
+              <CH5>Open</CH5>
+              <CH6>Open</CH6>
+              <CH7>_</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close CH0 and  Scope CH1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="6269b14c-1a42-4c86-8e93-8db36ea17a57">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <ChannelName>CH1</ChannelName>
+              <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
+              <VertScale>
+                <Value>1 V/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </VertScale>
+              <VertPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </VertPosition>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Attenuation>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Attenuation>
+              <Bandwidth>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <TriggerType>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerSlope>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerMode>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <Name Metadata="Step Name">Scope Quick Setup for CH1 ADC</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="06d05674-8789-4369-af7c-f6c5afbe86b4">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Amplitude</MeasureParameter>
+              <LowLimit>2.25</LowLimit>
+              <HighLimit>2.35</HighLimit>
+              <Name Metadata="Step Name">
+                <Base64>U2NvcGUgTWVhc3VyZSBDSDEg</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="f6f96073-aa25-443e-a37c-7ed9f6c61e07">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>Close</CH0>
+              <CH1>_</CH1>
+              <CH2>_</CH2>
+              <CH3>Open</CH3>
+              <CH4>Close</CH4>
+              <CH5>_</CH5>
+              <CH6>_</CH6>
+              <CH7>_</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close CH0 and  Scope CH2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="5cac5e9e-efdd-4ad8-a60a-2c44226e75bf">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <ChannelName>CH2</ChannelName>
+              <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
+              <VertScale>
+                <Value>1 V/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </VertScale>
+              <VertPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </VertPosition>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Attenuation>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Attenuation>
+              <Bandwidth>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <TriggerType>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerSlope>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerMode>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <Name Metadata="Step Name">Scope Quick Setup for CH2 ADC</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="b044d963-8c9a-47fd-b5be-21235059f330">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH2</ChannelName>
+              <MeasureParameter>Amplitude</MeasureParameter>
+              <LowLimit>2.25</LowLimit>
+              <HighLimit>2.35</HighLimit>
+              <Name Metadata="Step Name">Scope Measure CH2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.OpenBank" Id="5b8caf88-7e94-4cc9-9f1c-ed5268cc3890">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <OpenBank1>true</OpenBank1>
+              <OpenBank2>false</OpenBank2>
+              <OpenBank3>false</OpenBank3>
+              <OpenBank4>false</OpenBank4>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Bank1 DAC</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="a86829f5-a3ee-449c-a6b0-2914b939447a">
+          <Name Metadata="Step Name">2.0 AWG Validation</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_AWG.AwgFunction" Id="d9d17d44-aa4e-40e5-94d5-ac3eb8259c5d">
+              <Awg Source="OpenTap.InstrumentSettings">AWG</Awg>
+              <Waveform>Sine</Waveform>
+              <ArbWaveformName></ArbWaveformName>
+              <SetFrequency>true</SetFrequency>
+              <Frequency>10000</Frequency>
+              <SetAmplitude>true</SetAmplitude>
+              <Amplitude>1.85</Amplitude>
+              <SetOffset>false</SetOffset>
+              <Offset>0</Offset>
+              <Name Metadata="Step Name">AWG Function</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_AWG.AwgMeasure" Id="e4550dd1-e84f-4d33-a16d-74432fa056a6">
+              <Awg Source="OpenTap.InstrumentSettings">AWG</Awg>
+              <Target>Amplitude</Target>
+              <LowLimit>1.84</LowLimit>
+              <HighLimit>1.86</HighLimit>
+              <Name Metadata="Step Name">AWG Readback Measure</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="c1ebd615-01f3-40fb-b0a4-6fb2096970a3">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>_</CH0>
+              <CH1>Close</CH1>
+              <CH2>_</CH2>
+              <CH3>Close</CH3>
+              <CH4>_</CH4>
+              <CH5>_</CH5>
+              <CH6>_</CH6>
+              <CH7>_</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close Relays  AWG and  Scope CH1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="4767665d-d857-4afc-bbb8-ce7904f88658">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <ChannelName>CH1</ChannelName>
+              <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
+              <VertScale>
+                <Value>500 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </VertScale>
+              <VertPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </VertPosition>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Attenuation>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Attenuation>
+              <Bandwidth>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <TriggerType>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerSlope>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerMode>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <Name Metadata="Step Name">Scope Quick Setup for CH1 AWG</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="ce2b733a-a388-422e-b238-97fd67c71f25">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Amplitude</MeasureParameter>
+              <LowLimit>1.84</LowLimit>
+              <HighLimit>1.86</HighLimit>
+              <Name Metadata="Step Name">Scope Measure CH1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="c178c934-8791-40a8-8e42-7e4eaa5e2d20">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>_</CH0>
+              <CH1>Close</CH1>
+              <CH2>_</CH2>
+              <CH3>Open</CH3>
+              <CH4>Close</CH4>
+              <CH5>_</CH5>
+              <CH6>_</CH6>
+              <CH7>_</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close Relays  AWG and  Scope CH2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="53ddaad5-75ba-4a20-8b0f-ecdd101ebf63">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <ChannelName>CH2</ChannelName>
+              <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
+              <VertScale>
+                <Value>500 mV/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </VertScale>
+              <VertPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </VertPosition>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Attenuation>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Attenuation>
+              <Bandwidth>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <TriggerType>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerSlope>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerMode>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <Name Metadata="Step Name">Scope Quick Setup for CH2 AWG</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="871c1eca-cf4a-4750-b6c0-6b7949bfe308">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH2</ChannelName>
+              <MeasureParameter>Amplitude</MeasureParameter>
+              <LowLimit>1.84</LowLimit>
+              <HighLimit>1.86</HighLimit>
+              <Name Metadata="Step Name">Scope Measure CH2 default</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="3d6d8bda-cb06-4bba-a776-5879c474946e">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>_</CH0>
+              <CH1>Close</CH1>
+              <CH2>_</CH2>
+              <CH3>_</CH3>
+              <CH4>Open</CH4>
+              <CH5>_</CH5>
+              <CH6>_</CH6>
+              <CH7>Close</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">
+                <Base64>Q2xvc2UgQVdHIGFuZCAgRE1NIA==</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmFunction" Id="ab7a70f7-6149-4503-b609-3aedeb161c3d">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <Function>AC Volt</Function>
+              <SelectedRange>2V</SelectedRange>
+              <SelectedSpeed>Medium</SelectedSpeed>
+              <SelectedTrigger>Internal</SelectedTrigger>
+              <Name Metadata="Step Name">DMM Function to AC</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="a856c1b0-f6e7-4d57-8d21-29cc9dbc8576">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>1.84</LowLimit>
+              <HighLimit>1.86</HighLimit>
+              <MeasuredValue>1.85</MeasuredValue>
+              <MeasuredUnit>Vac</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure AWG</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.OpenBank" Id="23fd7189-5c12-43d0-be31-9e1927f73577">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <OpenBank1>true</OpenBank1>
+              <OpenBank2>false</OpenBank2>
+              <OpenBank3>false</OpenBank3>
+              <OpenBank4>false</OpenBank4>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Bank1 AWG</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="23c1c3e9-e303-43e8-a972-07afb931edef">
+          <Name Metadata="Step Name">3.0 PSU Validation</Name>
+          <ChildTestSteps>
+            <TestStep type="FTS_PSU.PsuSetOutput" Id="e289ef72-ff27-4aed-8083-16296c504201">
+              <Psu Source="OpenTap.InstrumentSettings">PSU</Psu>
+              <ChannelName>(default)</ChannelName>
+              <SetVoltageRange>false</SetVoltageRange>
+              <VoltageRangeName>(no change)</VoltageRangeName>
+              <SetVoltage>true</SetVoltage>
+              <Voltage>2.9</Voltage>
+              <SetCurrent>true</SetCurrent>
+              <Current>0.1</Current>
+              <Name Metadata="Step Name">PSU Set Output to 2.9V</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_PSU.PsuOutputControl" Id="bfd12164-c5d2-4d88-ab76-111623deee47">
+              <Psu Source="OpenTap.InstrumentSettings">PSU</Psu>
+              <ChannelName>(default)</ChannelName>
+              <OutputState>Enable</OutputState>
+              <VerifyState>true</VerifyState>
+              <Name Metadata="Step Name">PSU Output Control</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="af6d913b-fc34-470f-87b8-3d4c449197eb">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>_</CH0>
+              <CH1>_</CH1>
+              <CH2>Close</CH2>
+              <CH3>_</CH3>
+              <CH4>_</CH4>
+              <CH5>Close</CH5>
+              <CH6>_</CH6>
+              <CH7>_</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close Relays  PSU and  DAC0</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Analog.ReadADC" Id="03984538-2a2c-44b0-88d1-2c11addebb3b">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedAdc>ADC0</SelectedAdc>
+              <LowerLimit>2.89</LowerLimit>
+              <UpperLimit>2.91</UpperLimit>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Measure ADC0 from PSU</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="fffc98cb-9c8f-42e7-84e0-bf457ce7d67c">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>_</CH0>
+              <CH1>_</CH1>
+              <CH2>Close</CH2>
+              <CH3>_</CH3>
+              <CH4>_</CH4>
+              <CH5>Open</CH5>
+              <CH6>Close</CH6>
+              <CH7>_</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close Relays  PSU and  DAC1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Analog.ReadADC" Id="18c42854-ab48-4db1-97ee-b4c062b99423">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedAdc>ADC1</SelectedAdc>
+              <LowerLimit>2.89</LowerLimit>
+              <UpperLimit>2.91</UpperLimit>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">
+                <Base64>TWVhc3VyZSBBREMxIGZyb20gUFNVIA==</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="744e6a8a-2d30-44c4-b21e-3f5fffefa642">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>_</CH0>
+              <CH1>_</CH1>
+              <CH2>Close</CH2>
+              <CH3>_</CH3>
+              <CH4>_</CH4>
+              <CH5>_</CH5>
+              <CH6>Open</CH6>
+              <CH7>Close</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close Relays  PSU and  DMM</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmFunction" Id="576be83e-194c-41df-adee-652034d4ce01">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <Function>DC Volt</Function>
+              <SelectedRange>Auto</SelectedRange>
+              <SelectedSpeed>Medium</SelectedSpeed>
+              <SelectedTrigger>Internal</SelectedTrigger>
+              <Name Metadata="Step Name">DMM Function</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_DMM.DmmMeasure" Id="7821c614-86e4-4458-8371-22df1c359f6b">
+              <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
+              <TargetDisplay>Primary</TargetDisplay>
+              <LowLimit>2.89</LowLimit>
+              <HighLimit>2.91</HighLimit>
+              <MeasuredValue>2.9</MeasuredValue>
+              <MeasuredUnit>Vdc</MeasuredUnit>
+              <Name Metadata="Step Name">DMM Measure PSU</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="c6da8520-7b2a-440f-99b4-cdcc703d72c4">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>_</CH0>
+              <CH1>_</CH1>
+              <CH2>Close</CH2>
+              <CH3>Close</CH3>
+              <CH4>_</CH4>
+              <CH5>Open</CH5>
+              <CH6>_</CH6>
+              <CH7>Open</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close Relays  PSU and  SCOPE1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="aad19fe0-5337-4af7-bb95-c6b66ca7eebc">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <ChannelName>CH1</ChannelName>
+              <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
+              <VertScale>
+                <Value>2 V/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </VertScale>
+              <VertPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </VertPosition>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Attenuation>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Attenuation>
+              <Bandwidth>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <TriggerType>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerSlope>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerMode>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <Name Metadata="Step Name">Scope Quick Setup for CH1 PSU</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="5bf9999f-c030-4988-a20d-b31aaeaba6b1">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH1</ChannelName>
+              <MeasureParameter>Amplitude</MeasureParameter>
+              <LowLimit>2.89</LowLimit>
+              <HighLimit>2.91</HighLimit>
+              <Name Metadata="Step Name">Scope Measure CH1 PSU</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.RBank" Id="bc671e20-28d2-4877-939c-ac349888f581">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <SelectedBank>BANK1</SelectedBank>
+              <CH0>_</CH0>
+              <CH1>_</CH1>
+              <CH2>Close</CH2>
+              <CH3>Open</CH3>
+              <CH4>Close</CH4>
+              <CH5>_</CH5>
+              <CH6>_</CH6>
+              <CH7>_</CH7>
+              <COM>_</COM>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Close Relays  PSU and  SCOPE2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="20cdaff7-e91b-4280-9ec7-4992625343ab">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <SetTimebaseScale>true</SetTimebaseScale>
+              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <Position>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </Position>
+              <ChannelName>CH2</ChannelName>
+              <TurnOffOtherChannelsIfOn>false</TurnOffOtherChannelsIfOn>
+              <VertScale>
+                <Value>1 V/div</Value>
+                <IsEnabled>true</IsEnabled>
+              </VertScale>
+              <VertPosition>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </VertPosition>
+              <Coupling>
+                <Value>DC</Value>
+                <IsEnabled>true</IsEnabled>
+              </Coupling>
+              <Attenuation>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Attenuation>
+              <Bandwidth>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </Bandwidth>
+              <TriggerType>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerType>
+              <TriggerSource>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSource>
+              <TriggerLevel>
+                <Value>0</Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerLevel>
+              <TriggerSlope>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerSlope>
+              <TriggerMode>
+                <Value></Value>
+                <IsEnabled>false</IsEnabled>
+              </TriggerMode>
+              <Name Metadata="Step Name">
+                <Base64>U2NvcGUgUXVpY2sgU2V0dXAgZm9yIENIMiBQU1Ug</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_SCOPE.ScopeMeasure" Id="269592fb-8154-4e54-a977-ca7914b423c1">
+              <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
+              <ChannelName>CH2</ChannelName>
+              <MeasureParameter>Amplitude</MeasureParameter>
+              <LowLimit>2.89</LowLimit>
+              <HighLimit>2.91</HighLimit>
+              <Name Metadata="Step Name">
+                <Base64>U2NvcGUgTWVhc3VyZSBDSDIgUFNVIA==</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="InterconnectIOBox.Relay.OpenBank" Id="42b1402e-3d26-49bc-a30a-55057079faea">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <OpenBank1>true</OpenBank1>
+              <OpenBank2>false</OpenBank2>
+              <OpenBank3>false</OpenBank3>
+              <OpenBank4>false</OpenBank4>
+              <VerifyRoute>false</VerifyRoute>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">Open Bank1 PSU</Name>
+              <ChildTestSteps />
+            </TestStep>
+          </ChildTestSteps>
+        </TestStep>
+      </ChildTestSteps>
+      <OpenTap.Description>Source Instruments are connected directly to measure instruments</OpenTap.Description>
+    </TestStep>
+  </Steps>
+  <Package.Dependencies>
+    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
+    <Package Name="FTS_DMM" Version="^1.0.0" />
+    <Package Name="FTS_SCOPE" Version="^1.0.0" />
+    <Package Name="FTS_AWG" Version="^1.0.0" />
+    <Package Name="FTS_PSU" Version="^1.0.0" />
+  </Package.Dependencies>
+</TestPlan>

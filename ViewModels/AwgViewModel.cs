@@ -1,0 +1,229 @@
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Threading;
+using System.Xml.Linq;
+using FTS_Simulator.MVVM;
+using SimulatorApp;
+
+namespace FTS_Simulator.ViewModels
+{
+    public enum WaveShape { Sine, Square, Triangle, Sawtooth, Noise }
+
+    public class AwgChannel : ViewModelBase, ILiveSignalSource
+    {
+        public string Name { get; set; } = "CH1";
+
+        // Command prefix for this channel as found in the XML, e.g. "CH1:".
+        // Empty for single-channel instruments (e.g. the 33120A) whose
+        // commands are global: FREQ, VOLT, VOLT:OFFS, with no channel prefix.
+        public string Prefix { get; set; } = "";
+
+        private WaveShape _shape = WaveShape.Sine;
+        public WaveShape Shape { get => _shape; set => SetField(ref _shape, value); }
+
+        private double _frequency = 1000;
+        public double Frequency { get => _frequency; set => SetField(ref _frequency, value); }
+
+        private double _amplitude = 1.0;
+        public double Amplitude { get => _amplitude; set => SetField(ref _amplitude, value); }
+
+        private double _offset = 0;
+        public double Offset { get => _offset; set => SetField(ref _offset, value); }
+
+        private bool _outputOn = true;
+        public bool OutputOn { get => _outputOn; set => SetField(ref _outputOn, value); }
+
+        private bool _fault;
+        public bool Fault { get => _fault; set => SetField(ref _fault, value); }
+
+        private PointCollection _preview = new();
+        public PointCollection Preview { get => _preview; set => SetField(ref _preview, value); }
+
+        // ILiveSignalSource: a generic (non-waveform-aware) consumer only gets a
+        // scalar peak/offset reading — a real scope drawing this channel's actual
+        // waveform (see ScopeViewModel.UpdateTraces) special-cases AwgChannel instead.
+        public double Voltage => Amplitude + Offset;
+        public double Current => 0; // Not current-limited in this simulator.
+        public bool IsLive => OutputOn && !Fault;
+    }
+
+    /// <summary>
+    /// Fully SCPI-driven simulated arbitrary waveform generator. Every command it
+    /// understands comes from the loaded AwgSim XML via <see cref="InstSimulator"/> —
+    /// swapping the XML file is enough to support a different AWG model, no code change.
+    /// Channels are auto-detected from any "CHn:" command prefixes present in that XML;
+    /// single-channel instruments (like the 33120A) get one implicit channel with no prefix.
+    /// Only the fault-injection buttons are manual — everything else is set remotely.
+    /// </summary>
+    public class AwgViewModel : ViewModelBase
+    {
+        private readonly DispatcherTimer _timer;
+        private readonly Random _rng = new();
+        private readonly InstSimulator _sim;
+        private double _phase;
+        public const double W = 280, H = 90;
+
+        public string ModelName => _sim.ModelName;
+        public string Port => _sim.DefaultPort ?? "";
+
+        // Exposed so the same instrument's serial-side (com0com) host can reuse this
+        // exact instance instead of loading the XML into a second, diverging InstSimulator.
+        public InstSimulator Simulator => _sim;
+
+        public ObservableCollection<AwgChannel> Channels { get; } = new();
+
+        public RelayCommand InjectFaultCommand { get; }
+        public RelayCommand ClearFaultCommand { get; }
+
+        // sharedSimulator: the SAME InstSimulator instance used by whatever else talks
+        // to this AWG (e.g. the serial/com0com listener in StartSerialInstruments()).
+        // Passing a shared instance keeps the TCP-facing preview and the serial-facing
+        // driver session in sync on one state instead of drifting apart. If it hasn't
+        // been loaded yet, this constructor loads it; if it's already loaded (someone
+        // else got there first), it's reused as-is.
+        // xmlProfilePath: path to the AwgSim XML file for the currently selected
+        // instrument model (e.g. Keysight_33120A.xml). Pointing this at a different
+        // file is the only thing needed to support a different model.
+        public AwgViewModel(InstSimulator sharedSimulator, string xmlProfilePath)
+        {
+            _sim = sharedSimulator;
+
+            InjectFaultCommand = new RelayCommand(ch => { if (ch is AwgChannel c) c.Fault = true; });
+            ClearFaultCommand = new RelayCommand(ch => { if (ch is AwgChannel c) c.Fault = false; });
+
+            if (_sim.ModelName == "Unknown")
+                _sim.LoadConfig(xmlProfilePath);
+
+            BuildChannelsFromXml(xmlProfilePath);
+            RefreshChannelsFromXmlState();
+
+            _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(80) };
+            _timer.Tick += (_, _) => Update();
+            _timer.Start();
+        }
+
+        // Convenience overload for standalone use (no shared serial-side instance),
+        // e.g. quick testing of the panel in isolation.
+        public AwgViewModel(string xmlProfilePath) : this(new InstSimulator(), xmlProfilePath) { }
+
+        // Scans the XML for "CHn:" command prefixes to discover channels generically.
+        // Falls back to a single implicit channel (no prefix) for instruments whose
+        // commands are global rather than per-channel, like the 33120A.
+        private void BuildChannelsFromXml(string xmlProfilePath)
+        {
+            var doc = XDocument.Load(xmlProfilePath);
+            var prefixRegex = new Regex(@"^(CH\d+):", RegexOptions.IgnoreCase);
+
+            var prefixes = doc.Descendants("Pair")
+                .Select(p => (string?)p.Attribute("command"))
+                .Where(c => c != null)
+                .Select(c => prefixRegex.Match(c!))
+                .Where(m => m.Success)
+                .Select(m => m.Groups[1].Value.ToUpperInvariant())
+                .Distinct()
+                .OrderBy(p => p)
+                .ToList();
+
+            if (prefixes.Count == 0)
+                prefixes.Add(""); // single implicit channel, no prefix
+
+            foreach (var prefix in prefixes)
+            {
+                Channels.Add(new AwgChannel
+                {
+                    Name = prefix == "" ? "OUT1" : prefix,
+                    Prefix = prefix == "" ? "" : prefix + ":"
+                });
+            }
+        }
+
+        // Reads back current values from the simulator so the UI reflects whatever
+        // was just set remotely — using whichever query syntax this model's XML
+        // actually defines. Fields with no matching query in the XML keep their
+        // last value (or, for OutputOn, default to "always on" like the 33120A).
+        private void RefreshChannelsFromXmlState()
+        {
+            foreach (var ch in Channels)
+            {
+                TryQuery(ch, new[] { "FUNC?", "FUNCTION?" }, v => ch.Shape = ParseShape(v));
+                TryQuery(ch, new[] { "FREQ?", "FREQUENCY?" }, v => ch.Frequency = ParseD(v, ch.Frequency));
+                TryQuery(ch, new[] { "VOLT?", "VOLTAGE?" }, v => ch.Amplitude = ParseD(v, ch.Amplitude));
+                TryQuery(ch, new[] { "VOLT:OFFS?", "VOLTAGE:OFFSET?" }, v => ch.Offset = ParseD(v, ch.Offset));
+
+                if (!TryQuery(ch, new[] { "OUTP?", "OUTP:STAT?", "OUTPUT?" }, v => ch.OutputOn = v == "1"))
+                    ch.OutputOn = true; // no output-enable command in this XML -> always on
+            }
+        }
+
+        // Tries each candidate query suffix in order and applies the first one the
+        // loaded XML actually defines. Returns false if none of them exist.
+        private bool TryQuery(AwgChannel ch, string[] candidateSuffixes, Action<string> apply)
+        {
+            foreach (var suffix in candidateSuffixes)
+            {
+                string query = ch.Prefix + suffix;
+                if (!_sim.HasQuery(query)) continue;
+
+                var resp = _sim.GetFullResponse(query).Text;
+                if (string.IsNullOrWhiteSpace(resp)) continue;
+
+                apply(resp.Trim());
+                return true;
+            }
+            return false;
+        }
+
+        private static double ParseD(string s, double fallback) =>
+            double.TryParse(s, System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : fallback;
+
+        private static WaveShape ParseShape(string s) => s.ToUpperInvariant() switch
+        {
+            "SIN" => WaveShape.Sine,
+            "SQUARE" or "SQU" => WaveShape.Square,
+            "TRIANGLE" or "TRI" => WaveShape.Triangle,
+            "RAMP" => WaveShape.Sawtooth,
+            "NOISE" => WaveShape.Noise,
+            _ => WaveShape.Sine
+        };
+
+        private void Update()
+        {
+            // Re-read state on every tick (not just after HandleScpiCommand) so
+            // changes made via the serial/com0com path — which talks to the same
+            // shared InstSimulator but never goes through HandleScpiCommand — are
+            // reflected here too, regardless of which transport issued the command.
+            RefreshChannelsFromXmlState();
+
+            _phase += 0.1;
+            foreach (var ch in Channels)
+            {
+                var pts = new PointCollection();
+                if (ch.OutputOn && !ch.Fault)
+                {
+                    for (int i = 0; i < 150; i++)
+                    {
+                        double angle = 2 * Math.PI * 2 * i / 150.0 + _phase;
+                        double v = ch.Shape switch
+                        {
+                            WaveShape.Sine => Math.Sin(angle),
+                            WaveShape.Square => Math.Sign(Math.Sin(angle)),
+                            WaveShape.Triangle => (2 / Math.PI) * Math.Asin(Math.Sin(angle)),
+                            WaveShape.Sawtooth => 2 * (angle / (2 * Math.PI) - Math.Floor(angle / (2 * Math.PI) + 0.5)),
+                            WaveShape.Noise => _rng.NextDouble() * 2 - 1,
+                            _ => 0
+                        };
+                        double x = i / 150.0 * W;
+                        double y = H / 2 - v * (H / 2 - 8);
+                        pts.Add(new Point(x, y));
+                    }
+                }
+                ch.Preview = pts;
+            }
+        }
+    }
+}

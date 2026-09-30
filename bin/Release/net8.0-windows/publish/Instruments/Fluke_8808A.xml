@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fluke 8808A — Dual-Display Digital Multimeter
+  Simulator profile for InstSimulator (com0com serial loopback).
+
+  COVERAGE: IEEE-488 common, remote/local, all function selects, range/rate/autorange,
+  trigger source, REL/dB/HOLD/MIN-MAX/COMPARE modifiers, FORMAT, primary +
+  secondary display fetch. Save/recall slots accepted but not modeled.
+
+  ADJUST "port" BELOW to match the com0com virtual COM port pair you have
+  reserved for this instrument (the OpenTAP driver connects to the other
+  end of that pair).
+  Prompts: SuccessPrompt="=>" (only success prompt is modeled by
+  InstSimulator — CommandErrorPrompt "?>" / ExecutionErrorPrompt "!>"
+  from the real instrument are not simulated here).
+  Typical RS-232: 9600 8N1 (adjust <Protocol> if your real unit differs).
+-->
+<DmmSim model="Fluke_8808A" prompt="=&gt;" port="COM24">
+      <Protocol BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" NewLine="\n"/>
+
+      <!-- IEEE-488 common -->
+      <Pair command="*IDN?" response="FLUKE,8808A,0,V1.0"/>
+      <Pair command="*RST" response=""/>
+      <Pair command="*CLS" response=""/>
+      <Pair command="*TRG" response=""/>
+      <Pair command="*STB?" response="0"/>
+      <Pair command="*ESR?" response="0"/>
+      <Pair command="*SRE?" response="0"/>
+      <Pair command="*ESE?" response="0"/>
+      <Pair command="*OPC?" response="1"/>
+      <Pair command="SERIAL?" response="113355"/>
+
+      <!-- Remote / local -->
+      <Pair command="REMS" response=""/>
+      <Pair command="RWLS" response=""/>
+      <Pair command="LOCS" response=""/>
+      <Pair command="LWLS" response=""/>
+      <Pair command="CLR2" response=""/>
+
+      <!-- Function selection (primary display) — bare mnemonics, no space -->
+      <Pair command="VDC" Query="FUNC?"/>
+      <Pair command="VAC" Query="FUNC?"/>
+      <Pair command="VACDC" Query="FUNC?"/>
+      <Pair command="ADC" Query="FUNC?"/>
+      <Pair command="AAC" Query="FUNC?"/>
+      <Pair command="AACDC" Query="FUNC?"/>
+      <Pair command="OHMS" Query="FUNC?"/>
+      <Pair command="FREQ" Query="FUNC?"/>
+      <Pair command="CONT" Query="FUNC?"/>
+      <Pair command="DIODE" Query="FUNC?"/>
+      <Pair command="FUNC?" response="VDC"/>
+
+      <!-- Function selection (secondary display) — independent state from the
+           primary display's FUNC?/FUNC1?, e.g. VDC on display 1 while display 2
+           shows FREQ2 at the same time. QueryValue is required here: unlike the
+           primary display's bare mnemonics (where the command text IS the value,
+           e.g. VDC -> "VDC"), the command text includes the trailing "2" and must
+           not be stored verbatim. -->
+      <Pair command="VDC2" Query="FUNC2?" QueryValue="VDC"/>
+      <Pair command="VAC2" Query="FUNC2?" QueryValue="VAC"/>
+      <Pair command="VACDC2" Query="FUNC2?" QueryValue="VACDC"/>
+      <Pair command="ADC2" Query="FUNC2?" QueryValue="ADC"/>
+      <Pair command="AAC2" Query="FUNC2?" QueryValue="AAC"/>
+      <Pair command="AACDC2" Query="FUNC2?" QueryValue="AACDC"/>
+      <Pair command="OHMS2" Query="FUNC2?" QueryValue="OHMS"/>
+      <Pair command="FREQ2" Query="FUNC2?" QueryValue="FREQ"/>
+      <Pair command="CONT2" Query="FUNC2?" QueryValue="CONT"/>
+      <Pair command="DIODE2" Query="FUNC2?" QueryValue="DIODE"/>
+      <Pair command="FUNC2?" response="VDC"/>
+
+      <!-- Range / rate / autorange / trigger -->
+      <Pair command="RANGE" Query="RANGE1?"/>
+      <Pair command="RANGE?" response="AUTO"/>
+      <Pair command="RATE" Query="RATE?"/>
+      <Pair command="RATE?" response="M"/>
+      <Pair command="AUTO" Query="AUTO?" QueryValue="1"/>
+      <Pair command="AUTO?" response="0"/>
+      <Pair command="FIXED" Query="AUTO?" QueryValue="0"/>
+      <Pair command="TRIGGER" Query="TRIGGER?"/>
+      <Pair command="TRIGGER?" response="1"/>
+
+      <!-- Modifiers: 2W/4W, REL, dB, HOLD, MIN/MAX, COMPARE, FORMAT -->
+      <Pair command="WIRE2" response=""/>
+      <Pair command="WIRE4" response=""/>
+      <Pair command="REL" response=""/>
+      <Pair command="RELCLR" response=""/>
+      <Pair command="RELSET" Query="RELSET?"/>
+      <Pair command="RELSET?" response="0"/>
+      <Pair command="DB" response=""/>
+      <Pair command="DBCLR" response=""/>
+      <Pair command="DBREF" Query="DBREF?"/>
+      <Pair command="DBREF?" response="1"/>
+      <Pair command="HOLD" response=""/>
+      <Pair command="HOLDCLR" response=""/>
+      <Pair command="HOLDTHRESH" Query="HOLDTHRESH?"/>
+      <Pair command="HOLDTHRESH?" response="1"/>
+      <Pair command="MIN" response=""/>
+      <Pair command="MAX" response=""/>
+      <Pair command="MMCLR" response=""/>
+      <Pair command="MINSET" response=""/>
+      <Pair command="MAXSET" response=""/>
+      <Pair command="MNMXSET" response=""/>
+      <Pair command="COMP" response=""/>
+      <Pair command="COMPCLR" response=""/>
+      <Pair command="COMPHI" response=""/>
+      <Pair command="COMPLO" response=""/>
+      <Pair command="COMP?" response="--"/>
+      <Pair command="MOD?" response="0"/>
+      <Pair command="FORMAT 1" Query="FORMAT?"/>
+      <Pair command="FORMAT 2" Query="FORMAT?"/>
+      <Pair command="FORMAT?" response="1"/>
+      <Pair command="SAVE" response=""/>
+      <Pair command="CALL" response=""/>
+
+      <!-- Measurement fetch (primary / secondary display) -->
+      <Pair command="MEAS?" response="{RAND}"/>
+      <Pair command="MEAS2?" response="{RAND}"/>
+      <Pair command="VAL?" response="{RAND}"/>
+      <Pair command="VAL2?" response="{RAND}"/>
+</DmmSim>
