@@ -1,21 +1,32 @@
 ; FTS_Simulator — Windows installer script (Inno Setup)
 ; ============================================================================
 ; Requires Inno Setup 6: https://jrsoftware.org/isdl.php
-; Build:  1) dotnet publish -c Release -r win-x64 --self-contained false
-;         2) open this file in Inno Setup (or: ISCC.exe FTS_Simulator.iss)
+; Build:  1) Set <Version> in the .csproj (single source of truth for the version)
+;         2) dotnet publish -c Release -r win-x64 --self-contained false
+;         3) open this file in Inno Setup (or: ISCC.exe FTS_Simulator.iss)
 ;
 ; Ships the framework-dependent publish output (SelfContained=false, per the
 ; csproj), so the target machine needs the .NET 8 Desktop Runtime - the
 ; installer checks for it below and offers to download it if missing.
 
 #define MyAppName "FTS Simulator"
-#define MyAppVersion "1.0.0"
 #define MyAppPublisher "FirstTestStation"
 #define MyAppURL "https://firstteststation.github.io/FTS_Website/"
 #define MyAppExeName "FTS_Simulator.exe"
 
 ; Folder produced by: dotnet publish -c Release -r win-x64 --self-contained false
+; NOTE: with "-r win-x64" the output is often "...\net8.0-windows\win-x64\publish".
+; Adjust this path to the folder that actually contains FTS_Simulator.exe.
 #define PublishDir "bin\Release\net8.0-windows\publish"
+
+; Version is read at compile time from the published exe, so it always matches
+; the <Version> set in the .csproj (no second place to edit).
+#define Major
+#define Minor
+#define Rev
+#define Build
+#expr ParseVersion(PublishDir + "\" + MyAppExeName, Major, Minor, Rev, Build)
+#define MyAppVersion Str(Major) + "." + Str(Minor) + "." + Str(Rev)
 
 [Setup]
 ; Generated once for this app - never change it, later installers use it to
@@ -51,9 +62,9 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 ; Everything dotnet publish produced: exe, dll, .deps.json, .runtimeconfig.json,
-; third-party assemblies, and the data folders (Instruments\, DutProfiles\,
-; DutProfiles\DevicesTypes\, SignalMap.xml) since they were published alongside
-; the app via the CopyToOutputDirectory rules in the csproj.
+; third-party assemblies, the Tutorial folder, and the data folders (Instruments\,
+; DutProfiles\, DutProfiles\DevicesTypes\, SignalMap.xml) since they were published
+; alongside the app via the CopyToOutputDirectory/CopyToPublishDirectory rules in the csproj.
 Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]

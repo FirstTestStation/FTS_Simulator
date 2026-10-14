@@ -1,84 +1,105 @@
-# FTS Simulator
+# FTS Simulator  800-1025-xxx
 
-A Windows (WPF / .NET 8) **instrument rack simulator** for the FTS test station. It emulates
+A Windows (WPF / .NET 8) **instrument rack simulator** for the FTS TestStation. It emulates
 SCPI-driven bench instruments and the InterconnectIO box over **virtual serial ports**, so
 OpenTAP test plans can be developed and debugged without any hardware.
 
-A simulated **DUT** (device under test) is described by a plain XML netlist: which instrument
-probes which pin, which relays/banks route what, and which faults can be injected.
 
-```
-OpenTAP test plan ──COM──►  com0com pair  ──COM──►  FTS Simulator ──► instrument panels + DUT netlist
-   (your plugins)          (virtual cable)          (SCPI engine)     (relays, banks, faults, devices)
-```
+Purpose
 
-## Features
+The FTS Simulator has been developed to help beginners understand how a First Test Station (FTS) works in practice, without requiring any physical hardware. It also provides a way to evaluate the FTS concept before deciding whether to build or acquire a real test station.
 
-- **Simulated instruments**, each defined by an XML command set:
-  Fluke 8808A and Keysight 34401A (DMM), Keysight 33120A (AWG), Keysight E3644A (PSU),
-  Tektronix TBS1052B (scope), and the **InterconnectIO** box.
-- **Virtual serial ports**: several instruments at once, each on its own port.
-- **DUT netlist** (`DutProfiles\*.xml`): `<Wire>` connections, `<Fault>` injection and
-  simulated `<Device>` parts living inside the DUT. Selected from a dropdown at runtime.
-- **Live routing**: signals from PSU/AWG/voltage sources flow through relays and relay banks
-  to the DMM, scope and ADC/digital readers, resolved at the moment of each read.
-- **Relay banks and power relays** from `SignalMap.xml`, with reverse-relay indicators and
-  the commands `ROUTE:CLOSE`, `ROUTE:OPEN`, `ROUTE:CLOSE:EXCLUSIVE`, `ROUTE:OPEN:ALL`,
-  `ROUTE:CHANNEL:STATE?`, `ROUTE:BANK:STATE?` and the reverse-relay controls.
-- **Simulated devices inside the DUT**: voltage sources, I2C / SPI / serial slaves, and
-  generic logic parts (MC14599B, 74HC138, SN74ACT164...) defined by a small XML file, with no C#.
-- **Realistic timing**: optional `<ResponseDelay MinMs=".." MaxMs=".."/>` per instrument adds
-  a simulated SCPI response latency.
-- **SCPI engine** with semicolon-separated compound commands and `<Pattern>` regex entries
-  for parameterized commands.
+The FTS Simulator can work with any software capable of sending SCPI commands over a serial port, such as Python. However, the examples provided with the simulator are designed to run with the OpenTAP sequencer, using the Keysight TAP Editor (with the free Community License) to develop test sequences that communicate with the simulated instruments.
 
-## Requirements
+Test stations are designed to test one or more products, which are connected to the station through various interfaces, such as cables or custom PCBs. In the FTS Simulator, multiple products can be simulated. These products are referred to as DUTs (Devices Under Test).
 
-- Windows (the project targets `net8.0-windows`, WPF)
-- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) to build, or the .NET 8
-  Desktop Runtime to run
-- [com0com](https://sourceforge.net/projects/com0com/) to create the virtual serial ports
-- [OpenTAP](https://opentap.io) with the FTS plugins to run the tutorial test plans
+The FTS TestStation uses standard test instruments, including a digital multimeter (DMM), an arbitrary waveform generator (AWG), a programmable power supply (PSU), and an oscilloscope. To connect these instruments to the DUT, we designed the InterconnectIO Box. This box extends the capabilities of the instruments by providing practical resources such as relays, GPIOs, and communication interfaces, making it easy to connect to and test a DUT without requiring complex external electronics.
+
+The InterconnectIO Box interfaces with the DUT through two standard 96-pin DIN 41612 connectors, providing a total of 192 pins. It offers a wide range of resources, and the included tutorials introduce the available hardware and demonstrate how to use it for self-testing the station and testing external devices.
+
+Several tutorials are included, covering different DUTs and providing explicit electrical schematics. These examples demonstrate how to use the FTS for analog, digital, and communication testing.
+
+Each simulated DUT is described using a simple XML netlist that defines the connections between instrument probes and DUT pins, the relays and relay banks used to route signals, and the faults that can be injected to simulate different test scenarios.
+
+By completing the tutorials, users should gain a clear understanding of the FTS test station's capabilities and learn how to develop test sequences to control the instruments, interact with the DUT, and perform various tests.
+
+
+<img src="Themes/simulator.png" alt="FTS Simulator main window" width="700">
+
 
 ## Getting started
 
-### 1. Install and build
+### 1- Install FTS_Simulator
 
-Either run the installer `Installer\FTS_Simulator_Setup_1.0.0.exe`, or build from source:
+Run the installer `Installer\FTS_Simulator_Setup_x.x.x.exe`,
 
-```powershell
-dotnet build FTS_Simulator.sln -c Release
-```
+### 2- Install OpenTap
 
-The instrument, DUT profile and device type folders are copied next to the executable.
+If not already installed, you will need to install the free OpenTAP.  Preference goes to Keysight package, with the Community License.
 
-### 2. Create the virtual serial ports (com0com)
+Keysight offers an automation package that includes OpenTAP, the Editor, and Connection Expert (instrument drivers). If you plan to communicate with SCPI instruments, it's recommended to install the latest [PathWave Test Automation package](https://www.keysight.com/gb/en/lib/software-detail/computer-software/pathwave-test-automation-2796935.html) instead of the standalone OpenTAP package. 
+
+
+## 3- Required Plugins
+
+The FTS test station and its associated instruments require several plugins to be installed. These plugins can be installed using the Keysight Package Manager (under **Tools** in the TAP Editor). Search for packages starting with "FTS". If none are visible (not already published), download the packages from GitHub using the links below:
+
+- [FTS_AWG](https://github.com/FirstTestStation/FTS-OpenTAP-AWG-Plugin)
+- [FTS_DMM](https://github.com/FirstTestStation/FTS-OpenTAP-DMM-Plugin)
+- [FTS_PSU](https://github.com/FirstTestStation/FTS-OpenTAP-PSU-Plugin)
+- [FTS_SCOPE](https://github.com/FirstTestStation/FTS-OpenTAP-SCOPE-Plugin)
+- [FTS_InterconnectIOBox](https://github.com/FirstTestStation/FTS_InterconnectIOBox_OpenTAP_Plugin)
+
+## 4- Install and configure Virtual Serial Ports
+
+Download and install com0com to create the virtual serial ports used by the FTS_Simulator
 
 com0com creates **pairs** of linked ports (a virtual null-modem cable). Whatever one side
 writes, the other side reads.
 
-1. Install com0com and open its setup tool.
-2. Add one pair per simulated instrument (for example `COM10 <-> COM11`).
-3. Give each pair a name you will recognise; the simulator listens on one end and your
-   OpenTAP instrument connects to the other end.
+- [com0com](https://sourceforge.net/projects/com0com/) 
 
-> TODO: list the exact port pairs used by the FTS setup, and which instrument uses which.
+Launch com0com setup by clicking Setup icon, configure Virtual ports according to the table below or the figure below:
 
-### 3. Configure the simulation
+| Instrument       | Serial Port IN | Virtual Port OUT|
+|------------------|----------------|---------------- |
+| InterconnectIO   | COM11          | COM21           |
+| AWG              | COM12          | COM22           |
+| PSU              | COM13          | COM23           |
+| DMM              | COM14          | COM24           |
+| SCOPE            | COM15          | COM25           |
 
-`Instruments\SimulationSetup.xml` declares which instruments are simulated and which port each
-one listens on. Each instrument has its own command-set file in the same folder.
 
-> TODO: document the exact elements and attributes of `SimulationSetup.xml`.
 
-### 4. Run
+<img src="Themes/com0com_Setup.png" alt="Virtual Ports Setup" width="400">
 
-1. Start `FTS_Simulator.exe`.
-2. Pick a DUT profile from the dropdown.
-3. Point your OpenTAP instruments at the matching COM ports (the other end of each pair).
-4. Run a test plan from `Tutorial\TestSequence\` (see below).
+**Note:** Serial port number could be changed to any number but the change of number will require change on the xml file of the instrument on FTS_simulator
 
-## The tutorials
+## 5- Configure Connection Expert
+
+
+Launch Keysight Connection Expert and configure instruments using table below:
+
+| Instrument       | Serial Port | Alias              
+|------------------|-------------|--------------------|
+| InterconnectIO   | COM11       | InterconnectIO_SIM |
+| AWG              | COM12       | AWG_SIM            |
+| PSU              | COM13       | PSU_SIM            |
+| DMM              | COM14       | DMM_SIM            |
+| SCOPE            | COM15       | SCOPE_SIM          |
+
+** Note: **  Do not forget to set the Alias name, the Alias name are used on the OpenTAP sequence.
+
+
+<img src="Themes/Con_Expert_Setup.png" alt="Instruments Setup" width="600">
+
+
+## 6. Select DUT
+
+The FTS_Simulator, like the true FTS_TestStation need to have DUT connected to the station before running the test sequence to validate if DUT is working properly. 
+
+With FTS_Simulator, the DUT selection is done by selecting a DUT profile form a dropdown list. The DUT profile included with the FTS_Simulator has been designed to be a list of tutorials to help the test station comprehension.
+
 
 Each tutorial is a **draw.io schematic** of a small DUT wired to the rack, a matching
 **DUT profile** (netlist) and an **OpenTAP test plan**.
@@ -89,58 +110,334 @@ Each tutorial is a **draw.io schematic** of a small DUT wired to the rack, a mat
 | 2 | `Tutorial2.drawio` | `DutInstruments_Relays` | `Test_Intruments_Relays` | instruments routed through relays |
 | 3 | `Tutorial3.drawio` | `DutOpenCollectors` | `Test_OpenCollectors` | open-collector outputs through power relays, fault injection |
 | 4 | `Tutorial4.drawio` | `DutOneRelayBank` | `Test_OneRelayBank` | one analog relay bank |
-| 5 / 5a | `Tutorial5.drawio`, `Tutorial5a.drawio` | `DutDigital`, `DutDigitalLatch` | `Test_Digital`, `Test_DigitalLatch` | GPIO / digital ports, logic latch |
-| 6 | `Tutorial6.drawio` | `DutCommonRelayBank` | `Test_CommonRelayBank` | four chained relay banks feeding the DMM |
-| 7 | `Tutorial7.drawio` | `DutCommunication` | `Test_Communication` | I2C / SPI / serial devices |
-| 8 | `Tutorial8.drawio` | - | - | - |
+| 5 | `Tutorial5.drawio` | `DutDigital` | `Test_Digital` | GPIO / digital ports, logic latch |
+| 5 | `Tutorial6.drawio` | `DutDigitalLatch` | `Test_DigitalLatch` | Test of device MC14599B (latch) |
+| 6 | `Tutorial7.drawio` | `DutCommonRelayBank` | `Test_CommonRelayBank` | four chained relay banks feeding the DMM |
+| 7 | `Tutorial8.drawio` | `DutCommunication` | `Test_Communication` | I2C / SPI / serial devices |
 
-> TODO: check this table against your files (rows 1, 2, 5a, 7 and 8 are inferred from file
-> names and order), and add one line per tutorial.
 
-Drawings are in `Tutorial\Drawing`, PDF exports in `Tutorial\Pdf`, test plans and OpenTAP
-settings (`FTS_SIM.TapSettings`) in `Tutorial\TestSequence`.
+1. Start `FTS_Simulator.exe`.
+2. Pick a DUT profile from the dropdown.
+3. Check DUT Status to see if no error is declared
 
-## From drawing to netlist
+<img src="Themes/Dut_Setup.png" alt="DUT Profile Selection" width="700">
 
-DUT profiles are not written by hand. The workflow is:
+## 7. Load DUT Setting
 
-1. **Draw** the DUT and its connections in draw.io (`Tutorial\Drawing\*.drawio`).
-2. **Convert** the drawing to a DUT profile XML using an AI assistant. Generated files start
-   with a comment such as `Generated from Tutorial6.drawio - review before use`.
-3. **Review** the result. The conversion keeps the drawing as drawn, so a mistake in the
-   schematic (for example two relay contacts wired to the same node) ends up in the netlist.
-   The header comment of the generated file flags such cases.
-4. **Copy** the XML to `DutProfiles\`, restart or reselect the profile, and run the test plan.
+At this point, the DUT is connected to the test station and ready to be tested. Using test sequencer, we could run a sequence to test the DUT and validate if is working or not.
 
-## DUT profile format
+But before executing test sequence, we need to have openTAP sequencer to load the FTS_testStation instruments and DUts setting. In case of Tutorials, the required setting has been saved in FTS_simulator and could be imported in  OpenTAP Editor.
+
+1. Start  OpenTAP `Editor.exe`.
+2. Click on the **Instruments** on lower bar of the window to open the **Bench Settings** window
+3. Click on icon **Import Settings profile** and select profile `Tutorial\TestSequence\FTS_SIM.TapSettings`
+4. Verify of profile is loaded properly
+
+<img src="Themes/Import_Setting.png" alt="DUT Setting" width="400">
+
+
+## 8. Run Test Sequence
+
+With Bench Settings loaded, we ready to select sequence and run sequence.
+
+1. On Editor window, click on OPEN->File and select a TapPlan sequence located on directory `Tutorial\TestSequence\`.
+2. Validate of the test sequence loaded match with the DUT profile selected (Use Tutorial table on step 4)
+3. Run test sequence and watch the execution on the FTS_simulator.
+
+**note:** Fault could be added to the DUT by clicking on the FAULT icon on the FTS_Simulator.
+
+
+<img src="Themes/Test_Run.png" alt="Test Sequence" width="600">
+
+
+## Additional Information
+
+## Other Software
+
+**draw.io**
+- This software was used to create the tutorial schematics.
+- The red dots on the schematics are the node names listed in `SignalMap.xml`.
+- Claude AI was used to read the electrical schematics and create the XML netlists used as DUT profiles.
+
+**Inno Setup**
+- This software was used to create the installation package of the FTS Simulator.
+- The installer script (`FTS_Simulator.iss`) reads the version from the application, so the installer always matches the version displayed in the FTS Simulator title.
+- The installer checks that the .NET 8 Desktop Runtime is installed and offers to open the download page if it is missing.
+
+
+## XML Configuration File
+
+## SignalMap.xml
+
+Pin-to-SCPI map for the **InterconnectIO 800-1010** board. It lists all 196 signals on connectors J1 and J2 (98 pins each) and says how each one is reached from the OpenTAP plugin.
+
+Each `<Signal>` element has these attributes:
+
+| Attribute | Meaning |
+|---|---|
+| `pinRef` | Connector pin (e.g. `J1.A11`, `J2.C3`) |
+| `name` | Net name on the board |
+| `kind` | Signal type (see below) |
+| `address` | Channel, port or bit identifier used in SCPI commands |
+| `get` / `set` | SCPI query and command for reading or driving the signal |
+| `reverse` | Relay that selects differential or single-ended routing (relay channels only) |
+
+Signal kinds:
+
+- **RelayChannel**: 64 matrix relay channels, grouped in 4 banks of 8, each with an H and an L line.
+- **RelayCom**: the common bus of each bank (H/L). Bank-wide differential or single-ended selection is done with `ROUTE:CLOSE:REV BANKn`.
+- **RelayPwr**: low-power and high-power relay contacts (`LPR1`, `LPR2`, `HPR1`) and `SSR1`.
+- **DigitalBit** and **Gpio**: digital I/O bits and RP2040 GPIO pins.
+- **AnalogAdc** and **AnalogDac**: analog inputs and outputs.
+- **OC**: open-collector outputs.
+- **OneWire** and **PsuRail**: 1-Wire lines and supply rails.
+- **Instrument**: direct wires to external instruments (DVM sense and current), used in DutProfile `routesTo`.
+- **Debug**: JTAG, SPI, serial and other board communication lines. These are not DUT test points.
+- **Static**: ground, test points and spare pins. These are not SCPI-addressable.
+
+
+## SimulationSetup.xml
+
+This XML file defines which instruments FTS_Simulator uses. It lists every instrument the simulator supports, and the `enabled` flag (`true` or `false`) sets whether an instrument is active in the simulator.
+
+Structure:
+
+- `<Dut name="…" />`: the device under test for the session (currently `Demo_board`).
+- `<Instrument … />`: one entry per simulated instrument.
+
+| Attribute | Meaning |
+|---|---|
+| `role` | Function of the instrument (AWG, DMM, PSU, Scope, InterconnectIO), matching the OpenTAP instrument type the driver targets |
+| `model` | Must match the Setup name selected in OpenTAP → Instruments, so the driver and the simulator use the same SCPI dialect |
+| `xmlProfile` | Profile file in `Instruments/` that defines the SCPI command table and the com0com port the instrument listens on (the port is deliberately not duplicated here) |
+| `enabled` | Set to `false` to keep an alternative instrument on record without deleting its entry |
+
+Current configuration:
+
+| Role | Model | Enabled |
+|---|---|---|
+| AWG | Keysight_33120A | yes |
+| DMM | Fluke_8808A | yes |
+| DMM | Keysight_34401A | no (alternative to the Fluke) |
+| PSU | Keysight_E3644A | yes |
+| Scope | Tektronix_TBS1052B | yes |
+| InterconnectIO | InterconnectIO_800-1010 | yes |
+
+
+## Instrument profile files (`Instruments/*.xml`)
+
+Each XML file in `Instruments/` describes one simulated instrument (for example `Fluke_8808A.xml` or `InterconnectIO_Sim.xml`). It defines the serial port the instrument listens on and the SCPI commands it answers. The simulator needs no instrument-specific code: to add or change an instrument, edit or create its profile and reference it from `SimulationSetup.xml` (`xmlProfile` attribute).
+
+### Root element
+
+The root element name differs between profiles (`<DmmSim>`, `<InstrumentSimulator>`, ...) and carries these attributes:
+
+| Attribute | Meaning |
+|---|---|
+| `model` | Instrument model name (must match the `model` in `SimulationSetup.xml`) |
+| `port` | com0com port the simulator listens on. The OpenTAP driver connects to the other end of the pair |
+| `prompt` | Text sent back after each command (e.g. `=>` for the Fluke 8808A). Empty for standard SCPI behavior: a setter replies nothing, a query replies with one line |
+
+### Child elements
+
+| Element | Purpose |
+|---|---|
+| `<Protocol>` | Serial settings: `BaudRate`, `DataBits`, `Parity`, `StopBits`, `Handshake`, `NewLine`. Must match the real instrument (e.g. 9600 8N1 for the Fluke, 115200 8N1 for the InterconnectIO) |
+| `<ResponseDelay>` | Optional simulated latency per command: `MaxMs` alone gives a fixed delay, `MinMs` + `MaxMs` a random one. Remove the element for instant responses |
+| `<Pair>` | One fixed command/response entry (see below) |
+| `<Pattern>` | A regex-based rule for addressable commands (see below) |
+
+### `<Pair>`: fixed commands
+
+| Attribute | Meaning |
+|---|---|
+| `command` | Command text received from the driver |
+| `response` | Text returned. Empty means no reply. `{RAND}` returns a random value (used for DMM measurements) |
+| `Query` | Query command whose answer is changed by this command (makes the simulated instrument stateful) |
+| `QueryValue` | Value that `Query` returns afterwards. If omitted, the value sent with the command is stored |
+
+Example: `ROUTE:CLOSE:PWR LPR1` sets what `ROUTE:STATE:PWR? LPR1` returns (`QueryValue="1"`), so the driver can write a relay and read it back.
+
+### `<Pattern>`: addressable commands
+
+Used when a command family has many addresses (GPIO, ports, relay channels), so one entry replaces one `<Pair>` per address.
+
+| Attribute | Meaning |
+|---|---|
+| `name` | Name of the value group |
+| `set` | Regex matching the write command; the captured groups are the address and the value |
+| `get` | Regex matching the read command for the same address |
+| `default` | Value returned if the address was never written |
+
+The simulator remembers the last value written to each address and returns it on read.
+
+### Creating a new profile
+
+1. Copy an existing profile with a similar role.
+2. Set `model`, `port` and `<Protocol>` to match the instrument and your com0com pair.
+3. Replace the `<Pair>` entries with the instrument's SCPI commands.
+4. Add an `<Instrument>` entry for it in `SimulationSetup.xml`.
+
+
+## DUT profile files (`DutProfiles/*.xml`)
+
+A DUT profile describes the simulated device under test (DUT) and how it is wired to the InterconnectIO board and the instruments. Examples: `DutDigital.xml`, `DutDigitalLatch.xml`, etc .. Each file models one test setup, so you can switch between DUTs without changing any code.
+
+Signal names used in `<Wire>` entries are the net names from `SignalMap.xml` (e.g. `PR0_0`, `K1_LP_C1`, `PWR_5V`, `DVM_H`), plus instrument terminals (e.g. `AWG+`, `SCOPE_CH1+`) and DUT-side pins.
+
+### Root element
+
+`<DutProfile name="…">` contains all the elements below. Several profiles are generated from a draw.io schematic or a netlist (see the comment at the top of each file) and should be reviewed before use.
+
+### Child elements
+
+| Element | Purpose |
+|---|---|
+| `<Wire from="…" to="…"/>` | Connects two signals or pins. A signal can appear in several wires (e.g. one DUT net wired to both `PR0_x` and `PR1_x`) |
+| `<Device …>` | A simulated component on the DUT (optional, see below). Its pins are addressed as `<name>_<pin>` in wires, e.g. `U5_A0` |
+| `<Fault label="…" wireFrom="…" wireTo="…"/>` | A fault that can be injected on an existing wire, so you can check that a test sequence detects it |
+| `<Connection dutLabel="…" signal="…"/>` | Gives a board signal a DUT-side label (e.g. `5V Power` for `PWR_5V`) |
+
+
+### Devices
+
+`<Device>` entries are the simulated components on the DUT. They are not part of the test station. A device has a `type`, a `name` (used as the pin prefix) and type-specific attributes. There are two kinds:
+
+| Kind | Types | Where it is defined |
+|---|---|---|
+| Built-in devices | `VoltageSource`, `I2cSlave`, `SpiSlave`, `SerialDevice` | Coded inside FTS_Simulator (C#). Configured only through attributes and child elements in the DUT profile |
+| Integrated circuits (ICs) | `MC14599B`, `74HC138`, `SN74ACT164`, ... | One XML file per IC in the `DevicesTypes` folder. No C# change is needed |
+
+#### Built-in devices
+
+| Type | Simulates | Pins (wire them as `<name>_<pin>`) | Attributes and child elements |
+|---|---|---|---|
+| `VoltageSource` | Fixed ideal voltage sources | One pin per `<Output>`, named by the XML | `<Output name="…" volts="…"/>` per source |
+| `I2cSlave` | I2C slave | `SDA`, `SCL` | `address` (e.g. `0x50`), `response` (`invert` or `echo`), memory contents (see below) |
+| `SpiSlave` | SPI slave | `SCLK`, `MOSI`, `MISO`, `CS` | `response` (`invert` or `echo`), memory contents (see below) |
+| `SerialDevice` | Serial device | `TX`, `RX`, `RTS`, `CTS` | `echo` (reply with the received text when no rule matches), `cts` (`high` or `low`, level of the device's CTS line), `<Rule send="…" reply="…"/>` |
+
+- `I2cSlave` and `SpiSlave` have an addressed memory. `<Memory default="…"/>` sets the value of every address, `<Fill from to value/>` fills a range, and `<Register key="…" value="…"/>` sets one address (a multi-byte key is the address bytes, MSB first).
+- A bus device answers the InterconnectIO `COM:*` commands only while its pins are wired, through any chain of wires, to the board bus pins (`I2C_SDA`, `I2C_SCL`, `USPI0_CLK`, `USPI0_TX`, `USPI0_RX`, `USPI0_CS`, `SERIAL_TX`, `SERIAL_RX`, `SERIAL_RTS`, `SERIAL_CTS`). A wire cut by a `<Fault>` makes the device silent, like a broken cable.
+
+#### ICs
+
+An IC is used in a DUT profile like this:
 
 ```xml
-<DutProfile name="MyDut">
-
-  <!-- Simulated parts living inside the DUT; each exposes named nodes -->
-  <Device type="VoltageSource" name="VSRC">
-    <Output name="VS1" volts="2.5"/>
-  </Device>
-  <Device type="74HC138" name="U5"/>
-
-  <!-- Netlist: from/to are pins or device nodes -->
-  <Wire from="B10_H" to="VS1"/>
-  <Wire from="B4_COM_H" to="DVM_H"/>
-
-  <!-- Toggleable faults that cut a wire (like a broken cable) -->
-  <Fault label="Fault #1" wireFrom="B10_H" wireTo="VS1"/>
-
-</DutProfile>
+<Device type="MC14599B" name="U5" ce="high" wr="high" wd="high" reset="low"/>
 ```
 
-- `<Wire>`: a plain cable, direction-agnostic. Connections through relays and banks depend
-  on their **live state** at the time of each read.
-- `<Fault>`: a wire cut. A device whose bus wires are cut goes silent.
-- `<Device>`: built-in `VoltageSource`, `I2cSlave`, `SpiSlave`, `SerialDevice`, or any logic
-  part defined in `DevicesTypes\`.
+`type` is the file name in `DevicesTypes` (case-insensitive on Windows). An attribute named after a pin (`ce`, `wr`, ...) overrides that pin's `tie` level for this instance (`high`/`low`, `1`/`0`, `true`/`false`).
 
-To add a new logic part (a decoder, latch, shift register...), see
-[`DutProfiles/DevicesTypes/Creating_New_Devices_With_Claude.md`](DutProfiles/DevicesTypes/Creating_New_Devices_With_Claude.md).
+### Recipe: Creating a New DUT Profile
+
+To create a new DUT profile, you need to create a new netlist. You can write the connections directly, or draw an electrical schematic and let an AI assistant (Claude) generate the netlist for you.
+
+1. Launch [Draw.io](https://app.diagrams.net/) to create a new schematic.
+2. Import the library `FTS.xml` into Draw.io to help build the schematic.
+3. Create the schematic using the components from the library (see the tutorial examples).
+4. When complete, submit it to AI Claude or other AI  and ask it to create a netlist similar to the one in the tutorial example.
+5. Add a few `<Fault>` entries for the wires you want to break during tests.
+6. Place the file in the DUT profiles folder.
+7. Run FTS_Simulator and load the new DUT profile. Check the Status box to verify that it loaded properly.
+
+
+## Device type files (`DevicesTypes/<Type>.xml`)
+
+A device type file describes a logic IC that can be placed on a DUT, such as `MC14599B.xml` (8-bit addressable latch), `74HC138.xml` (3-to-8 decoder) or `SN74ACT164.xml` (8-bit shift register). The generic logic-device engine loads these files, so a new IC needs no C# change.
+
+The engine looks for `DevicesTypes\<Type>.xml` first next to the DUT profile, then next to the .exe.
+
+The engine models address-selected, bit-level devices: registers, latches, decoders and shift registers. It is not a general logic simulator.
+
+### Elements
+
+The root element is `<DeviceType>`.
+
+| Element | Purpose |
+|---|---|
+| `<Pin name dir tie>` | Declares a pin. `dir` is `in`, `out` or `power`. `tie` is the level an unwired input takes (`low` or `high`). Choose it so the device is in its idle state when nothing is connected, e.g. `high` for an active-low enable. `power` pins (VDD, VSS) can be wired in the schematic but are not modelled |
+| `<Memory name bits>` | Internal state: `bits` 1-bit cells (latches, shift register), at most 64. Not needed for purely combinational parts |
+| `<AddressBus pins="…"/>` | Pins forming the address, listed MSB first (e.g. `A2,A1,A0`). Its value is available as `addr` in expressions |
+| `<Output pin expr [when] [whenFalse] [n]>` | Defines what an output pin drives (see below) |
+| `<Rule when do>` | Changes the memory when a condition is true (see below) |
+
+### Outputs
+
+`<Output>` entries give the level of an output pin. Supported `expr` forms:
+
+| `expr` | Meaning |
+|---|---|
+| `mem[addr]` | The memory cell selected by the address bus |
+| `mem[3]` | A fixed cell (parallel outputs) |
+| `addr==N` or `addr!=N` | Address comparison (decoders, no memory) |
+
+- `mem` stands for the name given in `<Memory name="…">` (e.g. `latches[addr]`).
+- `n="0..7"` with `{n}` in `pin` and `expr` creates one output per index (`Q0..Q7`) from a single line.
+- `when` is a condition under which the output is driven: pin names separated by `;`, with `!` for low. When it is false, the output returns `whenFalse` if given. Otherwise it returns the value of the port bit it is wired to (the nearest thing to high impedance in the simulator).
+- `whenFalse` is a fixed level forced when `when` is false, for push-pull outputs that are never tri-stated (e.g. a decoder driving 1 while disabled).
+
+### Rules
+
+`<Rule when="…" do="…"/>` updates the memory:
+
+- Rules are evaluated top to bottom and the first matching one wins, like the priority order in a datasheet truth table.
+- `when` is a list of terms separated by `;`, all of which must be true. Use `PIN` (high), `!PIN` (low), `PIN:rise` or `PIN:fall`.
+- Supported `do` statements (separated by `;`):
+
+| `do` | Meaning |
+|---|---|
+| `mem[*]=0` or `mem[*]=1` | Clear or set every cell |
+| `mem[addr]=PIN` | Write the addressed cell with the level of a pin |
+| `mem=shift(A&B)` | Shift up by one bit and insert the AND of the listed pins as bit 0. In XML, `&` is written `&amp;` |
+
+### The example devices
+
+| File | Type | Behavior |
+|---|---|---|
+| `MC14599B.xml` | Addressable latch | Level-sensitive. `RESET` clears all cells, a write needs `CE`, `WR` and not `WD`. `DATA` is bidirectional and outputs the addressed cell only in read mode |
+| `74HC138.xml` | Decoder | Purely combinational, no memory. The selected `Yn` goes low only when the enables (`E1`, `E2` active low, `E3` active high) are satisfied. Uses `whenFalse="1"` to keep every output high while disabled |
+| `SN74ACT164.xml` | Shift register | Edge-triggered. `CLK:rise` shifts in `A AND B`. The asynchronous active-low `CLR` is listed first, so it has priority |
+
+### Recipe: adding a new IC
+
+1. **Choose the file name.** Save it as `DevicesTypes\<Type>.xml`. `<Type>` is the value you will use in `type="…"`.
+2. **Declare the pins** with `<Pin>`: `in` for inputs, `out` for outputs, `power` for VDD/VSS. Set `tie` to the idle level of each input.
+3. **Add state if the part has any:** `<Memory>` for the cells and `<AddressBus>` if the part has an address.
+4. **Describe the outputs** with `<Output>`, using one of the three `expr` forms. Add `when` for conditional outputs and `whenFalse` for outputs that are never tri-stated.
+5. **Describe the state changes** with `<Rule>`, in datasheet priority order.
+6. **Use it in a DUT profile:**
+
+```xml
+<Device type="<Type>" name="U1"/>
+<Wire from="PR0_0" to="U1_A0"/>
+```
+
+Restrictions to know:
+
+- Device pins connect only to the InterconnectIO digital port bits (`PRn_m`). A pin wired to anything else, or left unwired, takes its `tie` level (a warning is logged).
+- A pin wired to a port bit is read as that bit's level only if the master has set the bit as an output. Otherwise it reads low.
+- Output pins must go to bits the master reads as inputs. If the master configures a bit as an output, its read-back is the written value, not the device's.
+- Edges (`:rise`, `:fall`) are detected at the start of each SCPI command, and again when a bound pin is read. A clock needs one `DIGITAL:OUT` command per level change.
+- Type files are cached when first loaded. After editing or adding a type file, restart the simulator.
+- Problems (unknown type, unwired pin, parse error) are written to the console and the log file with the prefix `[DutDevice]`.
+
+Example (untested): a D flip-flop with active-low clear, as `DevicesTypes\DFF.xml`:
+
+```xml
+<DeviceType>
+  <Pin name="D"   dir="in"  tie="low"/>
+  <Pin name="CLK" dir="in"  tie="low"/>
+  <Pin name="CLR" dir="in"  tie="high"/>   <!-- active low: high = not clearing -->
+  <Pin name="Q"   dir="out"/>
+  <Memory name="mem" bits="1"/>
+  <Output pin="Q" expr="mem[0]"/>
+  <Rule when="!CLR"     do="mem[*]=0"/>
+  <Rule when="CLK:rise" do="mem[addr]=D"/>  <!-- no AddressBus: addr is always 0 -->
+</DeviceType>
+```
+
 
 ## Repository layout
 
@@ -170,11 +467,6 @@ Installer\ FTS_Simulator.iss    Inno Setup script and built installer
   an unwired pin uses its tie level and logs a `[DutDevice]` warning.
 - **No answer from an instrument**: check that the OpenTAP resource uses the *other* end of the
   com0com pair, and that the port matches `SimulationSetup.xml`.
-
-## License
-
-> TODO: add the license.
-
 
 # FTS Simulator — Packaging Guide
 
@@ -206,90 +498,11 @@ Both are one-time installs on the machine you build the installer on. The
 Runtime** (not the SDK) — the installer checks for this automatically (see
 [How the installer works](#how-the-installer-works) below).
 
-## Step 1 — Publish the app
+1. Change version on FTS_Simulator.csproj
+2. Publish the app.  Use Visual studio publish or command line.
+3. Using Inno_Setup GUI, Load `FTS_Simulator.iss` and  **Build > Compile** (or press `Ctrl+F9`). 
+4. The installer is written to `Installer\FTS_Simulator_Setup_<version>.exe`.
 
-From the project root (`FTS_Simulator\`, next to `FTS_Simulator.csproj`):
-
-```powershell
-dotnet publish -c Release -r win-x64 --self-contained false
-```
-
-This produces `bin\Release\net8.0-windows\publish\`, containing:
-
-- `FTS_Simulator.exe` — the native x64 launcher
-- `FTS_Simulator.dll`, `.deps.json`, `.runtimeconfig.json`
-- Every third-party DLL (NuGet dependencies)
-- `Instruments\` — instrument profiles and `SimulationSetup.xml`
-- `DutProfiles\` — DUT profiles, including `DutProfiles\DevicesTypes\` (the
-  generic logic-device definitions: `MC14599B.xml`, `74HC138.xml`, etc.)
-- `SignalMap.xml`
-
-These folders are copied automatically by the `<None Update="...">` /
-`<None Include="...">` rules in `FTS_Simulator.csproj` — you do not need to
-copy anything by hand.
-
-**Verify the build before packaging.** Confirm `FTS_Simulator.exe` exists in
-that `publish\` folder and is genuinely x64:
-
-```powershell
-$bytes = [System.IO.File]::ReadAllBytes("$PWD\bin\Release\net8.0-windows\publish\FTS_Simulator.exe")
-$peOffset = [BitConverter]::ToInt32($bytes, 0x3C)
-"{0:X4}" -f [BitConverter]::ToUInt16($bytes, $peOffset + 4)
-```
-
-Expect `8664` (x64). `014C` would mean x86, `AA64` would mean ARM64.
-
-## Step 2 — Build the installer with Inno Setup
-
-`FTS_Simulator.iss` (kept next to `FTS_Simulator.csproj`) drives this step.
-It reads everything from `bin\Release\net8.0-windows\publish\`, so **always
-run Step 1 first** — the `.iss` script does not call `dotnet publish` itself.
-
-### Option A — Inno Setup GUI
-
-1. Open `FTS_Simulator.iss` in Inno Setup.
-2. **Build > Compile** (or press `Ctrl+F9`).
-3. The installer is written to `Installer\FTS_Simulator_Setup_<version>.exe`.
-
-### Option B — command line
-
-```powershell
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" FTS_Simulator.iss
-```
-
-(Inno Setup itself installs as a 32-bit app by default, hence `Program Files
-(x86)` here — that has no bearing on the FTS Simulator build, which is x64.)
-
-## How the installer works
-
-`FTS_Simulator.iss`:
-
-- Installs everything from the `publish\` folder into
-  `C:\Program Files\FTS Simulator\` (native 64-bit `Program Files`, not
-  `(x86)` — enforced by `ArchitecturesInstallIn64BitMode=x64compatible`).
-- Creates Start Menu shortcuts and an optional desktop icon.
-- Registers a standard entry in "Add or Remove Programs" for uninstalling.
-- Before installing, runs `dotnet --list-runtimes` and checks for
-  `Microsoft.WindowsDesktop.App 8.`. If it is missing, it offers to open the
-  .NET 8 Desktop Runtime download page — the app is framework-dependent
-  (`SelfContained=false` in the csproj), so it needs that runtime already on
-  the target machine.
-- Supports English and French (Inno Setup's built-in wizard text; the app's
-  own UI language is unrelated to this).
-
-## Releasing a new version
-
-Keep these three in sync when bumping the version:
-
-1. `<Version>` in `FTS_Simulator.csproj`
-2. `#define MyAppVersion "..."` in `FTS_Simulator.iss`
-3. Re-run Step 1 and Step 2 in order — Inno Setup does not detect a stale
-   `publish\` folder, so an old publish will silently ship an old build
-   under the new installer name.
-
-Do **not** change `AppId` in `FTS_Simulator.iss` between versions — it is
-the GUID Windows uses to recognize "this is an upgrade of FTS Simulator",
-not a fresh side-by-side install.
 
 ## Troubleshooting
 
@@ -309,3 +522,28 @@ entry is present.
 Means `ArchitecturesInstallIn64BitMode=x64compatible` is missing or was
 removed from the `[Setup]` section of `FTS_Simulator.iss` — check it's
 still there before re-running Step 2.
+
+
+## 🤝 How to Contribute
+
+We welcome contributions from the community to make FTS_Simulator even better!
+
+If you have suggestions or bug reports, or want to contribute code, please follow these steps:
+
+1. **Fork** the repository.
+2. Create a new feature branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your changes (`git commit -m "Add some AmazingFeature"`).
+4. Push to the branch (`git push origin feature/AmazingFeature`).
+5. Open a **Pull Request** explaining your changes.
+
+We appreciate your effort and collaboration!
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+See the `LICENSE` file for more details.
+
+## 🙏 Acknowledgments
+
+* Thanks to Keysight for the Community License of the Test Automation Editor
