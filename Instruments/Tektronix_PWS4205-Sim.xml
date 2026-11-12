@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tektronix PWS4205 — Single-Output Linear DC Power Supply (20 V / 5 A)
+  Simulator profile for InstSimulator (com0com serial loopback).
+  Same layout as Keysight_E3644A.xml (PsuSim / Protocol / ResponseDelay / Pair).
+  SCPI strings are the ones of Tektronix_PWS4000.xml (driver definition), so the OpenTAP
+  driver talks to this profile without any change.
+
+  COVERAGE: IEEE-488 common, output on/off, voltage / current program and readback,
+  Max Voltage limit (VOLT:RANG), measured V / I / P, OVP level / state, trip clear
+  (OUTP:PROT:CLE), questionable and operation condition registers, power-on state,
+  key beep, system, *SAV / *RCL.
+
+  OTHER PWS4000 MODELS: copy this file and change model, the *IDN? answer and these values.
+      model     rated        VOLT:RANG? default   VOLT:PROT? default   CURR? default
+      PWS4205   20 V / 5 A   20.000               22.000               5.000
+      PWS4305   30 V / 5 A   30.000               33.000               5.000
+      PWS4323   32 V / 3 A   32.000               35.200               3.000
+      PWS4602   60 V / 2.5 A 60.000               66.000               2.500
+      PWS4721   72 V / 1.2 A 72.000               79.200               1.200
+
+  The real PWS4000 has USB / GPIB only, no RS-232: the serial link is only the way the
+  simulator is reached through com0com.
+
+  ADJUST "port" BELOW to the com0com virtual COM port pair reserved for this instrument.
+-->
+<PsuSim model="Tektronix_PWS4205" prompt="" port="COM23">
+  <Protocol BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" NewLine="\n"/>
+
+  <!-- Simulated response latency on every real incoming SCPI command.
+       Remove this element for instant (0 ms) responses. -->
+  <ResponseDelay MinMs="20" MaxMs="85" />
+
+  <!-- IEEE-488 / system common -->
+  <Pair command="*IDN?" response="TEKTRONIX,PWS4205 (SIM),B010101,SCPI:99.0 FV:1.0.2"/>
+  <Pair command="*RST" response=""/>
+  <Pair command="*CLS" response=""/>
+  <Pair command="*TST?" response="0"/>
+  <Pair command="*ESR?" response="0"/>
+  <Pair command="*STB?" response="0"/>
+  <Pair command="*OPC?" response="1"/>
+  <Pair command="*OPC" response=""/>
+  <Pair command="*WAI" response=""/>
+  <Pair command="*TRG" response=""/>
+  <Pair command="*SAV" response=""/>
+  <Pair command="*RCL" response=""/>
+  <Pair command="SYST:ERR?" response='0,"No error"'/>
+  <Pair command="SYST:VERS?" response="1999.0"/>
+  <Pair command="SYST:REM" response=""/>
+  <Pair command="SYST:LOC" response=""/>
+  <Pair command="SYST:RWL" response=""/>
+
+  <!-- Output enable (answers 1 / 0) -->
+  <Pair command="OUTP ON" Query="OUTP?" QueryValue="1"/>
+  <Pair command="OUTP OFF" Query="OUTP?" QueryValue="0"/>
+  <Pair command="OUTP?" response="0"/>
+
+  <!-- Voltage / current program and readback -->
+  <Pair command="VOLT" Query="VOLT?"/>
+  <Pair command="VOLT?" response="0.000"/>
+  <Pair command="CURR" Query="CURR?"/>
+  <Pair command="CURR?" response="5.000"/>
+
+  <!-- Max Voltage limit (continuous value, not a range selection) -->
+  <Pair command="VOLT:RANG" Query="VOLT:RANG?"/>
+  <Pair command="VOLT:RANG?" response="20.000"/>
+
+  <!-- Measured readback (no real load model) -->
+  <Pair command="MEAS:VOLT?" response="{RAND}"/>
+  <Pair command="MEAS:CURR?" response="{RAND}"/>
+  <Pair command="FETC:POW?" response="{RAND}"/>
+
+  <!-- OVP (1 V up to about 110 percent of the rated voltage) -->
+  <Pair command="VOLT:PROT" Query="VOLT:PROT?"/>
+  <Pair command="VOLT:PROT?" response="22.000"/>
+  <Pair command="VOLT:PROT:STAT ON" Query="VOLT:PROT:STAT?" QueryValue="1"/>
+  <Pair command="VOLT:PROT:STAT OFF" Query="VOLT:PROT:STAT?" QueryValue="0"/>
+  <Pair command="VOLT:PROT:STAT?" response="1"/>
+
+  <!-- Trip clear (OVP, over-temperature, remote inhibit). VOLT:PROT:CLE does not exist on this series -->
+  <Pair command="OUTP:PROT:CLE" response=""/>
+
+  <!-- Status: questionable bit0 OV, bit1 OT, bit2 UNR / operation bit2 CV, bit3 CC -->
+  <Pair command="STAT:QUES:COND?" response="0"/>
+  <Pair command="STAT:OPER:COND?" response="4"/>
+
+  <!-- Power-on state (RST = output off at power-up, RCL0 = last state) and key beep -->
+  <Pair command="OUTP:PON" Query="OUTP:PON?"/>
+  <Pair command="OUTP:PON?" response="RST"/>
+  <Pair command="CONF:SOUN" Query="CONF:SOUN?"/>
+  <Pair command="CONF:SOUN?" response="ON"/>
+</PsuSim>

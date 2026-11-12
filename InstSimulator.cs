@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Diagnostics;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
@@ -41,8 +42,19 @@ namespace SimulatorApp
         public Handshake Handshake { get; set; } = Handshake.None;
         public string NewLine { get; set; } = "\n";
 
+        /// <summary>True when the loaded XML sets PromptAfterQueries="true" on &lt;Protocol&gt;: the instrument
+        /// answers a query with its value line AND then the success prompt on a second line
+        /// (Fluke 8808A: "ADC\r\n=>\r\n"). SerialSimServer then sends the prompt after queries too.
+        /// Default false: most instruments answer a query with one line only.</summary>
+        public bool PromptAfterQueries { get; private set; }
+
         /// <summary>Simulator-side COM port, if set via the "port" attribute on the XML root.</summary>
         public string? DefaultPort { get; private set; }
+
+        /// <summary>Optional &lt;Dialect&gt; element of the loaded XML (null if absent). The
+        /// simulator itself ignores it; instrument view models (e.g. DmmViewModel via
+        /// DmmSimDialect) read it to learn model-specific query names without code changes.</summary>
+        public XElement? DialectElement { get; private set; }
 
         /// <summary>Optional first-chance handler for commands that need outside state
         /// (e.g. simulated bus devices living in the DUT). Receives the trimmed command
@@ -75,6 +87,17 @@ namespace SimulatorApp
         private Dictionary<string, string> _lastRealResponses = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private Dictionary<string, string?> _commandLinks = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
         private Dictionary<string, string?> _queryValues = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
+
+        // Optional second state updated by the same command, from the Pair attributes
+        // Query2/QueryValue2 (e.g. RANGE n also sets AUTO? to 0, since a fixed range
+        // switches auto-range off on the real instrument).
+        private Dictionary<string, (string Query, string Value)> _secondaryLinks = new Dictionary<string, (string Query, string Value)>(StringComparer.OrdinalIgnoreCase);
+
+        // Bit-flag links (Pair attributes BitQuery / SetBit / ClearBit): a command sets and/or clears bits of a
+        // status word that a query returns as a decimal sum, e.g. Fluke 8808A MOD? (REL = 32, HOLD = 4, ...).
+        // _bitMemory keeps the current word per query so several modifiers add up (dB + REL = 40).
+        private Dictionary<string, (string Query, int Set, int Clear)> _bitLinks = new Dictionary<string, (string Query, int Set, int Clear)>(StringComparer.OrdinalIgnoreCase);
+        private Dictionary<string, int> _bitMemory = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
         private List<PatternRule> _patternRules = new List<PatternRule>();
         private Dictionary<string, string> _patternMemory = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -425,14 +448,14 @@ namespace SimulatorApp
 
         public void LoadConfig(string path)
         {
-            Console.WriteLine("\n****************************************************");
-            Console.WriteLine("            DEBUG: LOADING CONFIGURATION             ");
-            Console.WriteLine($"Target File: {path}");
-            Console.WriteLine("****************************************************");
+            Debug.WriteLine("\n****************************************************");
+            Debug.WriteLine("            DEBUG: LOADING CONFIGURATION             ");
+            Debug.WriteLine($"Target File: {path}");
+            Debug.WriteLine("****************************************************");
 
             if (!File.Exists(path))
             {
-                Console.WriteLine($"[!!!] ERROR: FILE NOT FOUND!");
+                Debug.WriteLine($"[!!!] ERROR: FILE NOT FOUND!");
                 return;
             }
 
@@ -444,12 +467,19 @@ namespace SimulatorApp
                 _dynamicMemory.Clear();
                 _lastRealResponses.Clear();
                 _queryValues.Clear();
+                _secondaryLinks.Clear();
+                _bitLinks.Clear();
+                _bitMemory.Clear();
                 _patternRules.Clear();
                 _patternMemory.Clear();
+                _arbUserSlots.Clear();
+                _savedStates.Clear();
+                ResetProtection();
                 _relayClosed.Clear();
                 _bankReverse.Clear();
                 _minResponseDelayMs = 0;
                 _maxResponseDelayMs = 0;
+                PromptAfterQueries = false;
 
                 // The root tag name is no longer hardcoded (DmmSimulator, InstrumentSimulator, etc.)
                 var root = doc.Root;
@@ -465,12 +495,13 @@ namespace SimulatorApp
                         _maxResponseDelayMs = _minResponseDelayMs;
                     if (_maxResponseDelayMs < _minResponseDelayMs)
                         _maxResponseDelayMs = _minResponseDelayMs;
-                    Console.WriteLine($"[CONFIG] Response delay: {_minResponseDelayMs}-{_maxResponseDelayMs} ms");
+                    Debug.WriteLine($"[CONFIG] Response delay: {_minResponseDelayMs}-{_maxResponseDelayMs} ms");
                 }
 
                 SuccessPrompt = root.Attribute("prompt")?.Value ?? "";
                 ModelName = root.Attribute("model")?.Value ?? "Unknown";
                 DefaultPort = root.Attribute("port")?.Value;
+                DialectElement = root.Element("Dialect");
 
                 // Parse optional <Protocol> section
                 var protocol = root.Element("Protocol");
@@ -482,12 +513,14 @@ namespace SimulatorApp
                     if (Enum.TryParse(protocol.Attribute("StopBits")?.Value, out StopBits s)) StopBits = s;
                     if (Enum.TryParse(protocol.Attribute("Handshake")?.Value, out Handshake h)) Handshake = h;
 
+                    PromptAfterQueries = string.Equals(protocol.Attribute("PromptAfterQueries")?.Value, "true", StringComparison.OrdinalIgnoreCase);
+
                     string? nl = protocol.Attribute("NewLine")?.Value;
                     if (!string.IsNullOrEmpty(nl))
                         NewLine = nl.Replace("\\n", "\n").Replace("\\r", "\r");
                 }
 
-                Console.WriteLine($"[DEBUG] Model: {ModelName} | Baud: {BaudRate} | Prompt: '{SuccessPrompt}' | Port: '{DefaultPort ?? "(will prompt)"}'");
+                Debug.WriteLine($"[DEBUG] Model: {ModelName} | Baud: {BaudRate} | Prompt: '{SuccessPrompt}' | Port: '{DefaultPort ?? "(will prompt)"}'");
 
                 int count = 0;
                 foreach (var pair in doc.Descendants("Pair"))
@@ -501,6 +534,23 @@ namespace SimulatorApp
 
                     _responses[cmd] = res;
                     count++;
+
+                    string? query2Attr = pair.Attribute("Query2")?.Value?.Trim().ToUpper();
+                    string? queryValue2 = pair.Attribute("QueryValue2")?.Value?.Trim();
+                    if (!string.IsNullOrEmpty(query2Attr) && queryValue2 != null)
+                    {
+                        string query2Key = query2Attr!.Contains("?") ? query2Attr : query2Attr + "?";
+                        _secondaryLinks[cmd] = (query2Key, queryValue2);
+                    }
+
+                    string? bitQueryAttr = pair.Attribute("BitQuery")?.Value?.Trim().ToUpper();
+                    if (!string.IsNullOrEmpty(bitQueryAttr))
+                    {
+                        int.TryParse(pair.Attribute("SetBit")?.Value, out int setMask);
+                        int.TryParse(pair.Attribute("ClearBit")?.Value, out int clearMask);
+                        string bitQueryKey = bitQueryAttr!.Contains("?") ? bitQueryAttr : bitQueryAttr + "?";
+                        _bitLinks[cmd] = (bitQueryKey, setMask, clearMask);
+                    }
 
                     if (!string.IsNullOrEmpty(queryAttr))
                     {
@@ -538,13 +588,13 @@ namespace SimulatorApp
                     patternCount++;
                 }
 
-                Console.WriteLine($"[SUCCESS] Loaded {count} commands, {patternCount} pattern rules.");
-                Console.WriteLine("****************************************************\n");
+                Debug.WriteLine($"[SUCCESS] Loaded {count} commands, {patternCount} pattern rules.");
+                Debug.WriteLine("****************************************************\n");
                 System.Threading.Thread.Sleep(1000);
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"[FATAL XML ERROR] {ex.Message}");
+                Debug.WriteLine($"[FATAL XML ERROR] {ex.Message}");
             }
         }
 
@@ -575,6 +625,9 @@ namespace SimulatorApp
                 _dynamicMemory.Clear();
                 _lastRealResponses.Clear();
                 _patternMemory.Clear();
+                _arbUserSlots.Clear();
+                _savedStates.Clear();
+                ResetProtection();
             }
         }
 
@@ -735,6 +788,7 @@ namespace SimulatorApp
         {
             ["FUNC1?"] = "FUNC?",
             ["MEAS1?"] = "MEAS?",
+            ["RANGE1?"] = "RANGE?",
         };
 
         private static string NormalizeFullCommandAlias(string upperCmd) =>
@@ -783,6 +837,14 @@ namespace SimulatorApp
             bool shouldSendExtraPrompt = false;
             bool isQuery = upperCmd.Contains("?");
 
+            // CASE -2: latched OVP trip — answers the trip query and forces the output state OFF,
+            // taking priority over the external interceptor, live overrides and dynamic memory.
+            if (isQuery && TryHandleOvpTripQuery(upperCmd, out string? ovpEarly))
+            {
+                _lastRealResponses[upperCmd] = ovpEarly!;
+                return new ResponseData { Text = ovpEarly, SendPrompt = !string.IsNullOrEmpty(SuccessPrompt) };
+            }
+
             // CASE -1: external interceptor (see CommandInterceptor)
             var interceptor = CommandInterceptor;
             if (interceptor != null)
@@ -793,6 +855,8 @@ namespace SimulatorApp
                     string text = isQuery ? intercepted : SuccessPrompt;
                     if (isQuery && !string.IsNullOrEmpty(text))
                         _lastRealResponses[upperCmd] = text;
+                    if (!isQuery)
+                        TrackProtection(upperCmd);
                     return new ResponseData { Text = text, SendPrompt = isQuery && !string.IsNullOrEmpty(SuccessPrompt) };
                 }
             }
@@ -811,10 +875,28 @@ namespace SimulatorApp
                 // Provider returned null this time - fall through to normal resolution.
             }
 
+            // CASE A.0: *SAV n / *RCL n — state snapshot and restore
+            if (TryHandleSaveRecall(upperCmd, isQuery, out string? saveRecallResponse))
+            {
+                responseText = saveRecallResponse;
+                shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt);
+            }
+            // CASE A.1: OVP trip query (latched trip flag, see TrackProtection)
+            else if (isQuery && TryHandleOvpTripQuery(upperCmd, out string? ovpTripResponse))
+            {
+                responseText = ovpTripResponse;
+                shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt);
+            }
             // CASE A: Dynamic memory — last set value takes priority for queries
-            if (isQuery && _dynamicMemory.TryGetValue(upperCmd, out string? learned))
+            else if (isQuery && _dynamicMemory.TryGetValue(upperCmd, out string? learned))
             {
                 responseText = learned;
+                shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt);
+            }
+            // CASE A.5: ARB user-waveform catalog (DATA:COPY / DATA:DEL / DATA:CAT?)
+            else if (TryHandleArbCatalog(upperCmd, isQuery, out string? arbResponse))
+            {
+                responseText = arbResponse;
                 shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt);
             }
             // CASE B: Exact static XML match
@@ -832,7 +914,7 @@ namespace SimulatorApp
                     else
                     {
                         string[] parts = upperCmd.Split(' ');
-                        linkedValue = parts.Length > 1 ? parts[1].Trim() : upperCmd;
+                        linkedValue = parts.Length > 1 ? StripUnit(parts[1].Trim()) : upperCmd;
                     }
 
                     _dynamicMemory[queryKey!] = linkedValue;
@@ -843,7 +925,11 @@ namespace SimulatorApp
                     // sent) still show up for TryPeekLastResponse without waiting for a
                     // "?" that may never come.
                     _lastRealResponses[queryKey!] = linkedValue;
+                    ApplySecondaryLink(upperCmd);
                 }
+
+                if (!isQuery)
+                    ApplyBitLink(upperCmd);
 
                 shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt)
                                         && responseText != SuccessPrompt;
@@ -899,7 +985,7 @@ namespace SimulatorApp
                         {
                             int spaceIdx = upperCmd.IndexOf(' ');
                             linkedValue = spaceIdx >= 0
-                                ? upperCmd.Substring(spaceIdx + 1).Trim()
+                                ? StripUnit(upperCmd.Substring(spaceIdx + 1).Trim())
                                 : upperCmd;
                         }
 
@@ -908,14 +994,17 @@ namespace SimulatorApp
                         // Same reasoning as CASE B: a real SET is real information even
                         // without a follow-up "?", so cache it immediately for passive display.
                         _lastRealResponses[queryKey!] = linkedValue;
+                        ApplySecondaryLink(prefixMatch);
                     }
+
+                    ApplyBitLink(prefixMatch);
 
                     shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt)
                                             && responseText != SuccessPrompt;
                 }
                 else
                 {
-                    Console.WriteLine($"   [WARN] Command '{upperCmd}' not found");
+                    Debug.WriteLine($"   [WARN] Command '{upperCmd}' not found");
                     responseText = SuccessPrompt;
                     shouldSendExtraPrompt = false;
                 }
@@ -923,7 +1012,7 @@ namespace SimulatorApp
             // CASE D: Unknown query
             else
             {
-                Console.WriteLine($"   [WARN] Query '{upperCmd}' not found");
+                Debug.WriteLine($"   [WARN] Query '{upperCmd}' not found");
                 responseText = "";
                 shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt);
             }
@@ -931,7 +1020,253 @@ namespace SimulatorApp
             if (isQuery && !string.IsNullOrEmpty(responseText))
                 _lastRealResponses[upperCmd] = responseText!;
 
+            if (!isQuery)
+                TrackProtection(upperCmd);
+
             return new ResponseData { Text = responseText, SendPrompt = shouldSendExtraPrompt };
+        }
+
+        // OVP trip emulation (PSU profiles): when the output is ON, OVP is enabled and the
+        // programmed voltage is above the OVP level, the output turns OFF and the trip latches
+        // until the clear command. Supports both dialects:
+        //   Keysight E3644A : VOLT:PROT[:STAT], VOLT:PROT:TRIP? (1/0), VOLT:PROT:CLE, OUTP 1/0
+        //   Tektronix PWS4000: Keysight set commands, trip = STAT:QUES:COND? bit0, clear OUTP:PROT:CLE
+        //   Rigol DP800     : OUTP:OVP[:VAL], OUTP:OVP:QUES? (YES/NO), OUTP:OVP:CLEAR, OUTP ON/OFF
+        // State is global (the selected channel of a multi-channel PSU is not distinguished).
+        private bool _ovpOut, _ovpEnabled, _ovpTripped, _ovpRigol;
+        private double _ovpVset;
+        private double _ovpLevel = double.PositiveInfinity;
+
+        private const string NumRx = @"([+-]?\d*\.?\d+(?:E[+-]?\d+)?)";
+        private static readonly Regex OvpOutRegex = new Regex(@"^OUTP(?:UT)?(?::STAT(?:E)?)?\s+(?:CH\d\s*,\s*)?(ON|1|OFF|0)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex OvpVoltRegex = new Regex(@"^VOLT(?:AGE)?\s+" + NumRx + @"\s*V?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex OvpApplRegex = new Regex(@"^APPL(?:Y)?\s+(?:CH\d\s*,\s*)?" + NumRx, RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex OvpLevelRegex = new Regex(@"^(?:VOLT(?:AGE)?:PROT(?:ECTION)?(?::LEV(?:EL)?)?|OUTP(?:UT)?:OVP:VAL(?:UE)?)\s+" + NumRx + @"\s*V?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex OvpStateRegex = new Regex(@"^(?:VOLT(?:AGE)?:PROT(?:ECTION)?:STAT(?:E)?|OUTP(?:UT)?:OVP)\s+(ON|1|OFF|0)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex OvpClearRegex = new Regex(@"^(?:VOLT(?:AGE)?:PROT(?:ECTION)?:CLE(?:AR)?|OUTP(?:UT)?:PROT(?:ECTION)?:CLE(?:AR)?|OUTP(?:UT)?:OVP:CLE(?:AR)?)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex OvpTripQueryKeysight = new Regex(@"^VOLT(?:AGE)?:PROT(?:ECTION)?:TRIP\?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        // Tektronix PWS4000: no trip query, bit0 (OV) of the questionable condition register.
+        private static readonly Regex OvpQuesCondRegex = new Regex(@"^STAT(?:US)?:QUES(?:TIONABLE)?:COND(?:ITION)?\?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex OvpTripQueryRigol = new Regex(@"^OUTP(?:UT)?:OVP:QUES(?:TIONABLE)?\?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        private void ResetProtection()
+        {
+            _ovpOut = _ovpEnabled = _ovpTripped = false;
+            _ovpVset = 0;
+            _ovpLevel = double.PositiveInfinity;
+        }
+
+        private bool TryHandleOvpTripQuery(string upperCmd, out string? responseText)
+        {
+            responseText = null;
+            if (OvpTripQueryKeysight.IsMatch(upperCmd)) { responseText = _ovpTripped ? "1" : "0"; return true; }
+            if (OvpTripQueryRigol.IsMatch(upperCmd)) { responseText = _ovpTripped ? "YES" : "NO"; return true; }
+            if (OvpQuesCondRegex.IsMatch(upperCmd)) { responseText = _ovpTripped ? "1" : "0"; return true; }
+
+            // While the protection is latched the output is OFF, whatever was stored for OUTP?.
+            if (_ovpTripped && (upperCmd == "OUTP?" || upperCmd == "OUTP:STAT?" || upperCmd == "OUTPUT?"))
+            {
+                responseText = _ovpRigol ? "OFF" : "0";
+                return true;
+            }
+            return false;
+        }
+
+        private static bool IsOn(string v) => v == "1" || v.Equals("ON", StringComparison.OrdinalIgnoreCase);
+
+        private static double ParseNum(string v) =>
+            double.Parse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture);
+
+        // Called after a set command has been processed (so the output-state memory it stored
+        // can be overridden when the protection trips).
+        private void TrackProtection(string upperCmd)
+        {
+            if (upperCmd.StartsWith("*RST", StringComparison.Ordinal)) { ResetProtection(); return; }
+
+            Match m;
+            if ((m = OvpOutRegex.Match(upperCmd)).Success) _ovpOut = IsOn(m.Groups[1].Value);
+            else if ((m = OvpVoltRegex.Match(upperCmd)).Success) _ovpVset = ParseNum(m.Groups[1].Value);
+            else if ((m = OvpApplRegex.Match(upperCmd)).Success) _ovpVset = ParseNum(m.Groups[1].Value);
+            else if ((m = OvpStateRegex.Match(upperCmd)).Success)
+            {
+                _ovpEnabled = IsOn(m.Groups[1].Value);
+                if (upperCmd.StartsWith("OUTP", StringComparison.Ordinal)) _ovpRigol = true;
+            }
+            else if ((m = OvpLevelRegex.Match(upperCmd)).Success)
+            {
+                _ovpLevel = ParseNum(m.Groups[1].Value);
+                if (upperCmd.StartsWith("OUTP", StringComparison.Ordinal)) _ovpRigol = true;
+            }
+            else if (OvpClearRegex.IsMatch(upperCmd))
+            {
+                _ovpTripped = false;
+                return;
+            }
+            else return;
+
+            // A tripped protection stays latched and keeps the output OFF until cleared.
+            if (_ovpOut && _ovpEnabled && _ovpVset > _ovpLevel && !_ovpTripped)
+            {
+                _ovpTripped = true;
+                Debug.WriteLine($"   [OVP] TRIP: Vset={_ovpVset} > level={_ovpLevel}, output forced OFF");
+            }
+            if (_ovpOut && _ovpTripped)
+            {
+                _ovpOut = false;
+                string off = _ovpRigol ? "OFF" : "0";
+                _dynamicMemory["OUTP?"] = off;
+                _lastRealResponses["OUTP?"] = off;
+                if (_dynamicMemory.ContainsKey("OUTP:STAT?"))
+                {
+                    _dynamicMemory["OUTP:STAT?"] = off;
+                    _lastRealResponses["OUTP:STAT?"] = off;
+                }
+            }
+        }
+
+        // *SAV n / *RCL n: snapshot and restore of the values set so far (what the
+        // set commands stored for their matching queries). Memory slots survive until a
+        // new XML is loaded or ResetRuntimeState is called, like a real instrument's
+        // non-volatile state memories survive *RST.
+        private readonly Dictionary<int, (Dictionary<string, string?> Dynamic, Dictionary<string, string> Pattern)> _savedStates
+            = new Dictionary<int, (Dictionary<string, string?>, Dictionary<string, string>)>();
+
+        private static readonly Regex SaveRecallRegex = new Regex(@"^\*(SAV|RCL)\s*(\d+)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        private bool TryHandleSaveRecall(string upperCmd, bool isQuery, out string? responseText)
+        {
+            responseText = null;
+            if (isQuery) return false;
+
+            var m = SaveRecallRegex.Match(upperCmd);
+            if (!m.Success) return false;
+
+            int slot = int.Parse(m.Groups[2].Value);
+            responseText = "";
+
+            if (m.Groups[1].Value.Equals("SAV", StringComparison.OrdinalIgnoreCase))
+            {
+                _savedStates[slot] = (
+                    new Dictionary<string, string?>(_dynamicMemory, StringComparer.OrdinalIgnoreCase),
+                    new Dictionary<string, string>(_patternMemory, StringComparer.OrdinalIgnoreCase));
+                return true;
+            }
+
+            // *RCL on a never-saved slot: nothing to restore, state is left unchanged.
+            if (!_savedStates.TryGetValue(slot, out var saved)) return true;
+
+            // Queries set after the save but absent from the snapshot fall back to their
+            // static XML default, so drop their stale passive-peek value too.
+            foreach (var key in _dynamicMemory.Keys.ToList())
+                if (!saved.Dynamic.ContainsKey(key))
+                    _lastRealResponses.Remove(key);
+
+            _dynamicMemory = new Dictionary<string, string?>(saved.Dynamic, StringComparer.OrdinalIgnoreCase);
+            _patternMemory = new Dictionary<string, string>(saved.Pattern, StringComparer.OrdinalIgnoreCase);
+
+            foreach (var kv in saved.Dynamic)
+                if (!string.IsNullOrEmpty(kv.Value))
+                    _lastRealResponses[kv.Key] = kv.Value!;
+
+            return true;
+        }
+
+        // ARB user-waveform catalog (AFG1000 style): DATA:COPY USERn,EMEM adds a slot,
+        // DATA:DEL USERn / DATA:DEL:ALL removes slots, DATA:CAT? lists them after the
+        // static XML <Pair command="DATA:CAT?" response="..."/> entries (e.g. "EMEM","USER0").
+        // Only active when the XML defines DATA:CAT?, so other profiles are unaffected.
+        private readonly SortedSet<int> _arbUserSlots = new SortedSet<int>();
+
+        private static readonly Regex ArbCopyRegex = new Regex(@"^(?:DATA|TRAC(?:E)?):COPY\s+USER(\d+)\s*,\s*EMEM(?:ORY)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex ArbCopyBackRegex = new Regex(@"^(?:DATA|TRAC(?:E)?):COPY\s+EMEM(?:ORY)?\s*,\s*USER\d+$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex ArbDeleteRegex = new Regex(@"^(?:DATA|TRAC(?:E)?):DEL(?:ETE)?\s+USER(\d+)$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex ArbDeleteAllRegex = new Regex(@"^(?:DATA|TRAC(?:E)?):DEL(?:ETE)?:ALL$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex ArbCatalogRegex = new Regex(@"^(?:DATA|TRAC(?:E)?):CAT(?:ALOG)?\?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        private bool TryHandleArbCatalog(string upperCmd, bool isQuery, out string? responseText)
+        {
+            responseText = null;
+            if (!_responses.TryGetValue("DATA:CAT?", out string? baseCatalog)) return false;
+
+            if (isQuery)
+            {
+                if (!ArbCatalogRegex.IsMatch(upperCmd)) return false;
+
+                string catalog = baseCatalog ?? "";
+                foreach (int n in _arbUserSlots)
+                {
+                    string name = "\"USER" + n + "\"";
+                    if (catalog.IndexOf(name, StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                    catalog = catalog.Length == 0 ? name : catalog + "," + name;
+                }
+                responseText = catalog;
+                return true;
+            }
+
+            var mCopy = ArbCopyRegex.Match(upperCmd);
+            if (mCopy.Success)
+            {
+                _arbUserSlots.Add(int.Parse(mCopy.Groups[1].Value));
+                responseText = "";
+                return true;
+            }
+            if (ArbCopyBackRegex.IsMatch(upperCmd))
+            {
+                responseText = "";
+                return true;
+            }
+            var mDel = ArbDeleteRegex.Match(upperCmd);
+            if (mDel.Success)
+            {
+                _arbUserSlots.Remove(int.Parse(mDel.Groups[1].Value));
+                responseText = "";
+                return true;
+            }
+            if (ArbDeleteAllRegex.IsMatch(upperCmd))
+            {
+                _arbUserSlots.Clear();
+                responseText = "";
+                return true;
+            }
+            return false;
+        }
+
+        // Strips a trailing unit from a stored set value: "2VPP" -> "2", "75 OHM" -> "75".
+        // Non-numeric values (INF, MAX, BANK1, ON...) are returned unchanged.
+        private static readonly Regex TrailingUnitRegex = new Regex(
+            @"^([+-]?\d*\.?\d+(?:E[+-]?\d+)?)\s*(?:VPP|VRMS|DBM|HZ|OHM|V)$",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+        private static string StripUnit(string value)
+        {
+            var m = TrailingUnitRegex.Match(value.Trim());
+            return m.Success ? m.Groups[1].Value : value;
+        }
+
+        /// <summary>Applies the optional BitQuery/SetBit/ClearBit of a Pair: sets and clears bits of the status
+        /// word returned by BitQuery (decimal sum), so several modifiers can be active at once.</summary>
+        private void ApplyBitLink(string commandKey)
+        {
+            if (!_bitLinks.TryGetValue(commandKey, out var link)) return;
+
+            _bitMemory.TryGetValue(link.Query, out int word);
+            word = (word | link.Set) & ~link.Clear;
+            _bitMemory[link.Query] = word;
+
+            string text = word.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            _dynamicMemory[link.Query] = text;
+            _lastRealResponses[link.Query] = text;
+        }
+
+        /// <summary>Applies the optional Query2/QueryValue2 of a Pair: the same command
+        /// also sets a second query's value (called with the XML command key).</summary>
+        private void ApplySecondaryLink(string commandKey)
+        {
+            if (_secondaryLinks.TryGetValue(commandKey, out var link))
+            {
+                _dynamicMemory[link.Query] = link.Value;
+                _lastRealResponses[link.Query] = link.Value;
+            }
         }
 
         /// <summary>

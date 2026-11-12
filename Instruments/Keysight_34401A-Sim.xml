@@ -21,7 +21,7 @@
   <ResponseDelay MinMs="20" MaxMs="85" />
 
       <!-- IEEE-488 / system common -->
-      <Pair command="*IDN?" response="HEWLETT-PACKARD,34401A,0,11-5-2"/>
+      <Pair command="*IDN?" response="HEWLETT-PACKARD,34401A (SIM),0,11-5-2"/>
       <Pair command="*RST" response=""/>
       <Pair command="*CLS" response=""/>
       <Pair command="*OPC?" response="1"/>
@@ -30,17 +30,17 @@
       <Pair command="SYST:LOC" response=""/>
 
       <!-- Function selection (CONF:xxx) — updates FUNC? readback -->
-      <Pair command="CONF:VOLT:DC" Query="FUNC?" QueryValue='"VOLT:DC"'/>
-      <Pair command="CONF:VOLT:AC" Query="FUNC?" QueryValue='"VOLT:AC"'/>
-      <Pair command="CONF:CURR:DC" Query="FUNC?" QueryValue='"CURR:DC"'/>
-      <Pair command="CONF:CURR:AC" Query="FUNC?" QueryValue='"CURR:AC"'/>
-      <Pair command="CONF:RES" Query="FUNC?" QueryValue='"RES"'/>
-      <Pair command="CONF:FRES" Query="FUNC?" QueryValue='"FRES"'/>
-      <Pair command="CONF:FREQ" Query="FUNC?" QueryValue='"FREQ"'/>
-      <Pair command="CONF:PER" Query="FUNC?" QueryValue='"PER"'/>
-      <Pair command="CONF:CONT" Query="FUNC?" QueryValue='"CONT"'/>
-      <Pair command="CONF:DIOD" Query="FUNC?" QueryValue='"DIOD"'/>
-      <Pair command="FUNC?" response='"VOLT:DC"'/>
+      <Pair command="CONF:VOLT:DC" Query="CONF?" QueryValue='"VOLT:DC"'/>
+      <Pair command="CONF:VOLT:AC" Query="CONF?" QueryValue='"VOLT:AC"'/>
+      <Pair command="CONF:CURR:DC" Query="CONF?" QueryValue='"CURR:DC"'/>
+      <Pair command="CONF:CURR:AC" Query="CONF?" QueryValue='"CURR:AC"'/>
+      <Pair command="CONF:RES" Query="CONF?" QueryValue='"RES"'/>
+      <Pair command="CONF:FRES" Query="CONF?" QueryValue='"FRES"'/>
+      <Pair command="CONF:FREQ" Query="CONF?" QueryValue='"FREQ"'/>
+      <Pair command="CONF:PER" Query="CONF?" QueryValue='"PER"'/>
+      <Pair command="CONF:CONT" Query="CONF?" QueryValue='"CONT"'/>
+      <Pair command="CONF:DIOD" Query="CONF?" QueryValue='"DIOD"'/>
+ 
 
       <!-- Per-function range / NPLC rate / autorange -->
       <Pair command="SENS:VOLT:DC:RANG" Query="SENS:VOLT:DC:RANG?"/>

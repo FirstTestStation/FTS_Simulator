@@ -822,6 +822,11 @@
               <Name Metadata="Step Name">Close OC1</Name>
               <ChildTestSteps />
             </TestStep>
+            <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="24d3e3af-e0cd-4437-9afd-bc62aabc42ca">
+              <DelaySecs>0.1</DelaySecs>
+              <Name Metadata="Step Name">Delay Close OC1</Name>
+              <ChildTestSteps />
+            </TestStep>
             <TestStep type="FTS_DMM.DmmMeasure" Id="c6d6f625-b7a3-49cc-9f0c-f643978976ab">
               <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
               <TargetDisplay>Primary</TargetDisplay>
@@ -843,6 +848,13 @@
               <PublishResults>true</PublishResults>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">Open OC1</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="080307f2-a18d-4935-a34e-536087ae8fd6">
+              <DelaySecs>0.1</DelaySecs>
+              <Name Metadata="Step Name">
+                <Base64>RGVsYXkgT3BlbiBPQzEg</Base64>
+              </Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_DMM.DmmMeasure" Id="35078895-22a5-42e5-a630-d6851d0c0567">
@@ -885,6 +897,11 @@
               <Name Metadata="Step Name">Close OC2</Name>
               <ChildTestSteps />
             </TestStep>
+            <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="be68b4b9-9bc5-4664-af00-89599fe9e9f0">
+              <DelaySecs>0.1</DelaySecs>
+              <Name Metadata="Step Name">Delay Close OC2</Name>
+              <ChildTestSteps />
+            </TestStep>
             <TestStep type="FTS_DMM.DmmMeasure" Id="043d5361-275d-4c81-b36f-363b8bfe6950">
               <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
               <TargetDisplay>Primary</TargetDisplay>
@@ -906,6 +923,11 @@
               <PublishResults>true</PublishResults>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">Open OC2</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="5ca15924-4b27-44d6-922d-d80cb6c3ffff">
+              <DelaySecs>0.1</DelaySecs>
+              <Name Metadata="Step Name">Delay Open OC2</Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_DMM.DmmMeasure" Id="cb248d8c-3db5-4ad0-8703-bdbf68a500e6">
@@ -962,6 +984,11 @@
               <Name Metadata="Step Name">Close OC3</Name>
               <ChildTestSteps />
             </TestStep>
+            <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="5130e1c4-5754-4d3a-9453-27aaeddf98b8">
+              <DelaySecs>0.1</DelaySecs>
+              <Name Metadata="Step Name">Delay Close OC3</Name>
+              <ChildTestSteps />
+            </TestStep>
             <TestStep type="FTS_DMM.DmmMeasure" Id="9ca65b9b-abdf-4c0a-9493-38f0b9ec6e39">
               <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
               <TargetDisplay>Primary</TargetDisplay>
@@ -983,6 +1010,11 @@
               <PublishResults>true</PublishResults>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">Open OC3</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="OpenTap.Plugins.BasicSteps.DelayStep" Id="1a30eedb-a85d-4928-bd0e-ebdddaef622e">
+              <DelaySecs>0.1</DelaySecs>
+              <Name Metadata="Step Name">Delay Open OC3</Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_DMM.DmmMeasure" Id="bb7c1db5-f5f8-47b9-872e-4efdbce8bce0">
@@ -1014,7 +1046,7 @@
     </TestStep>
   </Steps>
   <Package.Dependencies>
-    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="OpenTAP" Version="^9.34.0+f498d3b6" />
     <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
     <Package Name="FTS_PSU" Version="^1.0.0" />
     <Package Name="FTS_DMM" Version="^1.0.0" />

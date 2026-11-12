@@ -5,7 +5,7 @@ SCPI-driven bench instruments and the InterconnectIO box over **virtual serial p
 OpenTAP test plans can be developed and debugged without any hardware.
 
 
-Purpose
+## Purpose
 
 The FTS Simulator has been developed to help beginners understand how a First Test Station (FTS) works in practice, without requiring any physical hardware. It also provides a way to evaluate the FTS concept before deciding whether to build or acquire a real test station.
 
@@ -488,13 +488,13 @@ standalone GUI app like this one.
 
 ## Prerequisites
 
-- **.NET 8 SDK** — to build and publish the app.
-  <https://dotnet.microsoft.com/download/dotnet/8.0>
+- **.NET 9 SDK** — to build and publish the app.
+  <https://dotnet.microsoft.com/download/dotnet/9.0>
 - **Inno Setup 6** — to compile the installer script.
   <https://jrsoftware.org/isdl.php>
 
 Both are one-time installs on the machine you build the installer on. The
-**end user** installing FTS Simulator only needs the **.NET 8 Desktop
+**end user** installing FTS Simulator only needs the **.NET 9 Desktop
 Runtime** (not the SDK) — the installer checks for this automatically (see
 [How the installer works](#how-the-installer-works) below).
 

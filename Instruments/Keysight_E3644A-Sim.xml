@@ -24,7 +24,7 @@
   <ResponseDelay MinMs="20" MaxMs="85" />
   
       <!-- IEEE-488 / system common -->
-      <Pair command="*IDN?" response="HEWLETT-PACKARD,E3644A,0,1.0-1.0"/>
+      <Pair command="*IDN?" response="HEWLETT-PACKARD,E3644A (SIM),0,1.0-1.0"/>
       <Pair command="*RST" response=""/>
       <Pair command="*CLS" response=""/>
       <Pair command="*TST?" response="0"/>

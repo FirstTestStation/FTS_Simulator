@@ -122,6 +122,12 @@ namespace FTS_Simulator.ViewModels
                 _sim.LoadConfig(xmlProfilePath);
 
             BuildChannelsFromXml(xmlProfilePath);
+
+            // Multi-output profiles that declare <Channels> (e.g. Rigol DP821: INST CH1/CH2):
+            // the router maps the real "current channel" SCPI onto the CHn: state in the XML.
+            // Single-output profiles have no <Channels>, so this does nothing for them.
+            MultiChannelRouter.TryAttach(_sim, xmlProfilePath);
+
             RefreshAll();
 
             _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
@@ -166,7 +172,7 @@ namespace FTS_Simulator.ViewModels
             {
                 if (TryQuery(ch.Prefix + "VOLT?", out var v)) ch.SetVoltage = ParseD(v, ch.SetVoltage);
                 if (TryQuery(ch.Prefix + "CURR?", out var i)) ch.SetCurrentLimit = ParseD(i, ch.SetCurrentLimit);
-                if (TryQuery(ch.Prefix + "OUTP?", out var o)) ch.OutputOn = o == "1";
+                if (TryQuery(ch.Prefix + "OUTP?", out var o)) ch.OutputOn = IsOn(o);
 
                 // Picked up automatically only if a profile ever defines it.
                 if (TryQuery($"SIM:{ch.Prefix}LOAD?", out var load))
@@ -176,6 +182,8 @@ namespace FTS_Simulator.ViewModels
 
                 PushMeasuredOverride(ch.Prefix + "MEAS:VOLT?", ch.ReadoutVoltage.ToString("F3"));
                 PushMeasuredOverride(ch.Prefix + "MEAS:CURR?", ch.ReadoutCurrent.ToString("F4"));
+                PushMeasuredOverride(ch.Prefix + "MEAS:POW?", (ch.ReadoutVoltage * ch.ReadoutCurrent).ToString("F4"));
+                PushMeasuredOverride(ch.Prefix + "OUTP:MODE?", ch.Mode == "CC" ? "CC" : "CV");
             }
         }
 
@@ -196,6 +204,10 @@ namespace FTS_Simulator.ViewModels
             value = resp.Trim();
             return true;
         }
+
+        // "1" (E3644A, Tektronix PWS4000) or "ON" (Rigol DP800 series)
+        private static bool IsOn(string s) =>
+            s == "1" || s.Equals("ON", StringComparison.OrdinalIgnoreCase);
 
         private static double ParseD(string s, double fallback) =>
             double.TryParse(s, System.Globalization.NumberStyles.Float,

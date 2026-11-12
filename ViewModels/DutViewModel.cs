@@ -687,9 +687,30 @@ namespace FTS_Simulator.ViewModels
 
             PropagateAll(contactDrivers, hubLinks);
 
+            // Reset the bookkeeping BEFORE any wire (direct or hub) records into it,
+            // otherwise direct wires (e.g. PWR_RES_L -> CUR_SENS_H) are wiped right after being recorded.
+            _pwrResHSource = default;
+            _pwrResLDriverSource = default;
+            _curSensHSource = default;
+            _curSensLSource = default;
+
             foreach (var w in directWires)
             {
                 var source = ResolvePin(w.From);
+                // A Wire between two terminals of the same DMM (e.g. DVM_H -> DVM_L) is a short
+                // circuit across its input: feed both terminals a 0 V / 0 A live source so the
+                // DMM reads 0 (0 ohm on the resistance function) instead of overload (9.9E+37).
+                var shortTarget = ResolvePin(w.To);
+                if (source.Kind == "Dmm" && shortTarget.Kind == "Dmm" && source.Channel is DmmViewModel shortDmm)
+                {
+                    var shortSource = new GroundSource();
+                    shortDmm.Connect(source.Terminal, shortSource);
+                    shortDmm.Connect(shortTarget.Terminal, shortSource);
+                    _appliedWireTargets.Add(w.From);
+                    _appliedWireTargets.Add(w.To);
+                    continue;
+                }
+
                 bool connected = source.Channel != null && ConnectOrBindReader(w.To, source);
 
                 if (connected)
@@ -723,10 +744,7 @@ namespace FTS_Simulator.ViewModels
             // entry with no driver resolved THIS EARLY.
             // Reset right before re-recording (not at the top) so the window where these
             // sources are empty is as short as possible for a concurrent SCPI read.
-            _pwrResHSource = default;
-            _pwrResLDriverSource = default;
-            _curSensHSource = default;
-            _curSensLSource = default;
+
             foreach (var (contact, readerPin) in contactReaders)
             {
                 if (string.Equals(readerPin, "PWR_RES_H", StringComparison.OrdinalIgnoreCase))
@@ -1189,9 +1207,9 @@ namespace FTS_Simulator.ViewModels
                             return hubLive.Voltage.ToString("F4", System.Globalization.CultureInfo.InvariantCulture);
                         return null;
                     }
-                    : () => (source.Channel is ILiveSignalSource directLive)
-                        ? directLive.Voltage.ToString("F4", System.Globalization.CultureInfo.InvariantCulture)
-                        : null;
+                : () => (source.Channel is ILiveSignalSource directLive)
+                    ? directLive.Voltage.ToString("F4", System.Globalization.CultureInfo.InvariantCulture)
+                    : null;
 
                 _io.Simulator.OverrideQueryProvider(signal.GetCommand!, provider);
                 return true;
@@ -1229,9 +1247,9 @@ namespace FTS_Simulator.ViewModels
                             ? (hubLive.Voltage > LogicHighThreshold ? "1" : "0")
                             : null;
                     }
-                    : () => (source.Channel is ILiveSignalSource directLive)
-                        ? (directLive.Voltage > LogicHighThreshold ? "1" : "0")
-                        : null;
+                : () => (source.Channel is ILiveSignalSource directLive)
+                    ? (directLive.Voltage > LogicHighThreshold ? "1" : "0")
+                    : null;
 
                 _io.Simulator.OverrideQueryProvider(signal.GetCommand!, provider2);
                 return true;

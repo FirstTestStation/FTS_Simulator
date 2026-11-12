@@ -2,7 +2,7 @@
 <TestPlan type="OpenTap.TestPlan">
   <Steps>
     <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
-      <Name Metadata="Step Name">Tuturial #5a: Digital Latch Test</Name>
+      <Name Metadata="Step Name">Tuturial #6: Digital Latch Test</Name>
       <ChildTestSteps>
         <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
           <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
@@ -7485,7 +7485,7 @@
     </TestStep>
   </Steps>
   <Package.Dependencies>
-    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="OpenTAP" Version="^9.34.0+f498d3b6" />
     <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
   </Package.Dependencies>
 </TestPlan>

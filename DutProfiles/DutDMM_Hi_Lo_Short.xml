@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DutProfile name="DutDMM_Hi_Lo_Short">
+  <!-- DMM input HI shorted to LO: reads 0 V / 0 ohm. Pin name DVM_L to be confirmed against the SignalMap. -->
+  <Wire from="DVM_H" to="DVM_L"/>
+</DutProfile>

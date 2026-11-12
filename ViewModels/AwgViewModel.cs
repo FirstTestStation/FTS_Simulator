@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -17,10 +18,16 @@ namespace FTS_Simulator.ViewModels
     {
         public string Name { get; set; } = "CH1";
 
-        // Command prefix for this channel as found in the XML, e.g. "CH1:".
+        // Command prefix of this channel's waveform parameters (FUNC?, FREQ?, VOLT?, VOLT:OFFS?)
+        // as found in the XML, e.g. "CH1:" or "SOUR2:".
         // Empty for single-channel instruments (e.g. the 33120A) whose
         // commands are global: FREQ, VOLT, VOLT:OFFS, with no channel prefix.
         public string Prefix { get; set; } = "";
+
+        // Candidate queries for the output state, tried in order (first one defined in the XML wins).
+        // Not always Prefix + "OUTP?": on the Tektronix AFG1000 the output has its own numbered
+        // keyword ("OUTP1:STAT?") while the waveform parameters use "SOUR1:".
+        public string[] OutputQueries { get; set; } = { "OUTP?", "OUTP:STAT?", "OUTPUT?" };
 
         private WaveShape _shape = WaveShape.Sine;
         public WaveShape Shape { get => _shape; set => SetField(ref _shape, value); }
@@ -55,8 +62,12 @@ namespace FTS_Simulator.ViewModels
     /// Fully SCPI-driven simulated arbitrary waveform generator. Every command it
     /// understands comes from the loaded AwgSim XML via <see cref="InstSimulator"/> —
     /// swapping the XML file is enough to support a different AWG model, no code change.
-    /// Channels are auto-detected from any "CHn:" command prefixes present in that XML;
-    /// single-channel instruments (like the 33120A) get one implicit channel with no prefix.
+    /// Channels are auto-detected from the command prefixes present in that XML:
+    ///   1. "CHn:"            (CH1:FREQ?, CH2:FREQ?)
+    ///   2. "SOURn:/OUTPn:"   (SOUR1:FREQ?, SOUR2:FREQ?, OUTP1:STAT? — Tektronix AFG1000 style;
+    ///                         the long spellings SOURCEn / OUTPUTn are accepted too)
+    ///   3. no prefix         (FREQ?, VOLT? — single-channel instruments like the 33120A get
+    ///                         one implicit channel).
     /// Only the fault-injection buttons are manual — everything else is set remotely.
     /// </summary>
     public class AwgViewModel : ViewModelBase
@@ -65,7 +76,7 @@ namespace FTS_Simulator.ViewModels
         private readonly Random _rng = new();
         private readonly InstSimulator _sim;
         private double _phase;
-        public const double W = 280, H = 90;
+        public const double W = 280, H = 60;
 
         public string ModelName => _sim.ModelName;
         public string Port => _sim.DefaultPort ?? "";
@@ -110,35 +121,95 @@ namespace FTS_Simulator.ViewModels
         // e.g. quick testing of the panel in isolation.
         public AwgViewModel(string xmlProfilePath) : this(new InstSimulator(), xmlProfilePath) { }
 
-        // Scans the XML for "CHn:" command prefixes to discover channels generically.
-        // Falls back to a single implicit channel (no prefix) for instruments whose
-        // commands are global rather than per-channel, like the 33120A.
+        // ── Channel detection ───────────────────────────────────────────────────
+        private static readonly Regex ChPrefixRegex   = new(@"^(CH\d+):", RegexOptions.IgnoreCase);
+        // SOUR1: / SOURCE1: (numbered) and SOUR: / SOURCE: (no number = channel 1 on the AFG1000)
+        private static readonly Regex SourNumRegex    = new(@"^(SOUR(?:CE)?)(\d+):", RegexOptions.IgnoreCase);
+        private static readonly Regex SourPlainRegex  = new(@"^(SOUR(?:CE)?):", RegexOptions.IgnoreCase);
+        // OUTP1:STAT? / OUTP1? / OUTPUT1 ... and the unnumbered OUTP:STAT? / OUTP?
+        private static readonly Regex OutpNumRegex    = new(@"^(OUTP(?:UT)?)(\d+)(?=[:?\s]|$)", RegexOptions.IgnoreCase);
+        private static readonly Regex OutpPlainRegex  = new(@"^(OUTP(?:UT)?)(?=[:?\s]|$)", RegexOptions.IgnoreCase);
+
+        // Scans the XML command prefixes to discover channels generically.
         private void BuildChannelsFromXml(string xmlProfilePath)
         {
             var doc = XDocument.Load(xmlProfilePath);
-            var prefixRegex = new Regex(@"^(CH\d+):", RegexOptions.IgnoreCase);
 
-            var prefixes = doc.Descendants("Pair")
+            var commands = doc.Descendants("Pair")
                 .Select(p => (string?)p.Attribute("command"))
-                .Where(c => c != null)
-                .Select(c => prefixRegex.Match(c!))
+                .Where(c => !string.IsNullOrWhiteSpace(c))
+                .Select(c => c!.Trim())
+                .ToList();
+
+            // 1) "CHn:" style: all the commands of the channel share one prefix
+            var chPrefixes = commands
+                .Select(c => ChPrefixRegex.Match(c))
                 .Where(m => m.Success)
                 .Select(m => m.Groups[1].Value.ToUpperInvariant())
                 .Distinct()
-                .OrderBy(p => p)
+                .OrderBy(p => int.Parse(p.Substring(2)))
                 .ToList();
 
-            if (prefixes.Count == 0)
-                prefixes.Add(""); // single implicit channel, no prefix
-
-            foreach (var prefix in prefixes)
+            if (chPrefixes.Count > 0)
             {
-                Channels.Add(new AwgChannel
+                foreach (var prefix in chPrefixes)
                 {
-                    Name = prefix == "" ? "OUT1" : prefix,
-                    Prefix = prefix == "" ? "" : prefix + ":"
-                });
+                    Channels.Add(new AwgChannel
+                    {
+                        Name = prefix,
+                        Prefix = prefix + ":",
+                        OutputQueries = new[] { prefix + ":OUTP?", prefix + ":OUTP:STAT?", prefix + ":OUTPUT?" }
+                    });
+                }
+                return;
             }
+
+            // 2) "SOURn:" + "OUTPn:" style (Tektronix AFG1000): waveform parameters and
+            //    output state use two different numbered keywords.
+            //    A single-channel model (33120A: FREQ?, OUTP?) has no NUMBERED keyword,
+            //    so it never lands here.
+            var sources = new SortedDictionary<int, string>();   // channel -> "SOUR1"
+            var outputs = new SortedDictionary<int, string>();   // channel -> "OUTP1"
+
+            foreach (var c in commands)
+            {
+                var ms = SourNumRegex.Match(c);
+                if (ms.Success) sources.TryAdd(int.Parse(ms.Groups[2].Value), ms.Groups[1].Value.ToUpperInvariant() + ms.Groups[2].Value);
+
+                var mo = OutpNumRegex.Match(c);
+                if (mo.Success) outputs.TryAdd(int.Parse(mo.Groups[2].Value), mo.Groups[1].Value.ToUpperInvariant() + mo.Groups[2].Value);
+            }
+
+            if (sources.Count > 0 || outputs.Count > 0)
+            {
+                // The AFG1000 accepts commands without a channel number for channel 1
+                // ("SOUR:FREQ", "OUTP:STAT"). Use them for channel 1 if the numbered form is absent.
+                if (!sources.ContainsKey(1))
+                {
+                    var plain = commands.Select(c => SourPlainRegex.Match(c)).FirstOrDefault(m => m.Success);
+                    if (plain != null) sources[1] = plain.Groups[1].Value.ToUpperInvariant();
+                }
+                if (!outputs.ContainsKey(1))
+                {
+                    var plain = commands.Select(c => OutpPlainRegex.Match(c)).FirstOrDefault(m => m.Success);
+                    if (plain != null) outputs[1] = plain.Groups[1].Value.ToUpperInvariant();
+                }
+
+                foreach (int n in sources.Keys.Union(outputs.Keys).OrderBy(i => i))
+                {
+                    string outKeyword = outputs.TryGetValue(n, out var o) ? o : "OUTP" + n;
+                    Channels.Add(new AwgChannel
+                    {
+                        Name = "CH" + n,
+                        Prefix = sources.TryGetValue(n, out var s) ? s + ":" : "",
+                        OutputQueries = new[] { outKeyword + ":STAT?", outKeyword + "?", outKeyword + ":STATE?" }
+                    });
+                }
+                return;
+            }
+
+            // 3) single implicit channel, no prefix
+            Channels.Add(new AwgChannel { Name = "OUT1", Prefix = "" });
         }
 
         // Reads back current values from the simulator so the UI reflects whatever
@@ -149,23 +220,26 @@ namespace FTS_Simulator.ViewModels
         {
             foreach (var ch in Channels)
             {
-                TryQuery(ch, new[] { "FUNC?", "FUNCTION?" }, v => ch.Shape = ParseShape(v));
-                TryQuery(ch, new[] { "FREQ?", "FREQUENCY?" }, v => ch.Frequency = ParseD(v, ch.Frequency));
-                TryQuery(ch, new[] { "VOLT?", "VOLTAGE?" }, v => ch.Amplitude = ParseD(v, ch.Amplitude));
-                TryQuery(ch, new[] { "VOLT:OFFS?", "VOLTAGE:OFFSET?" }, v => ch.Offset = ParseD(v, ch.Offset));
+                TryQuery(ch.Prefix, new[] { "FUNC?", "FUNCTION?" }, v => ch.Shape = ParseShape(v));
+                TryQuery(ch.Prefix, new[] { "FREQ?", "FREQUENCY?" }, v => ch.Frequency = ParseD(v, ch.Frequency));
+                TryQuery(ch.Prefix, new[] { "VOLT?", "VOLTAGE?" }, v => ch.Amplitude = ParseD(v, ch.Amplitude));
+                TryQuery(ch.Prefix, new[] { "VOLT:OFFS?", "VOLTAGE:OFFSET?" }, v => ch.Offset = ParseD(v, ch.Offset));
 
-                if (!TryQuery(ch, new[] { "OUTP?", "OUTP:STAT?", "OUTPUT?" }, v => ch.OutputOn = v == "1"))
+                if (!TryQueryAny(ch.OutputQueries, v => ch.OutputOn = IsOn(v)))
                     ch.OutputOn = true; // no output-enable command in this XML -> always on
             }
         }
 
-        // Tries each candidate query suffix in order and applies the first one the
-        // loaded XML actually defines. Returns false if none of them exist.
-        private bool TryQuery(AwgChannel ch, string[] candidateSuffixes, Action<string> apply)
+        // Tries each candidate query suffix (behind the channel prefix) in order and applies the
+        // first one the loaded XML actually defines. Returns false if none of them exist.
+        private bool TryQuery(string prefix, string[] candidateSuffixes, Action<string> apply) =>
+            TryQueryAny(candidateSuffixes.Select(s => prefix + s), apply);
+
+        // Same, with complete query strings.
+        private bool TryQueryAny(IEnumerable<string> queries, Action<string> apply)
         {
-            foreach (var suffix in candidateSuffixes)
+            foreach (var query in queries)
             {
-                string query = ch.Prefix + suffix;
                 if (!_sim.HasQuery(query)) continue;
 
                 var resp = _sim.GetFullResponse(query).Text;
@@ -177,17 +251,29 @@ namespace FTS_Simulator.ViewModels
             return false;
         }
 
-        private static double ParseD(string s, double fallback) =>
-            double.TryParse(s, System.Globalization.NumberStyles.Float,
+        // Leading number of a reply. The AFG1000 plugin sends "1VPP" / "0DEG" and the simulator
+        // stores the text as received, so a trailing unit must not make the parse fail.
+        private static readonly Regex NumberPrefixRegex =
+            new(@"^\s*[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?", RegexOptions.Compiled);
+
+        private static double ParseD(string s, double fallback)
+        {
+            var m = NumberPrefixRegex.Match(s ?? "");
+            return m.Success && double.TryParse(m.Value, System.Globalization.NumberStyles.Float,
                 System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : fallback;
+        }
+
+        // "1" (33120A, AFG1000) or "ON" (other models)
+        private static bool IsOn(string s) =>
+            s == "1" || s.Equals("ON", StringComparison.OrdinalIgnoreCase);
 
         private static WaveShape ParseShape(string s) => s.ToUpperInvariant() switch
         {
-            "SIN" => WaveShape.Sine,
-            "SQUARE" or "SQU" => WaveShape.Square,
+            "SIN" or "SINE" or "SINUSOID" => WaveShape.Sine,
+            "SQUARE" or "SQU" or "PULS" or "PULSE" => WaveShape.Square,
             "TRIANGLE" or "TRI" => WaveShape.Triangle,
             "RAMP" => WaveShape.Sawtooth,
-            "NOISE" => WaveShape.Noise,
+            "NOISE" or "NOIS" or "PRN" => WaveShape.Noise,
             _ => WaveShape.Sine
         };
 

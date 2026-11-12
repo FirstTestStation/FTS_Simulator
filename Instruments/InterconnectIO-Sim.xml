@@ -27,7 +27,7 @@
   <ResponseDelay MinMs="10" MaxMs="50" />
 
   <!-- ── Identity and IEEE 488 (mandatory SCPI) ─────────────────────── -->
-  <Pair command="*IDN?"   response="FirstTestStation,InterconnectIO,500-1000-010,SN00001,1.0" />
+  <Pair command="*IDN?"   response="FirstTestStation,InterconnectIO,500-1000-010 (SIM),SN00001,1.0" />
   <Pair command="*RST"    response="" />
   <Pair command="*CLS"    response="" />
   <Pair command="*ESE?"   response="0" />

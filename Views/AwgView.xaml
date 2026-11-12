@@ -8,9 +8,16 @@
             <TextBlock Text="{Binding Port, StringFormat=' · {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
         </StackPanel>
         <ItemsControl ItemsSource="{Binding Channels}">
+            <!-- One display per channel. WrapPanel puts them side by side when the panel is wide enough,
+                 and stacks them when it is not (a single channel looks exactly as before). -->
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Border Background="#FF262626" CornerRadius="4" Padding="6" Margin="0,3">
+                    <Border Background="#FF262626" CornerRadius="4" Padding="6" Margin="0,3,6,3">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{Binding Name}" Foreground="White" FontWeight="Bold" FontFamily="Consolas" FontSize="11" Width="34" VerticalAlignment="Center"/>
@@ -19,7 +26,7 @@
                             </StackPanel>
 
                             <Border Style="{StaticResource LcdDisplay}" Margin="0,4,0,4">
-                                <Polyline Points="{Binding Preview}" Stroke="{StaticResource LcdGreen}" StrokeThickness="1.3" Width="280" Height="90"/>
+                                <Polyline Points="{Binding Preview}" Stroke="{StaticResource LcdGreen}" StrokeThickness="1.3" Width="280" Height="60"/>
                             </Border>
 
                             <StackPanel Orientation="Horizontal">

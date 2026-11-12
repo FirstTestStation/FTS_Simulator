@@ -25,7 +25,7 @@
   <ResponseDelay MinMs="50" MaxMs="150" />
 
       <!-- IEEE-488 / system common -->
-      <Pair command="*IDN?" response="TEKTRONIX,TBS1052B,0,CF:91.1CT FV:v1.06"/>
+      <Pair command="*IDN?" response="TEKTRONIX,TBS1052B (SIM),0,CF:91.1CT FV:v1.06"/>
       <Pair command="*RST" response=""/>
       <Pair command="*CLS" response=""/>
       <Pair command="*TST?" response="0"/>

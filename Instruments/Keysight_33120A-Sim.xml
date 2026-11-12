@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Keysight / Agilent 33120A — 15 MHz Function / Arbitrary Waveform Generator
+  Simulator profile for InstSimulator (com0com serial loopback).
+
+  COVERAGE: core function/freq/ampl/offset, output load, sync, burst, sweep, AM/FM/FSK,
+  pulse duty cycle, built-in/custom ARB selection (FUNC:USER / FUNC:SHAP),
+  ARB catalog (DATA:CAT? / DATA:COPY / DATA:DEL:ALL), free memory (DATA:NVOL:FREE?),
+  byte order (FORMat:BORDer). Binary/ASCII waveform transfer (DATA:DAC VOLATILE, ...)
+  is not modelled — add <Pair>/<Pattern> entries the same way if a test needs them.
+
+  ADJUST "port" BELOW to match the com0com virtual COM port pair you have
+  reserved for this instrument (the OpenTAP driver connects to the other
+  end of that pair).
+  Prompts: 33120A uses plain RS-232 SCPI, no success/error prompt chars.
+-->
+<AwgSim model="Keysight_33120A" prompt="" port="COM22">
+  <Protocol BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" NewLine="\n"/>
+
+  <!-- Simulated response latency, applied on every real incoming SCPI command
+       (not on internal sub-queries, e.g. the digital-latch model's own reads).
+       MinMs is optional (0 default); MaxMs alone gives a fixed delay. Remove
+       this element for instant (0 ms) responses, as before. -->
+  <ResponseDelay MinMs="20" MaxMs="85" />
+
+  <!-- IEEE-488 common -->
+  <Pair command="*IDN?" response="HEWLETT-PACKARD,33120A (SIM),0,4.0-5.0-1.0"/>
+  <Pair command="*RST" response=""/>
+  <Pair command="*CLS" response=""/>
+  <Pair command="*TST?" response="0"/>
+  <Pair command="*OPC?" response="1"/>
+  <Pair command="SYST:ERR?" response='+0,"No error"'/>
+  <Pair command="SYST:REM" response=""/>
+  <Pair command="SYST:LOC" response=""/>
+
+  <!-- Function / Frequency / Amplitude / Offset -->
+  <Pair command="FUNC" Query="FUNC?"/>
+  <Pair command="FUNC?" response="SIN"/>
+  <Pair command="FREQ" Query="FREQ?"/>
+  <Pair command="FREQ?" response="1000.000000"/>
+  <Pair command="VOLT" Query="VOLT?"/>
+  <Pair command="VOLT?" response="1.000"/>
+  <Pair command="VOLT:OFFS" Query="VOLT:OFFS?"/>
+  <Pair command="VOLT:OFFS?" response="0.000"/>
+
+  <!-- ARB selection: FUNC:USER <name> picks the waveform, FUNC:SHAP USER activates it.
+       FUNC:USER? echoes the last name sent (SINC, NEG_RAMP, EXP_RISE, EXP_FALL,
+       CARDIAC, VOLATILE or a custom name). -->
+  <Pair command="FUNC:USER" Query="FUNC:USER?"/>
+  <Pair command="FUNC:USER?" response="VOLATILE"/>
+  <Pair command="FUNC:SHAP" Query="FUNC:SHAP?"/>
+  <Pair command="FUNC:SHAP?" response="SIN"/>
+
+  <!-- Output load / sync (33120A has no OUTP ON/OFF — always on) -->
+  <!-- High-Z: the real 33120A reports INF/MAX as +9.9E37 -->
+  <Pair command="OUTP:LOAD INF" Query="OUTP:LOAD?" QueryValue="+9.90000E+37"/>
+  <Pair command="OUTP:LOAD INFinity" Query="OUTP:LOAD?" QueryValue="+9.90000E+37"/>
+  <Pair command="OUTP:LOAD MAX" Query="OUTP:LOAD?" QueryValue="+9.90000E+37"/>
+  <Pair command="OUTP:LOAD" Query="OUTP:LOAD?"/>
+  <Pair command="OUTP:LOAD?" response="50"/>
+  <Pair command="OUTP:SYNC ON" Query="OUTP:SYNC?" QueryValue="1"/>
+  <Pair command="OUTP:SYNC OFF" Query="OUTP:SYNC?" QueryValue="0"/>
+  <Pair command="OUTP:SYNC?" response="1"/>
+
+  <!-- Burst -->
+  <Pair command="BM:STAT ON" Query="BM:STAT?" QueryValue="1"/>
+  <Pair command="BM:STAT OFF" Query="BM:STAT?" QueryValue="0"/>
+  <Pair command="BM:STAT?" response="0"/>
+  <Pair command="BM:NCYC" Query="BM:NCYC?"/>
+  <Pair command="BM:NCYC?" response="1"/>
+  <Pair command="BM:PHAS" Query="BM:PHAS?"/>
+  <Pair command="BM:PHAS?" response="0"/>
+  <Pair command="BM:INT:RATE" Query="BM:INT:RATE?"/>
+  <Pair command="BM:INT:RATE?" response="100"/>
+  <Pair command="TRIG:SOUR" Query="TRIG:SOUR?"/>
+  <Pair command="TRIG:SOUR?" response="IMM"/>
+
+  <!-- Sweep -->
+  <Pair command="SWE:STAT ON" Query="SWE:STAT?" QueryValue="1"/>
+  <Pair command="SWE:STAT OFF" Query="SWE:STAT?" QueryValue="0"/>
+  <Pair command="SWE:STAT?" response="0"/>
+  <Pair command="SWE:TIME" Query="SWE:TIME?"/>
+  <Pair command="SWE:TIME?" response="1.000"/>
+  <Pair command="SWE:SPAC" Query="SWE:SPAC?"/>
+  <Pair command="SWE:SPAC?" response="LIN"/>
+  <Pair command="FREQ:STAR" Query="FREQ:STAR?"/>
+  <Pair command="FREQ:STAR?" response="100"/>
+  <Pair command="FREQ:STOP" Query="FREQ:STOP?"/>
+  <Pair command="FREQ:STOP?" response="1000"/>
+
+  <!-- Modulation (AM / FM / FSK) -->
+  <Pair command="AM:STAT ON" Query="AM:STAT?" QueryValue="1"/>
+  <Pair command="AM:STAT OFF" Query="AM:STAT?" QueryValue="0"/>
+  <Pair command="AM:STAT?" response="0"/>
+  <Pair command="AM:DEPT" Query="AM:DEPT?"/>
+  <Pair command="AM:DEPT?" response="50"/>
+  <Pair command="FM:STAT ON" Query="FM:STAT?" QueryValue="1"/>
+  <Pair command="FM:STAT OFF" Query="FM:STAT?" QueryValue="0"/>
+  <Pair command="FM:STAT?" response="0"/>
+  <Pair command="FM:DEV" Query="FM:DEV?"/>
+  <Pair command="FM:DEV?" response="100"/>
+  <Pair command="FSK:STAT ON" Query="FSK:STAT?" QueryValue="1"/>
+  <Pair command="FSK:STAT OFF" Query="FSK:STAT?" QueryValue="0"/>
+  <Pair command="FSK:STAT?" response="0"/>
+  <Pair command="FSK:FREQ" Query="FSK:FREQ?"/>
+  <Pair command="FSK:FREQ?" response="2000"/>
+
+  <!-- Pulse duty cycle / phase -->
+  <Pair command="PULS:DCYC" Query="PULS:DCYC?"/>
+  <Pair command="PULS:DCYC?" response="50"/>
+  <Pair command="PHAS" Query="PHAS?"/>
+  <Pair command="PHAS?" response="0"/>
+
+  <!-- Byte order for binary ARB transfer (NORM = big-endian, SWAP = little-endian).
+       Both short and long forms are declared because the plugin sends FORMat:BORDer. -->
+  <Pair command="FORM:BORD" Query="FORM:BORD?"/>
+  <Pair command="FORM:BORD?" response="NORM"/>
+  <Pair command="FORMat:BORDer" Query="FORMat:BORDer?"/>
+  <Pair command="FORMat:BORDer?" response="NORM"/>
+
+  <!-- Memory / ARB catalog.
+       DATA:COPY <name> stores the name; DATA:CAT? then returns it (last copied name only).
+       DATA:DEL:ALL resets the catalog to the built-in waveforms. -->
+  <Pair command="DATA:COPY" Query="DATA:CAT?"/>
+  <Pair command="DATA:CAT?" response='"SINC","NEG_RAMP","EXP_RISE","EXP_FALL","CARDIAC"'/>
+  <Pair command="DATA:DEL:ALL" Query="DATA:CAT?" QueryValue='"SINC","NEG_RAMP","EXP_RISE","EXP_FALL","CARDIAC"'/>
+  <Pair command="DATA:NVOL:FREE?" response="4"/>
+</AwgSim>

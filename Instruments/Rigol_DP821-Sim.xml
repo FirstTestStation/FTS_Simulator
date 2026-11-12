@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Rigol DP821A / DP821 — Dual-Output Programmable Linear DC Power Supply
+  Simulator profile for InstSimulator (com0com serial loopback).
+  Same layout as Keysight_E3644A.xml (PsuSim / Protocol / ResponseDelay / Pair).
+  SCPI strings are the ones of Rigol_DP821.xml (driver definition).
+
+  CH1: 60 V / 1 A (settable 0-63 V, 0-1.05 A)    CH2: 8 V / 10 A (settable 0-8.4 V, 0-10.5 A)
+  The DP821 (without A) is identical for the simulator, only the *IDN? answer differs.
+
+  TWO CHANNELS, PER-CHANNEL STATE
+    The real DP821 has a "current channel" (INST CH1 / INST CH2) that VOLT, CURR, OUTP, OVP, OCP and
+    MEAS act on, plus explicit forms (OUTP CH1,ON  OUTP? CH2  MEAS:VOLT? CH1  APPL CH2,5,1).
+    InstSimulator has no notion of a current channel, so the state of each output lives under an
+    internal "CH1:" / "CH2:" prefix (Pairs below) and MultiChannelRouter (CommandInterceptor)
+    translates the real SCPI into those internal commands. PsuViewModel finds the two channels from
+    the same "CHn:" prefixes, so the panel shows CH1 and CH2 side by side.
+    The "CHn:" Pairs are NOT real SCPI: do not send them from the driver.
+    This profile therefore needs the PsuViewModel (which installs the router) on the same
+    InstSimulator instance as the serial host.
+
+  Not simulated: APPL accepted for CH1/CH2 only in the form APPL CHn,V,A (it also selects CHn,
+  like the real instrument); *RST does not reset the channel states; measured values come from
+  PsuViewModel (CV/CC model with an open-circuit load), not from {RAND}.
+
+  ADJUST "port" BELOW to the com0com virtual COM port pair reserved for this instrument.
+  The DP800 RS-232 default is 9600 baud, 8N1.
+-->
+<PsuSim model="Rigol_DP821" prompt="" port="COM23">
+  <Protocol BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" NewLine="\n"/>
+
+  <!-- Read by MultiChannelRouter (ignored by InstSimulator).
+       select / selectQuery = the command that picks the current channel and its query.
+       Label = the answer of the select query for that channel. -->
+  <Channels select="INST" selectQuery="INST?">
+    <Channel Name="CH1" Label="CH1:60V/1A"/>
+    <Channel Name="CH2" Label="CH2:8V/10A"/>
+  </Channels>
+
+  <!-- Simulated response latency on every real incoming SCPI command.
+       Remove this element for instant (0 ms) responses. -->
+  <ResponseDelay MinMs="20" MaxMs="85" />
+
+  <!-- IEEE-488 / system common -->
+  <Pair command="*IDN?" response="RIGOL TECHNOLOGIES,DP821A (SIM),DP8A000000001,00.01.16"/>
+  <Pair command="*RST" response=""/>
+  <Pair command="*CLS" response=""/>
+  <Pair command="*TST?" response="0"/>
+  <Pair command="*ESR?" response="0"/>
+  <Pair command="*STB?" response="0"/>
+  <Pair command="*OPC?" response="1"/>
+  <Pair command="*OPC" response=""/>
+  <Pair command="*WAI" response=""/>
+  <Pair command="*TRG" response=""/>
+  <Pair command="*SAV" response=""/>
+  <Pair command="*RCL" response=""/>
+  <Pair command="SYST:ERR?" response='0,"No error"'/>
+  <Pair command="SYST:VERS?" response="1999.0"/>
+  <Pair command="SYST:REM" response=""/>
+  <Pair command="SYST:LOC" response=""/>
+  <Pair command="SYST:RWL ON" response=""/>
+
+  <!-- Display (shared by both channels) -->
+  <Pair command="DISP ON" Query="DISP?" QueryValue="ON"/>
+  <Pair command="DISP OFF" Query="DISP?" QueryValue="OFF"/>
+  <Pair command="DISP?" response="ON"/>
+  <Pair command="DISP:TEXT" Query="DISP:TEXT?"/>
+  <Pair command="DISP:TEXT?" response=""/>
+  <Pair command="DISP:TEXT:CLE" response=""/>
+
+  <!-- CH1 state: internal namespace "CH1:", reached through MultiChannelRouter -->
+  <Pair command="CH1:OUTP ON" Query="CH1:OUTP?" QueryValue="ON"/>
+  <Pair command="CH1:OUTP OFF" Query="CH1:OUTP?" QueryValue="OFF"/>
+  <Pair command="CH1:OUTP?" response="OFF"/>
+  <Pair command="CH1:OUTP:MODE?" response="CV"/>
+  <Pair command="CH1:VOLT" Query="CH1:VOLT?"/>
+  <Pair command="CH1:VOLT?" response="0.000"/>
+  <Pair command="CH1:CURR" Query="CH1:CURR?"/>
+  <Pair command="CH1:CURR?" response="1.000"/>
+  <Pair command="CH1:MEAS:VOLT?" response="{RAND}"/>
+  <Pair command="CH1:MEAS:CURR?" response="{RAND}"/>
+  <Pair command="CH1:MEAS:POW?" response="{RAND}"/>
+  <Pair command="CH1:OUTP:OVP:VAL" Query="CH1:OUTP:OVP:VAL?"/>
+  <Pair command="CH1:OUTP:OVP:VAL?" response="66.000"/>
+  <Pair command="CH1:OUTP:OVP ON" Query="CH1:OUTP:OVP?" QueryValue="ON"/>
+  <Pair command="CH1:OUTP:OVP OFF" Query="CH1:OUTP:OVP?" QueryValue="OFF"/>
+  <Pair command="CH1:OUTP:OVP?" response="OFF"/>
+  <Pair command="CH1:OUTP:OVP:QUES?" response="NO"/>
+  <Pair command="CH1:OUTP:OVP:CLEAR" response=""/>
+  <Pair command="CH1:OUTP:OCP:VAL" Query="CH1:OUTP:OCP:VAL?"/>
+  <Pair command="CH1:OUTP:OCP:VAL?" response="1.100"/>
+  <Pair command="CH1:OUTP:OCP ON" Query="CH1:OUTP:OCP?" QueryValue="ON"/>
+  <Pair command="CH1:OUTP:OCP OFF" Query="CH1:OUTP:OCP?" QueryValue="OFF"/>
+  <Pair command="CH1:OUTP:OCP?" response="OFF"/>
+  <Pair command="CH1:OUTP:OCP:QUES?" response="NO"/>
+  <Pair command="CH1:OUTP:OCP:CLEAR" response=""/>
+
+  <!-- CH2 state: internal namespace "CH2:", reached through MultiChannelRouter -->
+  <Pair command="CH2:OUTP ON" Query="CH2:OUTP?" QueryValue="ON"/>
+  <Pair command="CH2:OUTP OFF" Query="CH2:OUTP?" QueryValue="OFF"/>
+  <Pair command="CH2:OUTP?" response="OFF"/>
+  <Pair command="CH2:OUTP:MODE?" response="CV"/>
+  <Pair command="CH2:VOLT" Query="CH2:VOLT?"/>
+  <Pair command="CH2:VOLT?" response="0.000"/>
+  <Pair command="CH2:CURR" Query="CH2:CURR?"/>
+  <Pair command="CH2:CURR?" response="10.000"/>
+  <Pair command="CH2:MEAS:VOLT?" response="{RAND}"/>
+  <Pair command="CH2:MEAS:CURR?" response="{RAND}"/>
+  <Pair command="CH2:MEAS:POW?" response="{RAND}"/>
+  <Pair command="CH2:OUTP:OVP:VAL" Query="CH2:OUTP:OVP:VAL?"/>
+  <Pair command="CH2:OUTP:OVP:VAL?" response="8.800"/>
+  <Pair command="CH2:OUTP:OVP ON" Query="CH2:OUTP:OVP?" QueryValue="ON"/>
+  <Pair command="CH2:OUTP:OVP OFF" Query="CH2:OUTP:OVP?" QueryValue="OFF"/>
+  <Pair command="CH2:OUTP:OVP?" response="OFF"/>
+  <Pair command="CH2:OUTP:OVP:QUES?" response="NO"/>
+  <Pair command="CH2:OUTP:OVP:CLEAR" response=""/>
+  <Pair command="CH2:OUTP:OCP:VAL" Query="CH2:OUTP:OCP:VAL?"/>
+  <Pair command="CH2:OUTP:OCP:VAL?" response="11.000"/>
+  <Pair command="CH2:OUTP:OCP ON" Query="CH2:OUTP:OCP?" QueryValue="ON"/>
+  <Pair command="CH2:OUTP:OCP OFF" Query="CH2:OUTP:OCP?" QueryValue="OFF"/>
+  <Pair command="CH2:OUTP:OCP?" response="OFF"/>
+  <Pair command="CH2:OUTP:OCP:QUES?" response="NO"/>
+  <Pair command="CH2:OUTP:OCP:CLEAR" response=""/>
+</PsuSim>

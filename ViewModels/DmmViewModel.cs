@@ -1,16 +1,20 @@
 using System;
+using System.Collections.Generic;
 using System.Windows.Threading;
 using FTS_Simulator.MVVM;
 using SimulatorApp;
 
 namespace FTS_Simulator.ViewModels
 {
-    public enum DmmFunction { VDC, VAC, ADC, Resistance, Continuity, Frequency }
-
     /// <summary>
     /// Fully SCPI-driven simulated multimeter. Every command it understands comes from
-    /// the loaded XML (Fluke_8808A.xml or whatever model is configured) via InstSimulator
-    /// — swapping the XML file is enough to support a different DMM, no code change.
+    /// the loaded XML (Fluke_8808A.xml, Keysight_34401A.xml, or whatever model is
+    /// configured) via InstSimulator. Both command dialects are understood: Fluke
+    /// mnemonics (FUNC?/RANGE1?/RATE?/TRIGGER?/MEAS?) and standard SCPI
+    /// (FUNC? "VOLT:DC"/SENS:xxx:RANG?/NPLC?/TRIG:SOUR?/READ?/FETC?).
+    /// — swapping the XML file is enough to support a different DMM, no code change:
+    /// which queries to poll, how to decode FUNC answers, units and per-function SENSe
+    /// prefixes all come from the XML's &lt;Dialect&gt; block (see DmmSimDialect).
     /// Only the fault-injection buttons are manual; everything else is set remotely,
     /// same as the AWG. A PSU channel can be "probed" via Connect() — see Probe below —
     /// in which case Measured reflects that channel's real regulated output instead of
@@ -28,8 +32,11 @@ namespace FTS_Simulator.ViewModels
         // instance instead of loading the XML into a second, diverging InstSimulator.
         public InstSimulator Simulator => _sim;
 
-        private DmmFunction _function = DmmFunction.VDC;
-        public DmmFunction Function
+        /// <summary>This model's SCPI dialect, read from the XML's &lt;Dialect&gt; block.</summary>
+        public DmmSimDialect Dialect { get; }
+
+        private DmmSimFunc _function = null!; // set in the constructor, once the dialect is loaded
+        public DmmSimFunc Function
         {
             get => _function;
             private set { if (SetField(ref _function, value)) OnPropertyChanged(nameof(Unit)); }
@@ -40,15 +47,86 @@ namespace FTS_Simulator.ViewModels
         // (Probe/CurrentProbe): no DVM_H2/DVM_I2 pin exists in the wiring, matching
         // how this DMM's real dual-display mode derives two readings from one input
         // rather than exposing two separate probe terminals.
-        private DmmFunction _function2 = DmmFunction.VDC;
-        public DmmFunction Function2
+        private DmmSimFunc _function2 = null!;
+        public DmmSimFunc Function2
         {
             get => _function2;
-            private set => SetField(ref _function2, value);
+            private set { if (SetField(ref _function2, value)) OnPropertyChanged(nameof(Unit2)); }
         }
 
+        /// <summary>Unit of the secondary display's function (Vdc, Hz, ...).</summary>
+        public string Unit2 => Function2.Unit;
+
+        // True while the secondary display is on: the model's XML answers FUNC2? with a
+        // function the dialect knows. False when the model has no secondary display, or when
+        // it was turned off (CLR2) and FUNC2? answers something else (e.g. NONE). The view
+        // hides the second readout when false.
+        private bool _secondaryActive;
+        public bool SecondaryActive { get => _secondaryActive; private set => SetField(ref _secondaryActive, value); }
+
+        // Secondary display reading, same sources as Measured: a live probe first, then the
+        // dialect's Measure2 queries (MEAS2? / VAL2? ...).
+        private double _measured2;
+        public double Measured2
+        {
+            get => _measured2;
+            private set
+            {
+                if (SetField(ref _measured2, value))
+                {
+                    OnPropertyChanged(nameof(IsOverload2));
+                    OnPropertyChanged(nameof(DisplayText2));
+                }
+            }
+        }
+
+        /// <summary>True when the secondary display reading is an overload (9.9E+37).</summary>
+        public bool IsOverload2 => Math.Abs(Measured2) >= OverloadThreshold;
+
+        /// <summary>What the panel shows for the secondary display: OverloadText on overload, else the number.</summary>
+        public string DisplayText2 => IsOverload2 ? OverloadText : FormatReading(Measured2);
+
+        // Front-panel settings shown on the display. Raw SCPI answers from the loaded
+        // XML; "--" when the model's XML defines none of the candidate queries.
+        private string _range = "--";
+        public string Range { get => _range; private set => SetField(ref _range, value); }
+
+        private string _speed = "--";
+        public string Speed { get => _speed; private set => SetField(ref _speed, value); }
+
+        private string _triggerSource = "--";
+        public string TriggerSource { get => _triggerSource; private set => SetField(ref _triggerSource, value); }
+
+        // Value the instrument reports on overload (open ohms input, injected fault): 9.9E+37 on the
+        // real meters. Anything at or above this threshold is shown as OverloadText on the panel.
+        private const double OverloadThreshold = 9.0E+37;
+
+        /// <summary>Text shown instead of the number on overload ("OL" on the Fluke; another model may use a different text).</summary>
+        public string OverloadText { get; set; } = "OL";
+
         private double _measured;
-        public double Measured { get => _measured; private set => SetField(ref _measured, value); }
+        public double Measured
+        {
+            get => _measured;
+            private set
+            {
+                if (SetField(ref _measured, value))
+                {
+                    OnPropertyChanged(nameof(IsOverload));
+                    OnPropertyChanged(nameof(DisplayText));
+                }
+            }
+        }
+
+        /// <summary>True when the primary display reading is an overload (9.9E+37).</summary>
+        public bool IsOverload => Math.Abs(Measured) >= OverloadThreshold;
+
+        /// <summary>What the panel shows for the primary display: OverloadText on overload, else the number.
+        /// Bind the readout to this instead of Measured.</summary>
+        public string DisplayText => IsOverload ? OverloadText : FormatReading(Measured);
+
+        private static string FormatReading(double v) =>
+            v.ToString("F4", System.Globalization.CultureInfo.InvariantCulture);
 
         // Virtual "probe cables" for this DMM's real-world terminals. Probe (H) and
         // CurrentProbe (I) are independently wired and read — a real bench DMM has
@@ -105,15 +183,7 @@ namespace FTS_Simulator.ViewModels
             private set => SetField(ref _fault, value); // overrange forcing now lives in ComputeProbeReading
         }
 
-        public string Unit => Function switch
-        {
-            DmmFunction.VDC or DmmFunction.VAC => "V",
-            DmmFunction.ADC => "A",
-            DmmFunction.Resistance => "\u03a9",
-            DmmFunction.Frequency => "Hz",
-            DmmFunction.Continuity => "",
-            _ => ""
-        };
+        public string Unit => Function.Unit;
 
         public RelayCommand InjectFaultCommand { get; }
         public RelayCommand ClearFaultCommand { get; }
@@ -131,16 +201,18 @@ namespace FTS_Simulator.ViewModels
             if (_sim.ModelName == "Unknown")
                 _sim.LoadConfig(xmlProfilePath);
 
+            Dialect = DmmSimDialect.From(_sim);
+            _function = _function2 = Dialect.Fallback;
+
             // Live-computed at the exact moment MEAS?/VAL?/MEAS1? is queried, not on
             // the 300ms UI refresh timer below — a fast automated test sequence (set a
             // digital bit -> measure, both within milliseconds) can easily outrun that
             // timer, same reasoning as AnalogAdc's OverrideQueryProvider in
             // DutViewModel.ApplyWires. Returning null falls through to this DMM's own
             // XML-driven answer, same as the old "not probed" branch below did.
-            _sim.OverrideQueryProvider("MEAS?", ComputeProbeReading);
-            _sim.OverrideQueryProvider("VAL?", ComputeProbeReading);
-            _sim.OverrideQueryProvider("MEAS1?", ComputeProbeReading);
-            _sim.OverrideQueryProvider("MEAS2?", ComputeProbeReading2);
+            // Which queries return a reading comes from <Dialect><Queries Measure=... Measure2=...>.
+            foreach (var q in Dialect.Measure) _sim.OverrideQueryProvider(q, ComputeProbeReading);
+            foreach (var q in Dialect.Measure2) _sim.OverrideQueryProvider(q, ComputeProbeReading2);
 
             RefreshFromXmlState();
 
@@ -160,42 +232,38 @@ namespace FTS_Simulator.ViewModels
         /// property current — that lag is fine for a human watching the panel, just
         /// not for a fast automated test sequence). Null means "not probed / no
         /// override" — falls through to this DMM's own XML-driven answer.</summary>
-        private string? ComputeProbeReading()
+        private string? ComputeProbeReading() => ComputeReading(Function);
+
+        /// <summary>Same live-probe reasoning as ComputeProbeReading, for the
+        /// secondary display — dispatches on Function2 instead of Function, but reads
+        /// the same physical Probe/CurrentProbe terminals since this model has no
+        /// separate Display-2 leads.</summary>
+        private string? ComputeProbeReading2() => ComputeReading(Function2);
+
+        private string? ComputeReading(DmmSimFunc f)
         {
             if (Fault) return "9.9E+37";
 
             // Voltage/Resistance/etc. always read the H (Probe) terminal. Current
-            // (ADC) reads a dedicated CurrentProbe (DVM_I) if one is wired, falling
+            // functions read a dedicated CurrentProbe (DVM_I) if one is wired, falling
             // back to Probe itself so a single "PSU+ -> DMM+"-style wire still works
             // for both functions, same as before DVM_I existed.
             ILiveSignalSource? currentSource = CurrentProbe ?? Probe;
             ILiveSignalSource? voltageSource = Probe;
 
-            bool useCurrent = Function == DmmFunction.ADC && currentSource != null && currentSource.IsLive;
-            bool useVoltage = Function != DmmFunction.ADC && voltageSource != null && voltageSource.IsLive;
-            if (!useCurrent && !useVoltage) return null;
+            bool useCurrent = f.IsCurrent && currentSource != null && currentSource.IsLive;
+            bool useVoltage = !f.IsCurrent && voltageSource != null && voltageSource.IsLive;
+            if (!useCurrent && !useVoltage)
+            {
+                // Nothing connected. Voltage and current read near zero (floating input noise, the XML's
+                // {RAND}), but an OPEN input on the resistance function reads overload on the real meter,
+                // never ~0 ohm: without this, a resistance test with limits around 0 passed with no short.
+                // Connect a short-circuit source (0 V / 0 A) to the input to get a real 0 ohm reading.
+                return f.Unit == "\u03A9" ? "9.9E+37" : null;
+            }
 
             double probeValue = useCurrent ? currentSource!.Current : voltageSource!.Voltage;
             return probeValue.ToString("F4", System.Globalization.CultureInfo.InvariantCulture);
-        }
-
-        /// <summary>Same live-probe reasoning as ComputeProbeReading, for the
-        /// secondary display (MEAS2?) — dispatches on Function2 instead of Function,
-        /// but reads the same physical Probe/CurrentProbe terminals since this model
-        /// has no separate Display-2 leads.</summary>
-        private string? ComputeProbeReading2()
-        {
-            if (Fault) return "9.9E+37";
-
-            ILiveSignalSource? currentSource = CurrentProbe ?? Probe;
-            ILiveSignalSource? voltageSource = Probe;
-
-            bool useCurrent = Function2 == DmmFunction.ADC && currentSource != null && currentSource.IsLive;
-            bool useVoltage = Function2 != DmmFunction.ADC && voltageSource != null && voltageSource.IsLive;
-            if (!useCurrent && !useVoltage) return null;
-
-            double probeValue2 = useCurrent ? currentSource!.Current : voltageSource!.Voltage;
-            return probeValue2.ToString("F4", System.Globalization.CultureInfo.InvariantCulture);
         }
 
         // Re-reads current state from the simulator so the panel reflects whatever was
@@ -203,10 +271,14 @@ namespace FTS_Simulator.ViewModels
         // actually defines.
         private void RefreshFromXmlState()
         {
-            if (TryQuery("FUNC?", out var func))
-                Function = ParseFunc(func);
-            if (TryQuery("FUNC2?", out var func2))
-                Function2 = ParseFunc(func2);
+            if (TryQueryFirst(Dialect.Func, out var func))
+                Function = Dialect.Find(func) ?? Dialect.Fallback;
+            var secondaryFunc = TryQueryFirst(Dialect.Func2, out var func2) ? Dialect.Find(func2) : null;
+            SecondaryActive = secondaryFunc != null;
+            if (secondaryFunc != null)
+                Function2 = secondaryFunc;
+
+            RefreshSettings();
 
             string? probeReading = !Fault ? ComputeProbeReading() : null;
             if (probeReading != null)
@@ -221,11 +293,51 @@ namespace FTS_Simulator.ViewModels
             }
             else
             {
-                // Primary display reading — try MEAS? first, VAL? as an alternate mnemonic,
-                // MEAS1? as another (this DMM's actual XML-driven query, per its config).
-                if (TryQuery("MEAS?", out var meas) || TryQuery("VAL?", out meas) || TryQuery("MEAS1?", out meas))
+                // Primary display reading — first of the dialect's Measure queries that
+                // this model's XML actually defines.
+                if (TryQueryFirst(Dialect.Measure, out var meas))
                     Measured = ParseD(meas, Measured);
             }
+
+            // Secondary display: same logic with Function2 and the Measure2 queries. Both
+            // displays read the same physical input leads (Probe / CurrentProbe).
+            if (SecondaryActive)
+            {
+                string? probeReading2 = !Fault ? ComputeProbeReading2() : null;
+                if (probeReading2 != null)
+                    Measured2 = ParseD(probeReading2, Measured2);
+                else if (TryQueryFirst(Dialect.Measure2, out var meas2))
+                    Measured2 = ParseD(meas2, Measured2);
+            }
+        }
+
+        /// <summary>Updates Range / Speed / TriggerSource from the query templates of the
+        /// loaded XML's &lt;Dialect&gt; (per-function SENS:xxx queries or Fluke-style
+        /// mnemonics — the XML decides, not this code).</summary>
+        private void RefreshSettings()
+        {
+            TriggerSource = QueryFirst(Dialect.Trigger);
+
+            // Auto-range answers "1" while on; otherwise show the fixed range.
+            Range = QueryFirst(DmmSimDialect.Expand(Dialect.AutoRange, Function)) == "1"
+                ? "AUTO"
+                : QueryFirst(DmmSimDialect.Expand(Dialect.Range, Function));
+
+            string rate = QueryFirst(DmmSimDialect.Expand(Dialect.Rate, Function));
+            Speed = rate == "--" ? rate : rate + Dialect.RateSuffix;
+        }
+
+        /// <summary>Returns the answer of the first query this model defines, or "--".</summary>
+        private string QueryFirst(IEnumerable<string> queries) =>
+            TryQueryFirst(queries, out var v) ? v : "--";
+
+        private bool TryQueryFirst(IEnumerable<string> queries, out string value)
+        {
+            foreach (var q in queries)
+                if (TryQuery(q, out value))
+                    return true;
+            value = "";
+            return false;
         }
 
         private bool TryQuery(string query, out string value)
@@ -239,17 +351,6 @@ namespace FTS_Simulator.ViewModels
             value = resp.Trim();
             return true;
         }
-
-        private static DmmFunction ParseFunc(string s) => s.ToUpperInvariant() switch
-        {
-            "VDC" => DmmFunction.VDC,
-            "VAC" or "VACDC" => DmmFunction.VAC,
-            "ADC" or "AAC" or "AACDC" => DmmFunction.ADC,
-            "OHMS" or "RES" => DmmFunction.Resistance,
-            "FREQ" => DmmFunction.Frequency,
-            "CONT" or "DIODE" => DmmFunction.Continuity,
-            _ => DmmFunction.VDC
-        };
 
         private static double ParseD(string s, double fallback) =>
             double.TryParse(s, System.Globalization.NumberStyles.Float,

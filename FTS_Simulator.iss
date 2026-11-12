@@ -6,7 +6,7 @@
 ;         3) open this file in Inno Setup (or: ISCC.exe FTS_Simulator.iss)
 ;
 ; Ships the framework-dependent publish output (SelfContained=false, per the
-; csproj), so the target machine needs the .NET 8 Desktop Runtime - the
+; csproj), so the target machine needs the .NET 9 Desktop Runtime - the
 ; installer checks for it below and offers to download it if missing.
 
 #define MyAppName "FTS Simulator"
@@ -15,9 +15,9 @@
 #define MyAppExeName "FTS_Simulator.exe"
 
 ; Folder produced by: dotnet publish -c Release -r win-x64 --self-contained false
-; NOTE: with "-r win-x64" the output is often "...\net8.0-windows\win-x64\publish".
+; NOTE: with "-r win-x64" the output is often "...\net9.0-windows\win-x64\publish".
 ; Adjust this path to the folder that actually contains FTS_Simulator.exe.
-#define PublishDir "bin\Release\net8.0-windows\publish"
+#define PublishDir "bin\Release\net9.0-windows\publish"
 
 ; Version is read at compile time from the published exe, so it always matches
 ; the <Version> set in the .csproj (no second place to edit).
@@ -76,10 +76,10 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 [Code]
-// .NET 8 Desktop Runtime check - the installer only carries the app itself
+// .NET 9 Desktop Runtime check - the installer only carries the app itself
 // (SelfContained=false), so warn up front rather than let the app crash
 // silently on first launch with no runtime installed.
-function IsDotNet8DesktopInstalled: Boolean;
+function IsDotNet9DesktopInstalled: Boolean;
 var
   ResultCode: Integer;
   TmpFile: String;
@@ -91,7 +91,7 @@ begin
           '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
   begin
     if LoadStringFromFile(TmpFile, Output) then
-      if Pos('Microsoft.WindowsDesktop.App 8.', String(Output)) > 0 then
+      if Pos('Microsoft.WindowsDesktop.App 9.', String(Output)) > 0 then
         Result := True;
   end;
   DeleteFile(TmpFile);
@@ -102,12 +102,12 @@ var
   ResultCode: Integer;
 begin
   Result := True;
-  if not IsDotNet8DesktopInstalled then
+  if not IsDotNet9DesktopInstalled then
   begin
-    if MsgBox('The .NET 8 Desktop Runtime was not found on this computer.' + #13#10 +
+    if MsgBox('The .NET 9 Desktop Runtime was not found on this computer.' + #13#10 +
                '{#MyAppName} needs it to run.' + #13#10#13#10 +
                'Open the download page now?', mbConfirmation, MB_YESNO) = IDYES then
-      ShellExec('open', 'https://dotnet.microsoft.com/download/dotnet/8.0/runtime?os=windows&arch=x64', '', '', SW_SHOW, ewNoWait, ResultCode);
+      ShellExec('open', 'https://dotnet.microsoft.com/download/dotnet/9.0/runtime?os=windows&arch=x64', '', '', SW_SHOW, ewNoWait, ResultCode);
     // Setup still proceeds either way: the person may install the runtime
     // afterwards, or already has a newer compatible one this simple text
     // check didn't recognize.
