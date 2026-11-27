@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Connect Scope to internal 5V 1Khz -->
+<DutProfile name="ScopeProbeComp_CH1">
+
+  <Wire from="Scope_Probe_Comp" to="SCOPE_CH1+"/>
+  <Wire from="SCOPE_CH1-" to="GND"/>
+
+</DutProfile>  

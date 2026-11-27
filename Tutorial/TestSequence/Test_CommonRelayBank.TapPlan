@@ -761,13 +761,13 @@
           <Name Metadata="Step Name">Dialog to Select DUT</Name>
           <ChildTestSteps />
         </TestStep>
-        <TestStep type="FTS_DMM.DmmFunction" Id="7a20b87e-1c27-4f5c-a5a2-3b4f11b93ea5">
+		<TestStep type="FTS_DMM.DmmFunction" Id="7a20b87e-1c27-4f5c-a5a2-3b4f11b93ea5">
           <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
           <TargetDisplay>Primary</TargetDisplay>
-          <Function>DC Volt</Function>
-          <SelectedRange>20V</SelectedRange>
-          <SelectedSpeed>Fast</SelectedSpeed>
-          <SelectedTrigger>Internal</SelectedTrigger>
+          <FunctionAlias>DCVolt</FunctionAlias>
+          <RangeAlias>10V-20V</RangeAlias>
+          <SpeedAlias>Fast</SpeedAlias>
+          <TriggerAlias>Internal</TriggerAlias>
           <Name Metadata="Step Name">DMM Function to DCVolt</Name>
           <ChildTestSteps />
         </TestStep>
@@ -849,7 +849,7 @@
               <LowLimit>0.14</LowLimit>
               <HighLimit>0.16</HighLimit>
               <MeasuredValue>0.15</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS0</Name>
               <ChildTestSteps />
             </TestStep>
@@ -874,7 +874,7 @@
               <LowLimit>0.24</LowLimit>
               <HighLimit>0.26</HighLimit>
               <MeasuredValue>0.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS1</Name>
               <ChildTestSteps />
             </TestStep>
@@ -896,7 +896,7 @@
               <LowLimit>0.49</LowLimit>
               <HighLimit>0.51</HighLimit>
               <MeasuredValue>0.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS2</Name>
               <ChildTestSteps />
             </TestStep>
@@ -921,7 +921,7 @@
               <LowLimit>0.74</LowLimit>
               <HighLimit>0.76</HighLimit>
               <MeasuredValue>0.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS3</Name>
               <ChildTestSteps />
             </TestStep>
@@ -943,7 +943,7 @@
               <LowLimit>0.99</LowLimit>
               <HighLimit>1.01</HighLimit>
               <MeasuredValue>1</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS4</Name>
               <ChildTestSteps />
             </TestStep>
@@ -968,7 +968,7 @@
               <LowLimit>1.24</LowLimit>
               <HighLimit>1.26</HighLimit>
               <MeasuredValue>1.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS5</Name>
               <ChildTestSteps />
             </TestStep>
@@ -990,7 +990,7 @@
               <LowLimit>1.49</LowLimit>
               <HighLimit>1.51</HighLimit>
               <MeasuredValue>1.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS6</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1015,7 +1015,7 @@
               <LowLimit>1.74</LowLimit>
               <HighLimit>1.76</HighLimit>
               <MeasuredValue>1.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS7</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1037,7 +1037,7 @@
               <LowLimit>1.99</LowLimit>
               <HighLimit>2.01</HighLimit>
               <MeasuredValue>2</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS8</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1062,7 +1062,7 @@
               <LowLimit>2.24</LowLimit>
               <HighLimit>2.26</HighLimit>
               <MeasuredValue>2.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS9</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1084,7 +1084,7 @@
               <LowLimit>2.49</LowLimit>
               <HighLimit>2.51</HighLimit>
               <MeasuredValue>2.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS10</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1109,7 +1109,7 @@
               <LowLimit>2.74</LowLimit>
               <HighLimit>2.76</HighLimit>
               <MeasuredValue>2.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS11</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1131,7 +1131,7 @@
               <LowLimit>2.99</LowLimit>
               <HighLimit>3.01</HighLimit>
               <MeasuredValue>3</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS12</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1156,7 +1156,7 @@
               <LowLimit>3.24</LowLimit>
               <HighLimit>3.26</HighLimit>
               <MeasuredValue>3.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS13</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1178,7 +1178,7 @@
               <LowLimit>3.49</LowLimit>
               <HighLimit>3.51</HighLimit>
               <MeasuredValue>3.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS14</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1203,7 +1203,7 @@
               <LowLimit>3.74</LowLimit>
               <HighLimit>3.76</HighLimit>
               <MeasuredValue>3.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS15</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1230,7 +1230,7 @@
               <LowLimit>3.99</LowLimit>
               <HighLimit>4.01</HighLimit>
               <MeasuredValue>4</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS16</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1252,7 +1252,7 @@
               <LowLimit>4.24</LowLimit>
               <HighLimit>4.26</HighLimit>
               <MeasuredValue>4.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS17</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1274,7 +1274,7 @@
               <LowLimit>4.49</LowLimit>
               <HighLimit>4.51</HighLimit>
               <MeasuredValue>4.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS18</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1296,7 +1296,7 @@
               <LowLimit>4.74</LowLimit>
               <HighLimit>4.76</HighLimit>
               <MeasuredValue>4.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS19</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1318,7 +1318,7 @@
               <LowLimit>4.99</LowLimit>
               <HighLimit>5.01</HighLimit>
               <MeasuredValue>5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS20</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1341,7 +1341,7 @@
               <LowLimit>5.24</LowLimit>
               <HighLimit>5.26</HighLimit>
               <MeasuredValue>5.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS21</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1363,7 +1363,7 @@
               <LowLimit>5.49</LowLimit>
               <HighLimit>5.51</HighLimit>
               <MeasuredValue>5.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS22</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1385,8 +1385,8 @@
               <TargetDisplay>Primary</TargetDisplay>
               <LowLimit>5.74</LowLimit>
               <HighLimit>5.76</HighLimit>
-              <MeasuredValue>0.000130978422</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredValue>5.75</MeasuredValue>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS23</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1408,7 +1408,7 @@
               <LowLimit>5.99</LowLimit>
               <HighLimit>6.01</HighLimit>
               <MeasuredValue>6</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS24</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1431,7 +1431,7 @@
               <LowLimit>6.24</LowLimit>
               <HighLimit>6.26</HighLimit>
               <MeasuredValue>6.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS25</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1453,7 +1453,7 @@
               <LowLimit>6.49</LowLimit>
               <HighLimit>6.51</HighLimit>
               <MeasuredValue>6.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS26</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1476,7 +1476,7 @@
               <LowLimit>6.74</LowLimit>
               <HighLimit>6.76</HighLimit>
               <MeasuredValue>6.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS27</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1497,8 +1497,8 @@
               <TargetDisplay>Primary</TargetDisplay>
               <LowLimit>6.99</LowLimit>
               <HighLimit>7.01</HighLimit>
-              <MeasuredValue>-0.000988900962</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredValue>7</MeasuredValue>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS28</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1521,7 +1521,7 @@
               <LowLimit>7.24</LowLimit>
               <HighLimit>7.26</HighLimit>
               <MeasuredValue>7.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS29</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1548,7 +1548,7 @@
               <LowLimit>7.49</LowLimit>
               <HighLimit>7.51</HighLimit>
               <MeasuredValue>7.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS30</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1571,7 +1571,7 @@
               <LowLimit>7.74</LowLimit>
               <HighLimit>7.76</HighLimit>
               <MeasuredValue>7.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS31</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1593,7 +1593,7 @@
               <LowLimit>7.99</LowLimit>
               <HighLimit>8.01</HighLimit>
               <MeasuredValue>8</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS32</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1616,7 +1616,7 @@
               <LowLimit>8.24</LowLimit>
               <HighLimit>8.26</HighLimit>
               <MeasuredValue>8.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS33</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1638,7 +1638,7 @@
               <LowLimit>8.49</LowLimit>
               <HighLimit>8.51</HighLimit>
               <MeasuredValue>8.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS34</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1661,7 +1661,7 @@
               <LowLimit>8.74</LowLimit>
               <HighLimit>8.76</HighLimit>
               <MeasuredValue>8.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS35</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1683,7 +1683,7 @@
               <LowLimit>8.99</LowLimit>
               <HighLimit>9.01</HighLimit>
               <MeasuredValue>9</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS36</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1706,7 +1706,7 @@
               <LowLimit>9.24</LowLimit>
               <HighLimit>9.26</HighLimit>
               <MeasuredValue>9.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS37</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1728,7 +1728,7 @@
               <LowLimit>9.49</LowLimit>
               <HighLimit>9.51</HighLimit>
               <MeasuredValue>9.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS38</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1751,7 +1751,7 @@
               <LowLimit>9.74</LowLimit>
               <HighLimit>9.76</HighLimit>
               <MeasuredValue>9.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS39</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1773,7 +1773,7 @@
               <LowLimit>9.99</LowLimit>
               <HighLimit>10.01</HighLimit>
               <MeasuredValue>10</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS40</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1796,7 +1796,7 @@
               <LowLimit>10.24</LowLimit>
               <HighLimit>10.26</HighLimit>
               <MeasuredValue>10.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS41</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1818,7 +1818,7 @@
               <LowLimit>10.49</LowLimit>
               <HighLimit>10.51</HighLimit>
               <MeasuredValue>10.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS42</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1841,7 +1841,7 @@
               <LowLimit>10.74</LowLimit>
               <HighLimit>10.76</HighLimit>
               <MeasuredValue>10.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS43</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1868,7 +1868,7 @@
               <LowLimit>10.99</LowLimit>
               <HighLimit>11.01</HighLimit>
               <MeasuredValue>11</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS44</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1891,7 +1891,7 @@
               <LowLimit>11.24</LowLimit>
               <HighLimit>11.26</HighLimit>
               <MeasuredValue>11.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS45</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1912,8 +1912,8 @@
               <TargetDisplay>Primary</TargetDisplay>
               <LowLimit>11.49</LowLimit>
               <HighLimit>11.51</HighLimit>
-              <MeasuredValue>0.000584997749</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredValue>11.5</MeasuredValue>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS46</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1936,7 +1936,7 @@
               <LowLimit>11.74</LowLimit>
               <HighLimit>11.76</HighLimit>
               <MeasuredValue>11.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS47</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1958,7 +1958,7 @@
               <LowLimit>11.99</LowLimit>
               <HighLimit>12.01</HighLimit>
               <MeasuredValue>12</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS48</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1981,7 +1981,7 @@
               <LowLimit>12.24</LowLimit>
               <HighLimit>12.26</HighLimit>
               <MeasuredValue>12.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS49</Name>
               <ChildTestSteps />
             </TestStep>
@@ -2003,7 +2003,7 @@
               <LowLimit>12.49</LowLimit>
               <HighLimit>12.51</HighLimit>
               <MeasuredValue>12.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS50</Name>
               <ChildTestSteps />
             </TestStep>
@@ -2026,7 +2026,7 @@
               <LowLimit>12.74</LowLimit>
               <HighLimit>12.76</HighLimit>
               <MeasuredValue>12.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS51</Name>
               <ChildTestSteps />
             </TestStep>
@@ -2048,7 +2048,7 @@
               <LowLimit>12.99</LowLimit>
               <HighLimit>13.01</HighLimit>
               <MeasuredValue>13</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS52</Name>
               <ChildTestSteps />
             </TestStep>
@@ -2071,7 +2071,7 @@
               <LowLimit>13.24</LowLimit>
               <HighLimit>13.26</HighLimit>
               <MeasuredValue>13.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS53</Name>
               <ChildTestSteps />
             </TestStep>
@@ -2093,7 +2093,7 @@
               <LowLimit>13.49</LowLimit>
               <HighLimit>13.51</HighLimit>
               <MeasuredValue>13.5</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS54</Name>
               <ChildTestSteps />
             </TestStep>
@@ -2116,7 +2116,7 @@
               <LowLimit>13.74</LowLimit>
               <HighLimit>13.76</HighLimit>
               <MeasuredValue>13.75</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS55</Name>
               <ChildTestSteps />
             </TestStep>
@@ -2138,7 +2138,7 @@
               <LowLimit>13.99</LowLimit>
               <HighLimit>14.01</HighLimit>
               <MeasuredValue>14</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS56</Name>
               <ChildTestSteps />
             </TestStep>
@@ -2161,7 +2161,7 @@
               <LowLimit>14.24</LowLimit>
               <HighLimit>14.26</HighLimit>
               <MeasuredValue>14.25</MeasuredValue>
-              <MeasuredUnit>Vdc</MeasuredUnit>
+              <MeasuredUnit>N/A</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure VS57</Name>
               <ChildTestSteps />
             </TestStep>
@@ -2186,7 +2186,7 @@
     </TestStep>
   </Steps>
   <Package.Dependencies>
-    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="OpenTAP" Version="^9.34.0+f498d3b6" />
     <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
     <Package Name="FTS_DMM" Version="^1.0.0" />
   </Package.Dependencies>

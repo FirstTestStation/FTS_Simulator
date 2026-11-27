@@ -122,6 +122,21 @@ Each tutorial is a **draw.io schematic** of a small DUT wired to the rack, a mat
 
 <img src="Themes/Dut_Setup.png" alt="DUT Profile Selection" width="700">
 
+<br>
+<br>
+
+**Special additions**
+
+Some DUT profiles have been added to help validate the instruments:
+
+| # | DUT profile | Topic |
+|---|---|---|
+| A | `DutNone` | No DUT connected to the FTS Simulator |
+| B | `DutDMM_Hi_Lo_Shorts` | DUT profile used to validate the DMM by simulating a short wire connected between the Hi and Lo inputs of the DMM |
+| C | `ScopeProbeComp` | DUT profile used to validate the scope by simulating a probe connected to the scope's probe compensation test point |
+
+
+
 ## 7. Load DUT Setting
 
 At this point, the DUT is connected to the test station and ready to be tested. Using test sequencer, we could run a sequence to test the DUT and validate if is working or not.
@@ -148,6 +163,110 @@ With Bench Settings loaded, we ready to select sequence and run sequence.
 
 
 <img src="Themes/Test_Run.png" alt="Test Sequence" width="600">
+
+
+## 7. SCPI Log
+
+The bottom panel of the FTS_Simulator, **SCPI LOG**, shows all the SCPI traffic between the test station and the simulated instruments: the commands received and the responses sent. It is the first place to look when a test step fails or when an instrument does not answer as expected.
+
+<img src="Themes/Simulator_log.png" alt="SCPI Log panel" width="700">
+
+Each line has four columns:
+
+| Column | Content |
+|---|---|
+| Time | Time of the exchange |
+| Instrument | Instrument concerned (AWG, DMM, PSU, SCOPE, INTERCONNECTIO, DUT, ...) |
+| Direction | Type of line (see the colors below) |
+| Text | SCPI command, response or message |
+
+| Color | Direction | Meaning |
+|---|---|---|
+| Amber | Received | Command received from the test station |
+| Green | `TX` | Response sent by the simulator |
+| Blue | `SYS` | Simulator message (profile in use, session log path, ...) |
+| Red | `ERR` | Error (for example a COM port that cannot be opened) |
+
+The panel scrolls automatically to the newest line.
+
+### Buttons
+
+| Button | Action |
+|---|---|
+| **Clear log** | Empties the SCPI LOG panel, **closes the current log file and starts a new one**. The previous file is kept in the `Logs` folder with everything recorded before the clear. |
+| **Show log file** | Shows the current log file in Windows Explorer. |
+
+### Log file
+
+In addition to the panel, everything is saved to a text file, `FTS_Simulator-<date>_<time>.txt`, in the `Logs` folder next to `FTS_Simulator.exe`. The path of the current file is displayed in the panel when the log starts (`SIM  SYS  Session log: ...`).
+
+A new file is created each time the simulator starts and each time **Clear log** is pressed. This is useful to isolate the traffic of one test run: press **Clear log** before running the test plan, then open the new file with **Show log file** to get only the exchanges of that run.
+
+### Copy lines
+
+Select one or several lines (Ctrl+click or Shift+click), then press **Ctrl+C**. The lines are copied to the clipboard as tab-separated text (Time, Instrument, Direction, Text), ready to be pasted into Excel or an email.
+
+
+
+
+## 8. Instruments Selections
+
+<img src="Themes/Instrument_Setup.png" alt="SCPI Log panel" width="700">
+<br>
+<br>
+
+The FTS Simulator support many instruments and instruments could be changed directly from the FTS Simulator Window.  By clicking on the type of instrument (yellow button with 2 arrows at the right), a window will popup and instrument could be changed. The change of the instruments will be effective by clicking on the Restart button, who will restart the FTS_Simulator.
+
+All change is documented on a xml file named **SimulationSetup.xml**/
+
+This XML file defines which instruments FTS_Simulator uses. It lists every instrument the simulator supports, and the `enabled` flag (`true` or `false`) sets whether an instrument is active in the simulator.
+
+## SimulationSetup.xml
+
+This XML file defines which instruments FTS_Simulator uses. It lists every instrument the simulator supports, and the `enabled` flag (`true` or `false`) sets whether an instrument is active in the simulator.
+
+### Changing the instruments from FTS_Simulator
+
+The instruments can be changed directly in the FTS_Simulator application, without editing the XML file:
+
+1. In the panel of an instrument, select the model to simulate (for example the Rigol DP821 instead of the Keysight E3644A for the PSU).
+2. FTS_Simulator saves the selection in `SimulationSetup.xml`: the selected model is set to `enabled="true"` and the other models of the same role to `enabled="false"`.
+3. Several instruments can be changed in a row. The changes are applied together when you click **Restart simulator**.
+
+At startup, the simulator checks `SimulationSetup.xml`, the enabled instrument profiles and the DUT profiles, and writes the findings (`CHECK` lines) to the SCPI log. At least one AWG must be enabled: otherwise a configuration error is displayed.
+
+The file can still be edited by hand. The change is then applied at the next start of FTS_Simulator.
+
+### Structure
+
+- `<Dut name="…" />`: the device under test for the session (currently `Demo_board`).
+- `<Instrument … />`: one entry per simulated instrument.
+
+| Attribute | Meaning |
+|---|---|
+| `role` | Function of the instrument (AWG, DMM, PSU, Scope, InterconnectIO), matching the OpenTAP instrument type the driver targets |
+| `model` | Must match the Setup name selected in OpenTAP → Instruments, so the driver and the simulator use the same SCPI dialect |
+| `xmlProfile` | Profile file in `Instruments/` that defines the SCPI command table and the com0com port the instrument listens on (the port is deliberately not duplicated here) |
+| `enabled` | `true` for the instrument that is live in the simulator, `false` to keep an alternative on record without deleting its entry |
+
+### Current configuration
+
+
+Current configuration:
+
+| Role | Model | XML profile | Enabled |
+|---|---|---|---|
+| AWG | Keysight_33120A | `Keysight_33120A-Sim.xml` | yes |
+| AWG | Tektronix_AFG1000 | `Tektronix_AFG1000-Sim.xml` | no |
+| DMM | Fluke_8808A | `Fluke_8808A-Sim.xml` | yes |
+| DMM | Keysight_34401A | `Keysight_34401A-Sim.xml` | no |
+| PSU | Keysight_E3644A | `Keysight_E3644A-Sim.xml` | yes |
+| PSU | Tektronix_PWS4205 | `Tektronix_PWS4205-Sim.xml` | no |
+| PSU | Rigol_DP821 | `Rigol_DP821-Sim.xml` | no |
+| Scope | Tektronix_TBS1052B | `Tektronix_TBS1052B-Sim.xml` | yes |
+| Scope | Keysight_EDUX1052A | `Keysight_EDUX1052A-Sim.xml` | no |
+| InterconnectIO | InterconnectIO_800-1010 | `InterconnectIO-Sim.xml` | yes |
+
 
 
 ## Additional Information
@@ -195,33 +314,6 @@ Signal kinds:
 - **Debug**: JTAG, SPI, serial and other board communication lines. These are not DUT test points.
 - **Static**: ground, test points and spare pins. These are not SCPI-addressable.
 
-
-## SimulationSetup.xml
-
-This XML file defines which instruments FTS_Simulator uses. It lists every instrument the simulator supports, and the `enabled` flag (`true` or `false`) sets whether an instrument is active in the simulator.
-
-Structure:
-
-- `<Dut name="…" />`: the device under test for the session (currently `Demo_board`).
-- `<Instrument … />`: one entry per simulated instrument.
-
-| Attribute | Meaning |
-|---|---|
-| `role` | Function of the instrument (AWG, DMM, PSU, Scope, InterconnectIO), matching the OpenTAP instrument type the driver targets |
-| `model` | Must match the Setup name selected in OpenTAP → Instruments, so the driver and the simulator use the same SCPI dialect |
-| `xmlProfile` | Profile file in `Instruments/` that defines the SCPI command table and the com0com port the instrument listens on (the port is deliberately not duplicated here) |
-| `enabled` | Set to `false` to keep an alternative instrument on record without deleting its entry |
-
-Current configuration:
-
-| Role | Model | Enabled |
-|---|---|---|
-| AWG | Keysight_33120A | yes |
-| DMM | Fluke_8808A | yes |
-| DMM | Keysight_34401A | no (alternative to the Fluke) |
-| PSU | Keysight_E3644A | yes |
-| Scope | Tektronix_TBS1052B | yes |
-| InterconnectIO | InterconnectIO_800-1010 | yes |
 
 
 ## Instrument profile files (`Instruments/*.xml`)
@@ -439,23 +531,6 @@ Example (untested): a D flip-flop with active-low clear, as `DevicesTypes\DFF.xm
 ```
 
 
-## Repository layout
-
-```
-FTS_Simulator.sln / .csproj     solution and project (net8.0-windows)
-InstSimulator.cs                SCPI engine shared by all instruments
-SimulationConfig.cs             reads Instruments\SimulationSetup.xml
-SignalMap.xml / SignalMapLoader InterconnectIO signals, relays and banks
-DutProfileLoader.cs             loads DUT profile XML
-Instruments\                    one XML command set per instrument + SimulationSetup.xml
-DutProfiles\                    DUT netlists
-  DevicesTypes\                 generic logic-device definitions
-Serial\SerialSimServer.cs       virtual serial port server
-ViewModels\ Views\ MVVM\        WPF UI (one panel per instrument, DUT view)
-Themes\                         rack theme and icon
-Tutorial\                       draw.io drawings, PDFs, OpenTAP test plans
-Installer\ FTS_Simulator.iss    Inno Setup script and built installer
-```
 
 ## Troubleshooting
 

@@ -150,13 +150,16 @@ namespace FTS_Simulator.ViewModels
                     Console.WriteLine(logMsg);
                     LogToFile(logMsg);
                     AddLogMessage(logMsg);
+                    LogSink?.Invoke("DUT", "ERR", logMsg);
                     _selectedProfile = _lastSuccessfulProfile;
                     OnPropertyChanged(nameof(SelectedProfile));
                     return;
                 }
 
                 _lastSuccessfulProfile = value;
+                SaveLastProfile(value);
                 AddLogMessage($"[DutProfile] Loaded '{value}' OK ({Connections.Count} connections, {Faults.Count} faults, {_currentWires.Count} wires, {_devices.Count} devices)");
+                LogSink?.Invoke("DUT", "SYS", $"DUT profile in use: {value} ({Connections.Count} connections, {Faults.Count} faults, {_currentWires.Count} wires, {_devices.Count} devices)");
             }
         }
 
@@ -164,6 +167,30 @@ namespace FTS_Simulator.ViewModels
         // SelectedProfile if a later selection fails, so the ComboBox always
         // reflects a profile that's actually applied.
         private string? _lastSuccessfulProfile;
+
+        // Name of the last DUT profile that loaded, kept next to the exe so the next start (or a
+        // simulator restart) comes back on the same profile instead of the first one in the list.
+        private static string LastProfileFile => Path.Combine(AppContext.BaseDirectory, "LastDutProfile.txt");
+
+        private static void SaveLastProfile(string profile)
+        {
+            try { File.WriteAllText(LastProfileFile, profile); }
+            catch { /* read-only folder: the simulator just starts on the first profile next time */ }
+        }
+
+        // The remembered profile, only if it is still in the profiles folder.
+        private string? ReadLastProfile()
+        {
+            try
+            {
+                string name = File.ReadAllText(LastProfileFile).Trim();
+                return AvailableProfiles.FirstOrDefault(p => string.Equals(p, name, StringComparison.OrdinalIgnoreCase));
+            }
+            catch
+            {
+                return null;
+            }
+        }
 
         /// <summary>Appends a timestamped line to DutProfile_errors.log in the
         /// profiles folder. Best-effort - a logging failure must never throw back
@@ -187,6 +214,9 @@ namespace FTS_Simulator.ViewModels
         {
             ProfileStatusMessage = $"{DateTime.Now:HH:mm:ss} {message}";
         }
+
+        // Writes a line to the main SCPI log (instrument, direction, text). Set by MainViewModel.
+        public Action<string, string, string>? LogSink { get; set; }
 
         public RelayCommand ToggleFaultCommand { get; }
 
@@ -222,10 +252,14 @@ namespace FTS_Simulator.ViewModels
 
             string? initial = isSingleFile
                 ? Path.GetFileName(dutProfilePathOrFolder)
-                : AvailableProfiles.FirstOrDefault();
+                : ReadLastProfile() ?? AvailableProfiles.FirstOrDefault();
 
             if (initial != null)
                 SelectedProfile = initial; // triggers LoadProfile via the setter above
+
+            // The remembered profile may have become unreadable: fall back to the first one.
+            if (!isSingleFile && _lastSuccessfulProfile == null && AvailableProfiles.FirstOrDefault() is string first && first != initial)
+                SelectedProfile = first;
 
             _relayWatchTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
             _relayWatchTimer.Tick += (_, _) => RefreshRelayWiringIfChanged();
@@ -1655,12 +1689,18 @@ namespace FTS_Simulator.ViewModels
                 return new ResolvedPin(ch, "Awg");
             }
 
+            // The scope's own front-panel probe-compensation output (1 kHz square, see ScopeViewModel.ProbeComp).
+            // Must come before the generic "SCOPE..." prefix below, which would parse "_Probe_Comp" as a channel id.
+            // Kind "Awg" = waveform driver, so it also flows through relay/bank hubs like the AWG does.
+            if (string.Equals(bare, "Scope_Probe_Comp", StringComparison.OrdinalIgnoreCase) && _scope != null)
+                return new ResolvedPin(_scope.ProbeComp, "Awg");
+
             if (bare.StartsWith("SCOPE", StringComparison.OrdinalIgnoreCase) && _scope != null)
             {
                 string chId = ExtractChannelSuffix(bare, "SCOPE");
                 var ch = string.IsNullOrEmpty(chId)
                     ? _scope.Channels.FirstOrDefault()
-                    : _scope.Channels.FirstOrDefault(c => string.Equals(c.Id, chId, StringComparison.OrdinalIgnoreCase));
+                    : _scope.Channels.FirstOrDefault(c => ScopeChannelIdEquals(c.Id, chId));
                 return new ResolvedPin(ch, "Scope");
             }
 
@@ -1799,6 +1839,13 @@ namespace FTS_Simulator.ViewModels
         }
 
         // "AWG" -> "", "AWG:CH2" -> "CH2", "SCOPE_CH1" -> "CH1"
+        // "SCOPE_CH1" names the channel whatever the model's own prefix is: Tektronix XML ids are "CH1",
+        // Keysight ones "CHAN1" (same normalisation as ScopeViewModel.Connect).
+        private static bool ScopeChannelIdEquals(string channelId, string pinChannel) =>
+            string.Equals(channelId.Replace("CHAN", "CH", StringComparison.OrdinalIgnoreCase),
+                          pinChannel.Replace("CHAN", "CH", StringComparison.OrdinalIgnoreCase),
+                          StringComparison.OrdinalIgnoreCase);
+
         private static string ExtractChannelSuffix(string bare, string root)
         {
             string rest = bare.Substring(root.Length);
@@ -1852,6 +1899,8 @@ namespace FTS_Simulator.ViewModels
                 return true;
             }
 
+
+
             if (to.Kind == "Dmm" && to.Channel is DmmViewModel dmmVm && (hubContact != null || source.Channel is ILiveSignalSource))
             {
                 // A hub-fed reader (bank/relay contact) must not freeze the driver
@@ -1894,6 +1943,12 @@ namespace FTS_Simulator.ViewModels
         private void ToggleFault(DutFaultSlot slot)
         {
             slot.Active = !slot.Active;
+
+            // Log the press (ON) and release (OFF) of the fault button.
+            string detail = !string.IsNullOrEmpty(slot.OpenWireTo)
+                ? $"open wire to {slot.OpenWireTo}"
+                : $"{slot.SignalName} forced to {slot.ForcedValue}";
+            LogSink?.Invoke("DUT", "SYS", $"Fault '{slot.Label}' {(slot.Active ? "ON" : "OFF")} ({detail})");
 
             if (!string.IsNullOrEmpty(slot.OpenWireTo))
             {

@@ -2,7 +2,7 @@
 <TestPlan type="OpenTap.TestPlan">
   <Steps>
     <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
-      <Name Metadata="Step Name">Tuturial #6: Digital Latch Test</Name>
+      <Name Metadata="Step Name">Tutorial #6: Digital Latch Test</Name>
       <ChildTestSteps>
         <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
           <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
@@ -1890,11 +1890,11 @@
               </P1B2>
               <P1B1>
                 <Value>Low</Value>
-                <IsEnabled>false</IsEnabled>
+                <IsEnabled>true</IsEnabled>
               </P1B1>
               <P1B0>
                 <Value>Low</Value>
-                <IsEnabled>true</IsEnabled>
+                <IsEnabled>false</IsEnabled>
               </P1B0>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">
@@ -2370,7 +2370,7 @@
               </P1B3>
               <P1B2>
                 <Value>Low</Value>
-                <IsEnabled>false</IsEnabled>
+                <IsEnabled>true</IsEnabled>
               </P1B2>
               <P1B1>
                 <Value>Low</Value>
@@ -2378,7 +2378,7 @@
               </P1B1>
               <P1B0>
                 <Value>Low</Value>
-                <IsEnabled>true</IsEnabled>
+                <IsEnabled>false</IsEnabled>
               </P1B0>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">
@@ -2850,7 +2850,7 @@
               </P1B4>
               <P1B3>
                 <Value>Low</Value>
-                <IsEnabled>false</IsEnabled>
+                <IsEnabled>true</IsEnabled>
               </P1B3>
               <P1B2>
                 <Value>Low</Value>
@@ -2862,7 +2862,7 @@
               </P1B1>
               <P1B0>
                 <Value>Low</Value>
-                <IsEnabled>true</IsEnabled>
+                <IsEnabled>false</IsEnabled>
               </P1B0>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">Read Port 1 Bit 3 = 0</Name>
@@ -3330,7 +3330,7 @@
               </P1B5>
               <P1B4>
                 <Value>Low</Value>
-                <IsEnabled>false</IsEnabled>
+                <IsEnabled>true</IsEnabled>
               </P1B4>
               <P1B3>
                 <Value>Low</Value>
@@ -3346,7 +3346,7 @@
               </P1B1>
               <P1B0>
                 <Value>Low</Value>
-                <IsEnabled>true</IsEnabled>
+                <IsEnabled>false</IsEnabled>
               </P1B0>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">Read Port 1 Bit 4 = 0</Name>
@@ -3808,7 +3808,7 @@
               </P1B6>
               <P1B5>
                 <Value>Low</Value>
-                <IsEnabled>false</IsEnabled>
+                <IsEnabled>true</IsEnabled>
               </P1B5>
               <P1B4>
                 <Value>Low</Value>
@@ -3828,7 +3828,7 @@
               </P1B1>
               <P1B0>
                 <Value>Low</Value>
-                <IsEnabled>true</IsEnabled>
+                <IsEnabled>false</IsEnabled>
               </P1B0>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">Read Port 1 Bit 5 = 0</Name>
@@ -4284,7 +4284,7 @@
               </P1B7>
               <P1B6>
                 <Value>Low</Value>
-                <IsEnabled>false</IsEnabled>
+                <IsEnabled>true</IsEnabled>
               </P1B6>
               <P1B5>
                 <Value>Low</Value>
@@ -4308,7 +4308,7 @@
               </P1B1>
               <P1B0>
                 <Value>Low</Value>
-                <IsEnabled>true</IsEnabled>
+                <IsEnabled>false</IsEnabled>
               </P1B0>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">Read Port 1 Bit 6 = 0</Name>
@@ -4760,7 +4760,7 @@
               </P0B0>
               <P1B7>
                 <Value>Low</Value>
-                <IsEnabled>false</IsEnabled>
+                <IsEnabled>true</IsEnabled>
               </P1B7>
               <P1B6>
                 <Value>Low</Value>
@@ -4788,7 +4788,7 @@
               </P1B1>
               <P1B0>
                 <Value>Low</Value>
-                <IsEnabled>true</IsEnabled>
+                <IsEnabled>false</IsEnabled>
               </P1B0>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">
@@ -6741,12 +6741,10 @@
             </TestStep>
           </ChildTestSteps>
         </TestStep>
-        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="b2942af6-9fd0-44f9-a003-9966dfaa2612">
-          <Name Metadata="Step Name">
-            <Base64>NC4wIFRlc3QgRGV2aWNlIFJlc2V0IA==</Base64>
-          </Name>
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="b2942af6-9fd0-44f9-a003-9966dfaa2612" OpenTap.Visibility="Visible">
+          <Name Metadata="Step Name">4.0 Test Device Reset</Name>
           <ChildTestSteps>
-            <TestStep type="InterconnectIOBox.Digital.Portscfg" Id="7f841e92-1459-4a4c-a8a7-e21174e16b89">
+            <TestStep type="InterconnectIOBox.Digital.Portscfg" Id="7f841e92-1459-4a4c-a8a7-e21174e16b89" OpenTap.Visibility="Visible">
               <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
               <Selectedfct>Write_read</Selectedfct>
               <PublishResults>true</PublishResults>
@@ -7159,7 +7157,7 @@
               <SelectedAct>read_test</SelectedAct>
               <PublishResults>true</PublishResults>
               <P0byte>
-                <Value>232</Value>
+                <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
               </P0byte>
               <P1byte>
@@ -7406,7 +7404,7 @@
               </P0byte>
               <P1byte>
                 <Value>0</Value>
-                <IsEnabled>false</IsEnabled>
+                <IsEnabled>true</IsEnabled>
               </P1byte>
               <P0B7>
                 <Value>Low</Value>
@@ -7470,7 +7468,7 @@
               </P1B1>
               <P1B0>
                 <Value>Low</Value>
-                <IsEnabled>true</IsEnabled>
+                <IsEnabled>false</IsEnabled>
               </P1B0>
               <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
               <Name Metadata="Step Name">
@@ -7479,6 +7477,18 @@
               <ChildTestSteps />
             </TestStep>
           </ChildTestSteps>
+        </TestStep>
+        <TestStep type="InterconnectIOBox.Analog.RelayAction" Id="f1126fd6-7f23-4fe3-80d0-ed033b1cd0a9">
+          <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+          <RelayLPR1>NoAction</RelayLPR1>
+          <RelayLPR2>NoAction</RelayLPR2>
+          <RelayHPR1>NoAction</RelayHPR1>
+          <RelaySSR1>NoAction</RelaySSR1>
+          <Relay5VDUT>Open_Only</Relay5VDUT>
+          <PublishResults>true</PublishResults>
+          <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+          <Name Metadata="Step Name">Open 5V Relay</Name>
+          <ChildTestSteps />
         </TestStep>
       </ChildTestSteps>
       <OpenTap.Description>Test of  device MC14599B</OpenTap.Description>

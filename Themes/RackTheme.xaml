@@ -135,5 +135,190 @@
         <Setter Property="Padding" Value="6,1"/>
         <Setter Property="Background" Value="#FF3A3A3A"/>
     </Style>
+    <Style x:Key="SelectInstrumentButton" TargetType="Button">
+        <Setter Property="Foreground" Value="#FF1A1A1A"/>
+        <Setter Property="BorderBrush" Value="#FF9A7B00"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontFamily" Value="Segoe UI Symbol"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="8,1"/>
+        <Setter Property="MinWidth" Value="30"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Background">
+            <Setter.Value>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#FFFFE680" Offset="0"/>
+                    <GradientStop Color="#FFFFD43B" Offset="0.5"/>
+                    <GradientStop Color="#FFF2B800" Offset="1"/>
+                </LinearGradientBrush>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4" SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Margin="{TemplateBinding Padding}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#FFFFF0A8" Offset="0"/>
+                                        <GradientStop Color="#FFFFE066" Offset="0.5"/>
+                                        <GradientStop Color="#FFFFCC1A" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Bd" Property="Background">
+                                <Setter.Value>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Color="#FFF2B800" Offset="0"/>
+                                        <GradientStop Color="#FFFFD43B" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Setter.Value>
+                            </Setter>
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="#FF7A6000"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ====================================================================================
+         Pill buttons: "Restart simulator" (main window) and Fault #1, #2, #3 (DUT view).
+         PillButton      : rounded gradient button with a soft glow, lighter on hover, darker on press.
+                           Hover / press are a white / black "Sheen" overlay, so any colour works.
+         RestartButton   : amber PillButton that pulses slowly while it is visible.
+         FaultPillButton : dull red while the fault is off; bright red and pulsing while it is injected.
+         ==================================================================================== -->
+    <LinearGradientBrush x:Key="PillAmber" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFFFD772" Offset="0"/>
+        <GradientStop Color="#FFF2A81D" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="PillRedIdle" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF7C3A3A" Offset="0"/>
+        <GradientStop Color="#FF4E1F1F" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="PillRedActive" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FFFF6B5E" Offset="0"/>
+        <GradientStop Color="#FFD0302A" Offset="1"/>
+    </LinearGradientBrush>
+
+    <Style x:Key="PillButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource PillAmber}"/>
+        <Setter Property="BorderBrush" Value="#FFFFE9A8"/>
+        <Setter Property="Foreground" Value="#FF1A1A1A"/>
+        <Setter Property="FontFamily" Value="Consolas"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Padding" Value="12,3"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="#FFFFC94D" ShadowDepth="0" BlurRadius="8" Opacity="0.7"/>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Root" CornerRadius="11" Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              TextBlock.Foreground="{TemplateBinding Foreground}"/>
+                        </Border>
+                        <!-- hover / press overlay -->
+                        <Border x:Name="Sheen" CornerRadius="11" Background="White" Opacity="0" IsHitTestVisible="False"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Sheen" Property="Opacity" Value="0.22"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Sheen" Property="Background" Value="Black"/>
+                            <Setter TargetName="Sheen" Property="Opacity" Value="0.2"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="White"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Restart simulator: amber, pulses slowly (opacity 1 -> 0.55, 1.6 s each way) while visible -->
+    <Style x:Key="RestartButton" TargetType="Button" BasedOn="{StaticResource PillButton}">
+        <Style.Triggers>
+            <Trigger Property="IsVisible" Value="True">
+                <Trigger.EnterActions>
+                    <BeginStoryboard x:Name="RestartPulse">
+                        <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1" To="0.55" Duration="0:0:1.6">
+                                <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <StopStoryboard BeginStoryboardName="RestartPulse"/>
+                </Trigger.ExitActions>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Fault #n: dull red while the fault is off, bright red with a slow pulse while it is injected (Active) -->
+    <Style x:Key="FaultPillButton" TargetType="Button" BasedOn="{StaticResource PillButton}">
+        <Setter Property="Background" Value="{StaticResource PillRedIdle}"/>
+        <Setter Property="BorderBrush" Value="#FF9C5A5A"/>
+        <Setter Property="Foreground" Value="#FFF2E4E4"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="Padding" Value="10,2"/>
+        <Setter Property="Effect" Value="{x:Null}"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Active}" Value="True">
+                <Setter Property="Background" Value="{StaticResource PillRedActive}"/>
+                <Setter Property="BorderBrush" Value="#FFFFB3AC"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect Color="#FFFF5A4F" ShadowDepth="0" BlurRadius="10" Opacity="0.8"/>
+                    </Setter.Value>
+                </Setter>
+                <DataTrigger.EnterActions>
+                    <BeginStoryboard x:Name="FaultPulse">
+                        <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                            <DoubleAnimation Storyboard.TargetProperty="Opacity" From="1" To="0.6" Duration="0:0:1.6">
+                                <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                            </DoubleAnimation>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </DataTrigger.EnterActions>
+                <DataTrigger.ExitActions>
+                    <StopStoryboard BeginStoryboardName="FaultPulse"/>
+                </DataTrigger.ExitActions>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
 
 </ResourceDictionary>

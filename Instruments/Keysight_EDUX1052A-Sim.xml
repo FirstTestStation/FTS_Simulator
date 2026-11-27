@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Keysight EDUX1052A - 2-Channel 50 MHz Oscilloscope (InfiniiVision EDUX1000 series)
+  Simulator profile for InstSimulator (com0com serial loopback), written for the
+  validation plan "Keysight_EDUX1052A_Validation (Simulated).TapPlan".
+
+  COVERAGE: IEEE-488/system common, acquisition (RUN/STOP/SING, type, count, OPER:COND?),
+  per-channel vertical (display/scale/offset/coupling/invert/bandwidth/probe), horizontal and zoom
+  window, trigger (edge/pulse/video), persistence, measurements, counter, math, FFT, cursors.
+  *SAV / *RCL are handled by the simulator itself (setup snapshots of the stored values).
+  Left out (no test step of the plan uses them): waveform transfer (WAV:*), reference waveforms,
+  mask/limit test, segmented memory, trend plot, USB setup files.
+
+  Answers use the Keysight format (+1.00000E+000). A setting command stores its argument and the
+  matching query returns it; numeric settings carry Format="+0.00000E+000;-0.00000E+000" so a value
+  sent as 10E-3 is read back as +1.00000E-002, like the real instrument. Measurement answers are inside the limits of the validation plan; each MEAS:<name>? also has its <source> form (MEAS:<name>? CHAN1|CHAN2). With a probe wired to a channel (DutProfile Wire AWG+ -> SCOPE_CHn+) they are instead computed on the acquired signal by ScopeViewModel.
+
+  ADJUST "port" BELOW to match the com0com virtual COM port pair you have
+  reserved for this instrument (the OpenTAP driver connects to the other
+  end of that pair).
+  Standard SCPI, no prompt characters.
+-->
+<ScopeSim model="Keysight_EDUX1052A" prompt="" port="COM25">
+  <Protocol BaudRate="115200" DataBits="8" Parity="None" StopBits="One" Handshake="None" NewLine="\n"/>
+
+  <!-- Simulated response latency, applied on every real incoming SCPI command. -->
+  <ResponseDelay MinMs="50" MaxMs="150" />
+
+  <!-- IEEE-488 / system common -->
+  <Pair command="*IDN?" response="KEYSIGHT TECHNOLOGIES,EDUX1052A (SIM),CN123456,02.60.2021112901"/>
+  <Pair command="*RST" response="" Query="OPER:COND?" QueryValue="8" ResetState="true"/>
+  <Pair command="*CLS" response=""/>
+  <Pair command="*WAI" response=""/>
+  <Pair command="*TST?" response="0"/>
+  <Pair command="*OPC?" response="1"/>
+  <Pair command="*ESR?" response="0"/>
+  <Pair command="*STB?" response="0"/>
+  <Pair command="SYST:ERR?" response="+0,&quot;No error&quot;"/>
+  <Pair command="SER?" response="CN123456"/>
+  <Pair command="SYST:DATE?" response="+2026,+11,+13"/>
+  <Pair command="SYST:TIME?" response="+12,+00,+00"/>
+  <Pair command="SYST:PRES" response=""/>
+  <Pair command="AUT" response=""/>
+  <Pair command="DISP:CLE" response=""/>
+  <Pair command="MEAS:CLE" response=""/>
+  <Pair command="SYST:LOCK ON" Query="SYST:LOCK?" QueryValue="1"/>
+  <Pair command="SYST:LOCK OFF" Query="SYST:LOCK?" QueryValue="0"/>
+  <Pair command="SYST:LOCK?" response="0"/>
+  <Pair command="SYST:DATE" Query="SYST:DATE?"/>
+  <Pair command="SYST:DATE?" response="+2026,+11,+13"/>
+  <Pair command="SYST:TIME" Query="SYST:TIME?"/>
+  <Pair command="SYST:TIME?" response="+12,+00,+00"/>
+
+  <!-- Acquisition state: OPER:COND? returns 8 while running, 0 when stopped (after Single the scope stops) -->
+  <Pair command="RUN" response="" Query="OPER:COND?" QueryValue="8"/>
+  <Pair command="STOP" response="" Query="OPER:COND?" QueryValue="0"/>
+  <Pair command="SING" response="" Query="OPER:COND?" QueryValue="0"/>
+  <Pair command="OPER:COND?" response="8"/>
+  <Pair command="TER?" response="1"/>
+  <Pair command="TRIG:FORC" response=""/>
+  <Pair command="ACQ:TYPE" Query="ACQ:TYPE?"/>
+  <Pair command="ACQ:TYPE?" response="NORM"/>
+  <Pair command="ACQ:COUN" Query="ACQ:COUN?"/>
+  <Pair command="ACQ:COUN?" response="+8"/>
+  <Pair command="ACQ:POIN?" response="+1000"/>
+  <Pair command="ACQ:SRAT?" response="+1.00000E+009"/>
+
+  <!-- CHANNEL 1 vertical -->
+  <Pair command="CHAN1:DISP ON" Query="CHAN1:DISP?" QueryValue="1"/>
+  <Pair command="CHAN1:DISP OFF" Query="CHAN1:DISP?" QueryValue="0"/>
+  <Pair command="CHAN1:DISP?" response="1"/>
+  <Pair command="CHAN1:SCAL" Query="CHAN1:SCAL?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="CHAN1:SCAL?" response="+1.00000E+000"/>
+  <Pair command="CHAN1:OFFS" Query="CHAN1:OFFS?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="CHAN1:OFFS?" response="+0.00000E+000"/>
+  <Pair command="CHAN1:COUP" Query="CHAN1:COUP?"/>
+  <Pair command="CHAN1:COUP?" response="DC"/>
+  <Pair command="CHAN1:PROB" Query="CHAN1:PROB?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="CHAN1:PROB?" response="+1.00000E+000"/>
+  <Pair command="CHAN1:INV ON" Query="CHAN1:INV?" QueryValue="1"/>
+  <Pair command="CHAN1:INV OFF" Query="CHAN1:INV?" QueryValue="0"/>
+  <Pair command="CHAN1:INV?" response="0"/>
+  <Pair command="CHAN1:BWL ON" Query="CHAN1:BWL?" QueryValue="1"/>
+  <Pair command="CHAN1:BWL OFF" Query="CHAN1:BWL?" QueryValue="0"/>
+  <Pair command="CHAN1:BWL?" response="0"/>
+
+  <!-- CHANNEL 2 vertical -->
+  <Pair command="CHAN2:DISP ON" Query="CHAN2:DISP?" QueryValue="1"/>
+  <Pair command="CHAN2:DISP OFF" Query="CHAN2:DISP?" QueryValue="0"/>
+  <Pair command="CHAN2:DISP?" response="0"/>
+  <Pair command="CHAN2:SCAL" Query="CHAN2:SCAL?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="CHAN2:SCAL?" response="+1.00000E+000"/>
+  <Pair command="CHAN2:OFFS" Query="CHAN2:OFFS?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="CHAN2:OFFS?" response="+0.00000E+000"/>
+  <Pair command="CHAN2:COUP" Query="CHAN2:COUP?"/>
+  <Pair command="CHAN2:COUP?" response="DC"/>
+  <Pair command="CHAN2:PROB" Query="CHAN2:PROB?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="CHAN2:PROB?" response="+1.00000E+000"/>
+  <Pair command="CHAN2:INV ON" Query="CHAN2:INV?" QueryValue="1"/>
+  <Pair command="CHAN2:INV OFF" Query="CHAN2:INV?" QueryValue="0"/>
+  <Pair command="CHAN2:INV?" response="0"/>
+  <Pair command="CHAN2:BWL ON" Query="CHAN2:BWL?" QueryValue="1"/>
+  <Pair command="CHAN2:BWL OFF" Query="CHAN2:BWL?" QueryValue="0"/>
+  <Pair command="CHAN2:BWL?" response="0"/>
+
+  <!-- Horizontal / zoom (TIM:MODE: MAIN | WIND | XY) -->
+  <Pair command="TIM:SCAL" Query="TIM:SCAL?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="TIM:SCAL?" response="+1.00000E-003"/>
+  <Pair command="TIM:POS" Query="TIM:POS?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="TIM:POS?" response="+0.00000E+000"/>
+  <Pair command="TIM:MODE" Query="TIM:MODE?"/>
+  <Pair command="TIM:MODE?" response="MAIN"/>
+  <Pair command="TIM:WIND:SCAL" Query="TIM:WIND:SCAL?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="TIM:WIND:SCAL?" response="+5.00000E-004"/>
+  <Pair command="TIM:WIND:POS" Query="TIM:WIND:POS?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="TIM:WIND:POS?" response="+0.00000E+000"/>
+
+  <!-- Trigger: edge -->
+  <Pair command="TRIG:SWE" Query="TRIG:SWE?"/>
+  <Pair command="TRIG:SWE?" response="AUTO"/>
+  <Pair command="TRIG:MODE" Query="TRIG:MODE?"/>
+  <Pair command="TRIG:MODE?" response="EDGE"/>
+  <Pair command="TRIG:HOLD" Query="TRIG:HOLD?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="TRIG:HOLD?" response="+6.00000E-008"/>
+  <Pair command="TRIG:EDGE:SOUR" Query="TRIG:EDGE:SOUR?"/>
+  <Pair command="TRIG:EDGE:SOUR?" response="CHAN1"/>
+  <Pair command="TRIG:EDGE:SLOP" Query="TRIG:EDGE:SLOP?"/>
+  <Pair command="TRIG:EDGE:SLOP?" response="POS"/>
+  <Pair command="TRIG:EDGE:LEV" Query="TRIG:EDGE:LEV?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="TRIG:EDGE:LEV?" response="+0.00000E+000"/>
+  <Pair command="TRIG:EDGE:COUP" Query="TRIG:EDGE:COUP?"/>
+  <Pair command="TRIG:EDGE:COUP?" response="DC"/>
+
+  <!-- Trigger: pulse width -->
+  <Pair command="TRIG:GLIT:SOUR" Query="TRIG:GLIT:SOUR?"/>
+  <Pair command="TRIG:GLIT:SOUR?" response="CHAN1"/>
+  <Pair command="TRIG:GLIT:POL" Query="TRIG:GLIT:POL?"/>
+  <Pair command="TRIG:GLIT:POL?" response="POS"/>
+  <Pair command="TRIG:GLIT:QUAL" Query="TRIG:GLIT:QUAL?"/>
+  <Pair command="TRIG:GLIT:QUAL?" response="LESS"/>
+  <Pair command="TRIG:GLIT:LEV" Query="TRIG:GLIT:LEV?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="TRIG:GLIT:LEV?" response="+0.00000E+000"/>
+  <Pair command="TRIG:GLIT:LESS" Query="TRIG:GLIT:LESS?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="TRIG:GLIT:LESS?" response="+2.00000E-008"/>
+  <Pair command="TRIG:GLIT:GRE" Query="TRIG:GLIT:GRE?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="TRIG:GLIT:GRE?" response="+2.00000E-008"/>
+
+  <!-- Trigger: video -->
+  <Pair command="TRIG:TV:SOUR" Query="TRIG:TV:SOUR?"/>
+  <Pair command="TRIG:TV:SOUR?" response="CHAN1"/>
+  <Pair command="TRIG:TV:MODE" Query="TRIG:TV:MODE?"/>
+  <Pair command="TRIG:TV:MODE?" response="ALIN"/>
+  <Pair command="TRIG:TV:POL" Query="TRIG:TV:POL?"/>
+  <Pair command="TRIG:TV:POL?" response="POS"/>
+  <Pair command="TRIG:TV:LINE" Query="TRIG:TV:LINE?"/>
+  <Pair command="TRIG:TV:LINE?" response="+1"/>
+  <Pair command="TRIG:TV:STAN" Query="TRIG:TV:STAN?"/>
+  <Pair command="TRIG:TV:STAN?" response="NTSC"/>
+
+  <!-- Display -->
+  <Pair command="DISP:PERS" Query="DISP:PERS?"/>
+  <Pair command="DISP:PERS?" response="MIN"/>
+
+  <!-- Measurements: measurement source then one value per parameter (levels of a 0-5 V, 1 kHz, 50 % square wave on CH1) -->
+  <Pair command="MEAS:SOUR" Query="MEAS:SOUR?"/>
+  <Pair command="MEAS:SOUR?" response="CHAN1"/>
+  <Pair command="MEAS:VAMPlitude?" response="{RAND:4.99:5.01}"/>
+  <Pair command="MEAS:VAMPlitude? CHAN1" response="{RAND:4.99:5.01}"/>
+  <Pair command="MEAS:VAMPlitude? CHAN2" response="{RAND:4.99:5.01}"/>
+  <Pair command="MEAS:FREQuency?" response="{RAND:999.5:1000.5}"/>
+  <Pair command="MEAS:FREQuency? CHAN1" response="{RAND:999.5:1000.5}"/>
+  <Pair command="MEAS:FREQuency? CHAN2" response="{RAND:999.5:1000.5}"/>
+  <Pair command="MEAS:PERiod?" response="{RAND:0.000999:0.001001}"/>
+  <Pair command="MEAS:PERiod? CHAN1" response="{RAND:0.000999:0.001001}"/>
+  <Pair command="MEAS:PERiod? CHAN2" response="{RAND:0.000999:0.001001}"/>
+  <Pair command="MEAS:RISetime?" response="{RAND:0.00000015:0.00000025}"/>
+  <Pair command="MEAS:RISetime? CHAN1" response="{RAND:0.00000015:0.00000025}"/>
+  <Pair command="MEAS:RISetime? CHAN2" response="{RAND:0.00000015:0.00000025}"/>
+  <Pair command="MEAS:FALLtime?" response="{RAND:0.00000015:0.00000025}"/>
+  <Pair command="MEAS:FALLtime? CHAN1" response="{RAND:0.00000015:0.00000025}"/>
+  <Pair command="MEAS:FALLtime? CHAN2" response="{RAND:0.00000015:0.00000025}"/>
+  <Pair command="MEAS:PWIDth?" response="{RAND:0.000495:0.000505}"/>
+  <Pair command="MEAS:PWIDth? CHAN1" response="{RAND:0.000495:0.000505}"/>
+  <Pair command="MEAS:PWIDth? CHAN2" response="{RAND:0.000495:0.000505}"/>
+  <Pair command="MEAS:NWIDth?" response="{RAND:0.000495:0.000505}"/>
+  <Pair command="MEAS:NWIDth? CHAN1" response="{RAND:0.000495:0.000505}"/>
+  <Pair command="MEAS:NWIDth? CHAN2" response="{RAND:0.000495:0.000505}"/>
+  <Pair command="MEAS:DUTYcycle?" response="{RAND:49.5:50.5}"/>
+  <Pair command="MEAS:DUTYcycle? CHAN1" response="{RAND:49.5:50.5}"/>
+  <Pair command="MEAS:DUTYcycle? CHAN2" response="{RAND:49.5:50.5}"/>
+  <Pair command="MEAS:NDUTy?" response="{RAND:49.5:50.5}"/>
+  <Pair command="MEAS:NDUTy? CHAN1" response="{RAND:49.5:50.5}"/>
+  <Pair command="MEAS:NDUTy? CHAN2" response="{RAND:49.5:50.5}"/>
+  <Pair command="MEAS:VPP?" response="{RAND:4.98:5.02}"/>
+  <Pair command="MEAS:VPP? CHAN1" response="{RAND:4.98:5.02}"/>
+  <Pair command="MEAS:VPP? CHAN2" response="{RAND:4.98:5.02}"/>
+  <Pair command="MEAS:VTOP?" response="{RAND:4.98:5.02}"/>
+  <Pair command="MEAS:VTOP? CHAN1" response="{RAND:4.98:5.02}"/>
+  <Pair command="MEAS:VTOP? CHAN2" response="{RAND:4.98:5.02}"/>
+  <Pair command="MEAS:VBASe?" response="{RAND:-0.02:0.02}"/>
+  <Pair command="MEAS:VBASe? CHAN1" response="{RAND:-0.02:0.02}"/>
+  <Pair command="MEAS:VBASe? CHAN2" response="{RAND:-0.02:0.02}"/>
+  <Pair command="MEAS:VMAX?" response="{RAND:4.98:5.02}"/>
+  <Pair command="MEAS:VMAX? CHAN1" response="{RAND:4.98:5.02}"/>
+  <Pair command="MEAS:VMAX? CHAN2" response="{RAND:4.98:5.02}"/>
+  <Pair command="MEAS:VMIN?" response="{RAND:-0.02:0.02}"/>
+  <Pair command="MEAS:VMIN? CHAN1" response="{RAND:-0.02:0.02}"/>
+  <Pair command="MEAS:VMIN? CHAN2" response="{RAND:-0.02:0.02}"/>
+  <Pair command="MEAS:VAVerage?" response="{RAND:2.48:2.52}"/>
+  <Pair command="MEAS:VAVerage? CHAN1" response="{RAND:2.48:2.52}"/>
+  <Pair command="MEAS:VAVerage? CHAN2" response="{RAND:2.48:2.52}"/>
+  <Pair command="MEAS:VRMS?" response="{RAND:3.52:3.56}"/>
+  <Pair command="MEAS:VRMS? CHAN1" response="{RAND:3.52:3.56}"/>
+  <Pair command="MEAS:VRMS? CHAN2" response="{RAND:3.52:3.56}"/>
+  <Pair command="MEAS:OVERshoot?" response="+0.00000E+000"/>
+  <Pair command="MEAS:OVERshoot? CHAN1" response="+0.00000E+000"/>
+  <Pair command="MEAS:OVERshoot? CHAN2" response="+0.00000E+000"/>
+  <Pair command="MEAS:PREShoot?" response="+0.00000E+000"/>
+  <Pair command="MEAS:PREShoot? CHAN1" response="+0.00000E+000"/>
+  <Pair command="MEAS:PREShoot? CHAN2" response="+0.00000E+000"/>
+  <Pair command="MEAS:SDEViation?" response="{RAND:2.4:2.6}"/>
+  <Pair command="MEAS:SDEViation? CHAN1" response="{RAND:2.4:2.6}"/>
+  <Pair command="MEAS:SDEViation? CHAN2" response="{RAND:2.4:2.6}"/>
+  <Pair command="MEAS:PEDGes?" response="+1.00000E+000"/>
+  <Pair command="MEAS:PEDGes? CHAN1" response="+1.00000E+000"/>
+  <Pair command="MEAS:PEDGes? CHAN2" response="+1.00000E+000"/>
+  <Pair command="MEAS:NEDGes?" response="+1.00000E+000"/>
+  <Pair command="MEAS:NEDGes? CHAN1" response="+1.00000E+000"/>
+  <Pair command="MEAS:NEDGes? CHAN2" response="+1.00000E+000"/>
+  <Pair command="MEAS:PPULses?" response="+1.00000E+000"/>
+  <Pair command="MEAS:PPULses? CHAN1" response="+1.00000E+000"/>
+  <Pair command="MEAS:PPULses? CHAN2" response="+1.00000E+000"/>
+  <Pair command="MEAS:NPULses?" response="+1.00000E+000"/>
+  <Pair command="MEAS:NPULses? CHAN1" response="+1.00000E+000"/>
+  <Pair command="MEAS:NPULses? CHAN2" response="+1.00000E+000"/>
+
+  <!-- Counter (measurement on this model: no on/off state) -->
+  <Pair command="MEAS:COUN? CHAN1" response="{RAND:999.5:1000.5}"/>
+  <Pair command="MEAS:COUN? CHAN2" response="+0.00000E+000"/>
+  <Pair command="MEAS:COUN?" response="{RAND:999.5:1000.5}"/>
+
+  <!-- Math (FUNC) - compound "SOUR1 ..;SOUR2 ..;OPER .." is split on ";" by the simulator -->
+  <Pair command="FUNC:DISP ON" Query="FUNC:DISP?" QueryValue="1"/>
+  <Pair command="FUNC:DISP OFF" Query="FUNC:DISP?" QueryValue="0"/>
+  <Pair command="FUNC:DISP?" response="0"/>
+  <Pair command="FUNC:SOUR1" response=""/>
+  <Pair command="SOUR2" response=""/>
+  <Pair command="OPER" response="" Query="FUNC:OPER?"/>
+  <Pair command="FUNC:OPER?" response="ADD"/>
+  <Pair command="FUNC:SCAL" Query="FUNC:SCAL?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="FUNC:SCAL?" response="+1.00000E+000"/>
+  <Pair command="FUNC:OFFS" Query="FUNC:OFFS?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="FUNC:OFFS?" response="+0.00000E+000"/>
+
+  <!-- FFT -->
+  <Pair command="FFT:DISP ON" Query="FFT:DISP?" QueryValue="1"/>
+  <Pair command="FFT:DISP OFF" Query="FFT:DISP?" QueryValue="0"/>
+  <Pair command="FFT:DISP?" response="0"/>
+  <Pair command="FFT:SOUR1" Query="FFT:SOUR1?"/>
+  <Pair command="FFT:SOUR1?" response="CHAN1"/>
+  <Pair command="FFT:WIND" Query="FFT:WIND?"/>
+  <Pair command="FFT:WIND?" response="HANN"/>
+  <Pair command="FFT:VTYP" Query="FFT:VTYP?"/>
+  <Pair command="FFT:VTYP?" response="DEC"/>
+  <Pair command="FFT:SCAL" Query="FFT:SCAL?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="FFT:SCAL?" response="+1.00000E+001"/>
+  <Pair command="FFT:OFFS" Query="FFT:OFFS?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="FFT:OFFS?" response="+0.00000E+000"/>
+  <Pair command="FFT:SPAN" Query="FFT:SPAN?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="FFT:SPAN?" response="+1.00000E+006"/>
+  <Pair command="FFT:CENT" Query="FFT:CENT?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="FFT:CENT?" response="+5.00000E+005"/>
+
+  <!-- Cursors (MARK): X1Y1/X2Y2 select the source; deltas return the values the validation plan expects -->
+  <Pair command="MARK:MODE" Query="MARK:MODE?"/>
+  <Pair command="MARK:MODE?" response="OFF"/>
+  <Pair command="MARK:X1Y1" Query="MARK:X1Y1?"/>
+  <Pair command="MARK:X1Y1?" response="CHAN1"/>
+  <Pair command="MARK:X2Y2" Query="MARK:X2Y2?"/>
+  <Pair command="MARK:X2Y2?" response="CHAN1"/>
+  <Pair command="MARK:XUN" Query="MARK:XUN?"/>
+  <Pair command="MARK:XUN?" response="SEC"/>
+  <Pair command="MARK:YUN?" response="VOLT"/>
+  <Pair command="MARK:X1P" Query="MARK:X1P?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="MARK:X1P?" response="-5.00000E-004"/>
+  <Pair command="MARK:X2P" Query="MARK:X2P?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="MARK:X2P?" response="+5.00000E-004"/>
+  <Pair command="MARK:Y1P" Query="MARK:Y1P?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="MARK:Y1P?" response="-2.00000E+000"/>
+  <Pair command="MARK:Y2P" Query="MARK:Y2P?" Format="+0.00000E+000;-0.00000E+000"/>
+  <Pair command="MARK:Y2P?" response="+2.00000E+000"/>
+  <Pair command="MARK:XDEL?" response="+1.00000E-003"/>
+  <Pair command="MARK:YDEL?" response="+4.00000E+000"/>
+</ScopeSim>

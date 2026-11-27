@@ -4,9 +4,12 @@
         xmlns:views="clr-namespace:FTS_Simulator.Views"
         xmlns:vm="clr-namespace:FTS_Simulator.ViewModels"
         xmlns:local="clr-namespace:FTS_Simulator"
-        Title="Instrument Rack Simulator" Height="980" Width="1470"
+        Title="Instrument Rack Simulator" Height="1024" Width="1470"
         Icon="Themes/FtsSim.ico"
         Background="#FF1A1A1A" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </Window.Resources>
     <Window.DataContext>
         <vm:MainViewModel/>
     </Window.DataContext>
@@ -26,14 +29,16 @@
                    HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
             <!-- 4 instruments, read-only front panel, fully SCPI-driven.
-             Proportional columns instead of a UniformGrid: Scope/AWG need width for
-             their trace/preview plots, DMM/PSU are just numeric readouts and don't. -->
+             Proportional columns instead of a UniformGrid: the Scope needs the most width (trace, settings
+             rows and channel cards), so the PSU (numeric readouts) and the AWG (small 200 px preview) are
+             kept narrow and the Scope takes the rest. The PSU and the AWG panels have the same width
+             (0.8*, MinWidth 240); all four panels share the row, so they also have the same height. -->
             <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1.0*"/>
-                    <ColumnDefinition Width="0.85*"/>
-                    <ColumnDefinition Width="0.85*"/>
-                    <ColumnDefinition Width="1.0*"/>
+                    <ColumnDefinition Width="1.1*" MinWidth="430"/>
+                    <ColumnDefinition Width="0.9*"/>
+                    <ColumnDefinition Width="0.85*" MinWidth="240"/>
+                    <ColumnDefinition Width="0.8*" MinWidth="240"/>
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0" Style="{StaticResource RackUnitBorder}" Margin="0,0,4,0">
@@ -50,9 +55,21 @@
                 </Border>
             </Grid>
 
-            <!-- InterconnectIO: full-width horizontal band, above the DUT it's wired to -->
+            <!-- InterconnectIO: full-width horizontal band, above the DUT it's wired to.
+                 The restart button is overlaid at the top center of this band; it only appears once an
+                 instrument selection was saved to SimulationSetup.xml (MainViewModel.RestartPending). -->
             <Border Grid.Row="2" Style="{StaticResource RackUnitBorder}" Margin="0,10,0,0">
-                <views:InterconnectIOView DataContext="{Binding InterconnectIO}"/>
+                <Grid>
+                    <views:InterconnectIOView DataContext="{Binding InterconnectIO}"/>
+                    <Button Content="↻  Restart simulator to apply instrument changes"
+        Style="{StaticResource RestartButton}"
+        Visibility="{Binding RestartPending, Converter={StaticResource BoolToVis}}"
+        Click="RestartSimulator_Click"
+        FontSize="18" FontWeight="Bold" Padding="28,10" MinHeight="48"
+        HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,6,0,0"
+        Panel.ZIndex="10"
+        ToolTip="The instrument selection was saved to SimulationSetup.xml. Restart to apply it."/>
+                </Grid>
             </Border>
 
             <!-- DUT panel: mirrors InterconnectIO GPIO/relay/digital-port state, as if physically wired -->
@@ -61,7 +78,18 @@
             <!-- SCPI traffic log for all instruments -->
             <Border Grid.Row="4" Style="{StaticResource RackUnitBorder}" Margin="6,6,6,0">
                 <DockPanel>
-                    <TextBlock Text="SCPI LOG (received commands / responses)" Style="{StaticResource PanelTitle}" DockPanel.Dock="Top"/>
+                    <DockPanel DockPanel.Dock="Top">
+                        <!-- The log is also saved to a text file for each session (Logs\FTS_Simulator-<date>.txt). -->
+                        <Button DockPanel.Dock="Right" Content="Show log file" ToolTip="Show this session's log file in Explorer"
+            Margin="0,0,4,2" Padding="8,1" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"
+            Command="{Binding OpenLogFolderCommand}"
+            Style="{StaticResource SelectInstrumentButton}"/>
+                        <Button DockPanel.Dock="Right" Content="Clear log" ToolTip="Clear the SCPI LOG panel (the session file keeps the full history)"
+            Margin="0,0,4,2" Padding="8,1" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"
+            Command="{Binding ClearLogCommand}"
+            Style="{StaticResource SelectInstrumentButton}"/>
+                        <TextBlock Text="SCPI LOG (received commands / responses)" Style="{StaticResource PanelTitle}"/>
+                    </DockPanel>
                     <ListView x:Name="LogListView" ItemsSource="{Binding Log}" Background="#FF0B1A0F" BorderThickness="0"
                           FontFamily="Consolas" FontSize="11" SelectionMode="Extended"
                           ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -94,7 +122,7 @@
                             <GridView>
                                 <GridViewColumn Header="Time" Width="90" DisplayMemberBinding="{Binding TimeText}"/>
                                 <GridViewColumn Header="Instrument" Width="140" DisplayMemberBinding="{Binding Instrument}"/>
-                                <GridViewColumn Header="Direction" Width="50" DisplayMemberBinding="{Binding Direction}"/>
+                                <GridViewColumn Header="Direction" Width="60" DisplayMemberBinding="{Binding Direction}"/>
                                 <GridViewColumn Header="Text" Width="1100" DisplayMemberBinding="{Binding Text}"/>
                             </GridView>
                         </ListView.View>

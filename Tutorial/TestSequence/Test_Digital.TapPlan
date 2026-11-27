@@ -2,7 +2,7 @@
 <TestPlan type="OpenTap.TestPlan">
   <Steps>
     <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
-      <Name Metadata="Step Name">Tuturial #5: Digital</Name>
+      <Name Metadata="Step Name">Tutorial #5: Digital</Name>
       <ChildTestSteps>
         <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
           <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
@@ -2457,8 +2457,8 @@
               <SelectedAct>read_test</SelectedAct>
               <PublishResults>true</PublishResults>
               <P0byte>
-                <Value>64</Value>
-                <IsEnabled>false</IsEnabled>
+                <Value>192</Value>
+                <IsEnabled>true</IsEnabled>
               </P0byte>
               <P1byte>
                 <Value>0</Value>
@@ -2541,8 +2541,8 @@
                 <IsEnabled>false</IsEnabled>
               </P0byte>
               <P1byte>
-                <Value>64</Value>
-                <IsEnabled>false</IsEnabled>
+                <Value>192</Value>
+                <IsEnabled>true</IsEnabled>
               </P1byte>
               <P0B7>
                 <Value>High</Value>
@@ -10288,7 +10288,7 @@
                 <IsEnabled>false</IsEnabled>
               </P0byte>
               <P1byte>
-                <Value>64</Value>
+                <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
               </P1byte>
               <P0B7>
@@ -15345,7 +15345,7 @@
     </TestStep>
   </Steps>
   <Package.Dependencies>
-    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="OpenTAP" Version="^9.34.0+f498d3b6" />
     <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
   </Package.Dependencies>
 </TestPlan>

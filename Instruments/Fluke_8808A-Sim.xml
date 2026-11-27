@@ -50,7 +50,7 @@
 
   <!-- IEEE-488 common -->
   <Pair command="*IDN?" response="FLUKE, 8808A (SIM), 5156556, 1.1r D2.0"/>
-  <Pair command="*RST" response=""/>
+  <Pair command="*RST" response="" ResetState="true"/>
   <Pair command="*CLS" response=""/>
   <Pair command="*TRG" response=""/>
   <Pair command="*STB?" response="16"/>
@@ -96,7 +96,8 @@
   <Pair command="FREQ2" Query="FUNC2?" QueryValue="FREQ"/>
   <Pair command="CONT2" Query="FUNC2?" QueryValue="CONT"/>
   <Pair command="DIODE2" Query="FUNC2?" QueryValue="DIODE"/>
-  <Pair command="FUNC2?" response="VDC"/>
+  <!-- Default = NONE: secondary display is off until a VDC2/FREQ2/... command selects a function (CLR2 returns to NONE). -->
+  <Pair command="FUNC2?" response="NONE"/>
 
   <!-- Range / rate / autorange / trigger -->
   <!-- InstSimulator rewrites RANGE1? to RANGE? before the lookup (FullCommandAliases), so RANGE n must
@@ -105,7 +106,6 @@
   <Pair command="RANGE" Query="RANGE?" Query2="AUTO?" QueryValue2="0"/>
   <!-- RANGE n stores its value in RANGE? (see the RANGE Pair above); default before any RANGE n.
            RANGE1? is answered through the RANGE? alias, this Pair is only kept so HasQuery("RANGE1?") stays true. -->
-  <Pair command="RANGE1?" response="AUTO"/>
   <Pair command="RANGE?" response="AUTO"/>
   <Pair command="RATE" Query="RATE?"/>
   <Pair command="RATE?" response="M"/>

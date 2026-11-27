@@ -2,7 +2,7 @@
 <TestPlan type="OpenTap.TestPlan">
   <Steps>
     <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
-      <Name Metadata="Step Name">Tuturial #2: Instruments Relays</Name>
+      <Name Metadata="Step Name">Tutorial #2: Instruments Relays</Name>
       <ChildTestSteps>
         <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
           <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
@@ -766,13 +766,13 @@
           <ChildTestSteps>
             <TestStep type="FTS_PSU.PsuSetOutput" Id="e289ef72-ff27-4aed-8083-16296c504201">
               <Psu Source="OpenTap.InstrumentSettings">PSU</Psu>
-              <ChannelName>(default)</ChannelName>
               <SetVoltageRange>false</SetVoltageRange>
-              <VoltageRangeName>(no change)</VoltageRangeName>
+              <VoltageRangeAlias></VoltageRangeAlias>
               <SetVoltage>true</SetVoltage>
               <Voltage>7</Voltage>
               <SetCurrent>true</SetCurrent>
               <Current>0.75</Current>
+              <ChannelAlias></ChannelAlias>
               <Name Metadata="Step Name">PSU Set Output</Name>
               <ChildTestSteps />
             </TestStep>
@@ -790,19 +790,19 @@
             </TestStep>
             <TestStep type="FTS_PSU.PsuOutputControl" Id="bfd12164-c5d2-4d88-ab76-111623deee47">
               <Psu Source="OpenTap.InstrumentSettings">PSU</Psu>
-              <ChannelName>(default)</ChannelName>
               <OutputState>Enable</OutputState>
               <VerifyState>true</VerifyState>
+              <ChannelAlias></ChannelAlias>
               <Name Metadata="Step Name">PSU Output Control</Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_DMM.DmmFunction" Id="576be83e-194c-41df-adee-652034d4ce01">
               <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
               <TargetDisplay>Primary</TargetDisplay>
-              <Function>DC Volt</Function>
-              <SelectedRange>Auto</SelectedRange>
-              <SelectedSpeed>Medium</SelectedSpeed>
-              <SelectedTrigger>Internal</SelectedTrigger>
+              <FunctionAlias>DCVolt</FunctionAlias>
+              <RangeAlias>Auto</RangeAlias>
+              <SpeedAlias>Medium</SpeedAlias>
+              <TriggerAlias>Internal</TriggerAlias>
               <Name Metadata="Step Name">DMM Function</Name>
               <ChildTestSteps />
             </TestStep>
@@ -838,7 +838,7 @@
               <TargetDisplay>Primary</TargetDisplay>
               <LowLimit>-0.1</LowLimit>
               <HighLimit>0.1</HighLimit>
-              <MeasuredValue>-0.00016337522</MeasuredValue>
+              <MeasuredValue>-0.000632544933</MeasuredValue>
               <MeasuredUnit>Vdc</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure Open SSR1</Name>
               <ChildTestSteps />
@@ -850,15 +850,25 @@
           <ChildTestSteps>
             <TestStep type="FTS_AWG.AwgFunction" Id="d9d17d44-aa4e-40e5-94d5-ac3eb8259c5d">
               <Awg Source="OpenTap.InstrumentSettings">AWG</Awg>
-              <Waveform>Sine</Waveform>
+              <WaveformAlias>Sine</WaveformAlias>
               <ArbWaveformName></ArbWaveformName>
               <SetFrequency>true</SetFrequency>
               <Frequency>4000</Frequency>
               <SetAmplitude>true</SetAmplitude>
               <Amplitude>1.3</Amplitude>
-              <SetOffset>false</SetOffset>
+              <SetOffset>true</SetOffset>
               <Offset>0</Offset>
+              <Channel>1</Channel>
               <Name Metadata="Step Name">AWG Function</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_AWG.AwgOutput" Id="8d62dd75-b126-467c-992e-acdf5e3e3a15">
+              <Awg Source="OpenTap.InstrumentSettings">AWG</Awg>
+              <OutputState>Enable</OutputState>
+              <LoadAlias>HighZ</LoadAlias>
+              <SyncState>No Change</SyncState>
+              <Channel>1</Channel>
+              <Name Metadata="Step Name">AWG Output</Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_AWG.AwgMeasure" Id="e4550dd1-e84f-4d33-a16d-74432fa056a6">
@@ -866,13 +876,14 @@
               <Target>Frequency</Target>
               <LowLimit>3995</LowLimit>
               <HighLimit>4005</HighLimit>
+              <Channel>1</Channel>
               <Name Metadata="Step Name">AWG Readback Measure</Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="53ddaad5-75ba-4a20-8b0f-ecdd101ebf63">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -904,8 +915,8 @@
                 <IsEnabled>false</IsEnabled>
               </TriggerType>
               <TriggerSource>
-                <Value></Value>
-                <IsEnabled>false</IsEnabled>
+                <Value>CH2</Value>
+                <IsEnabled>true</IsEnabled>
               </TriggerSource>
               <TriggerLevel>
                 <Value>0</Value>
@@ -916,8 +927,8 @@
                 <IsEnabled>false</IsEnabled>
               </TriggerSlope>
               <TriggerMode>
-                <Value></Value>
-                <IsEnabled>false</IsEnabled>
+                <Value>Auto</Value>
+                <IsEnabled>true</IsEnabled>
               </TriggerMode>
               <Name Metadata="Step Name">Scope Quick Setup for CH2</Name>
               <ChildTestSteps />
@@ -925,7 +936,7 @@
             <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="6269b14c-1a42-4c86-8e93-8db36ea17a57">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1055,7 +1066,7 @@
             </TestStep>
           </ChildTestSteps>
         </TestStep>
-        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="373f6ad7-759d-4424-8e2d-1718c296f149">
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="373f6ad7-759d-4424-8e2d-1718c296f149" OpenTap.Visibility="Visible">
           <Name Metadata="Step Name">3.0 Set DAC, LPR2 , measure ADCx</Name>
           <ChildTestSteps>
             <TestStep type="InterconnectIOBox.Analog.WriteDac" Id="e2dbcb85-a6fe-40cd-9dac-f558981ed9b3">
@@ -1288,6 +1299,20 @@
               <Name Metadata="Step Name">PWR Monitor Current, Open HPR1</Name>
               <ChildTestSteps />
             </TestStep>
+            <TestStep type="InterconnectIOBox.Analog.RelayAction" Id="feb6bd96-55da-496b-852f-30044bc3f853">
+              <IO_Instrument Source="OpenTap.InstrumentSettings">InterconnectIO</IO_Instrument>
+              <RelayLPR1>NoAction</RelayLPR1>
+              <RelayLPR2>NoAction</RelayLPR2>
+              <RelayHPR1>NoAction</RelayHPR1>
+              <RelaySSR1>NoAction</RelaySSR1>
+              <Relay5VDUT>Open_Only</Relay5VDUT>
+              <PublishResults>true</PublishResults>
+              <Dut Source="OpenTap.DutSettings">FTS_DUT</Dut>
+              <Name Metadata="Step Name">
+                <Base64>T3BlbiBSZWxheSA1Vl9VVVQg</Base64>
+              </Name>
+              <ChildTestSteps />
+            </TestStep>
           </ChildTestSteps>
         </TestStep>
       </ChildTestSteps>
@@ -1295,7 +1320,7 @@
     </TestStep>
   </Steps>
   <Package.Dependencies>
-    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="OpenTAP" Version="^9.34.0+f498d3b6" />
     <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
     <Package Name="FTS_PSU" Version="^1.0.0" />
     <Package Name="FTS_DMM" Version="^1.0.0" />

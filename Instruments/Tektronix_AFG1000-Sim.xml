@@ -21,26 +21,26 @@
   The real AFG1000 is USB-TMC, so the plugin XML has no prompts: none here either.
 -->
 <AwgSim model="Tektronix_AFG1000" prompt="" port="COM22">
-      <Protocol BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" NewLine="\n"/>
+  <Protocol BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" NewLine="\n"/>
 
-      <!-- Simulated response latency, applied on every real incoming SCPI command. Remove for instant responses. -->
-      <ResponseDelay MinMs="20" MaxMs="85" />
+  <!-- Simulated response latency, applied on every real incoming SCPI command. Remove for instant responses. -->
+  <ResponseDelay MinMs="20" MaxMs="85" />
 
-      <!-- IEEE-488 common (the AFG1000 has no SYST:REM / SYST:LOC) -->
-      <Pair command="*IDN?" response="TEKTRONIX,AFG1062 (SIM),C000001,V1.0.4"/>
-      <Pair command="*RST" response=""/>
-      <Pair command="*CLS" response=""/>
-      <Pair command="*TRG" response=""/>
-      <Pair command="*WAI" response=""/>
-      <Pair command="*OPC?" response="1"/>
-      <Pair command="*SAV" response=""/>
-      <Pair command="*RCL" response=""/>
-      <Pair command="SYST:ERR?" response='0,"No error"'/>
-      <Pair command="SYST:VERS?" response="1999.0"/>
+  <!-- IEEE-488 common (the AFG1000 has no SYST:REM / SYST:LOC) -->
+  <Pair command="*IDN?" response="TEKTRONIX,AFG1062 (SIM),C000001,V1.0.4"/>
+  <Pair command="*RST" response=""/>
+  <Pair command="*CLS" response=""/>
+  <Pair command="*TRG" response=""/>
+  <Pair command="*WAI" response=""/>
+  <Pair command="*OPC?" response="1"/>
+  <Pair command="*SAV" response=""/>
+  <Pair command="*RCL" response=""/>
+  <Pair command="SYST:ERR?" response='0,"No error"'/>
+  <Pair command="SYST:VERS?" response="1999.0"/>
 
-      <!-- Arbitrary waveform memory (edit memory EMEM and user slots) -->
-      <Pair command="DATA:CAT?" response='"EMEM","USER0"'/>
-      <Pair command="DATA:COPY" response=""/>
+  <!-- Arbitrary waveform memory (edit memory EMEM and user slots) -->
+  <Pair command="DATA:CAT?" response='"EMEM","USER0"'/>
+  <Pair command="DATA:COPY" response=""/>
 
 
   <!-- Output load impedance (AFG1000): 1 ohm to 10 kohm, default 50 ohm -->
@@ -76,164 +76,166 @@
   <Pair command="OUTP2:IMP? MIN" response="1.0000E+00"/>
   <Pair command="OUTP2:IMP? MAXimum" response="1.0000E+04"/>
   <Pair command="OUTP2:IMP? MAX" response="1.0000E+04"/>
-  
-  
-      <!-- ===================== Channel 1 ===================== -->
-      <!-- Output state / load (output starts OFF) -->
-      <Pair command="OUTP1:STAT ON" Query="OUTP1:STAT?" QueryValue="1"/>
-      <Pair command="OUTP1:STAT OFF" Query="OUTP1:STAT?" QueryValue="0"/>
-      <Pair command="OUTP1:STAT?" response="0"/>
-      <Pair command="OUTP1:IMP" Query="OUTP1:IMP?"/>
-      <Pair command="OUTP1:IMP?" response="50"/>
 
-      <!-- Function / frequency / amplitude / offset / phase / pulse / burst / sweep / modulation -->
-      <Pair command="SOUR1:FUNC" Query="SOUR1:FUNC?"/>
-      <Pair command="SOUR1:FUNC?" response="SIN"/>
-      <Pair command="SOUR1:FREQ" Query="SOUR1:FREQ?"/>
-      <Pair command="SOUR1:FREQ?" response="1000"/>
-      <Pair command="SOUR1:VOLT" Query="SOUR1:VOLT?"/>
-      <Pair command="SOUR1:VOLT?" response="1"/>
-      <Pair command="SOUR1:VOLT:OFFS" Query="SOUR1:VOLT:OFFS?"/>
-      <Pair command="SOUR1:VOLT:OFFS?" response="0"/>
-      <Pair command="SOUR1:PHAS" Query="SOUR1:PHAS?"/>
-      <Pair command="SOUR1:PHAS?" response="0"/>
-      <Pair command="SOUR1:PULS:DCYC" Query="SOUR1:PULS:DCYC?"/>
-      <Pair command="SOUR1:PULS:DCYC?" response="50"/>
-      <Pair command="SOUR1:BURS:MODE" Query="SOUR1:BURS:MODE?"/>
-      <Pair command="SOUR1:BURS:MODE?" response="TRIG"/>
-      <Pair command="SOUR1:BURS:NCYC" Query="SOUR1:BURS:NCYC?"/>
-      <Pair command="SOUR1:BURS:NCYC?" response="1"/>
-      <Pair command="SOUR1:BURS:SOUR" Query="SOUR1:BURS:SOUR?"/>
-      <Pair command="SOUR1:BURS:SOUR?" response="TIM"/>
-      <Pair command="SOUR1:SWE:SPAC" Query="SOUR1:SWE:SPAC?"/>
-      <Pair command="SOUR1:SWE:SPAC?" response="LIN"/>
-      <Pair command="SOUR1:SWE:TIME" Query="SOUR1:SWE:TIME?"/>
-      <Pair command="SOUR1:SWE:TIME?" response="1"/>
-      <Pair command="SOUR1:SWE:SOUR" Query="SOUR1:SWE:SOUR?"/>
-      <Pair command="SOUR1:SWE:SOUR?" response="TIM"/>
-      <Pair command="SOUR1:FREQ:STAR" Query="SOUR1:FREQ:STAR?"/>
-      <Pair command="SOUR1:FREQ:STAR?" response="100"/>
-      <Pair command="SOUR1:FREQ:STOP" Query="SOUR1:FREQ:STOP?"/>
-      <Pair command="SOUR1:FREQ:STOP?" response="1000"/>
-      <Pair command="SOUR1:AM:SOUR" Query="SOUR1:AM:SOUR?"/>
-      <Pair command="SOUR1:AM:SOUR?" response="INT"/>
-      <Pair command="SOUR1:AM:DEPT" Query="SOUR1:AM:DEPT?"/>
-      <Pair command="SOUR1:AM:DEPT?" response="100"/>
-      <Pair command="SOUR1:AM:INT:FUNC" Query="SOUR1:AM:INT:FUNC?"/>
-      <Pair command="SOUR1:AM:INT:FUNC?" response="SIN"/>
-      <Pair command="SOUR1:AM:INT:FREQ" Query="SOUR1:AM:INT:FREQ?"/>
-      <Pair command="SOUR1:AM:INT:FREQ?" response="100"/>
-      <Pair command="SOUR1:FM:SOUR" Query="SOUR1:FM:SOUR?"/>
-      <Pair command="SOUR1:FM:SOUR?" response="INT"/>
-      <Pair command="SOUR1:FM:DEV" Query="SOUR1:FM:DEV?"/>
-      <Pair command="SOUR1:FM:DEV?" response="100"/>
-      <Pair command="SOUR1:FM:INT:FUNC" Query="SOUR1:FM:INT:FUNC?"/>
-      <Pair command="SOUR1:FM:INT:FUNC?" response="SIN"/>
-      <Pair command="SOUR1:FM:INT:FREQ" Query="SOUR1:FM:INT:FREQ?"/>
-      <Pair command="SOUR1:FM:INT:FREQ?" response="10"/>
-      <Pair command="SOUR1:FSK:SOUR" Query="SOUR1:FSK:SOUR?"/>
-      <Pair command="SOUR1:FSK:SOUR?" response="INT"/>
-      <Pair command="SOUR1:FSK:FREQ" Query="SOUR1:FSK:FREQ?"/>
-      <Pair command="SOUR1:FSK:FREQ?" response="2000"/>
-      <Pair command="SOUR1:FSK:INT:RATE" Query="SOUR1:FSK:INT:RATE?"/>
-      <Pair command="SOUR1:FSK:INT:RATE?" response="10"/>
 
-      <!-- ON / OFF states -->
-      <Pair command="SOUR1:BURS:STAT ON" Query="SOUR1:BURS:STAT?" QueryValue="1"/>
-      <Pair command="SOUR1:BURS:STAT OFF" Query="SOUR1:BURS:STAT?" QueryValue="0"/>
-      <Pair command="SOUR1:BURS:STAT?" response="0"/>
-      <Pair command="SOUR1:AM:STAT ON" Query="SOUR1:AM:STAT?" QueryValue="1"/>
-      <Pair command="SOUR1:AM:STAT OFF" Query="SOUR1:AM:STAT?" QueryValue="0"/>
-      <Pair command="SOUR1:AM:STAT?" response="0"/>
-      <Pair command="SOUR1:FM:STAT ON" Query="SOUR1:FM:STAT?" QueryValue="1"/>
-      <Pair command="SOUR1:FM:STAT OFF" Query="SOUR1:FM:STAT?" QueryValue="0"/>
-      <Pair command="SOUR1:FM:STAT?" response="0"/>
-      <Pair command="SOUR1:FSK:STAT ON" Query="SOUR1:FSK:STAT?" QueryValue="1"/>
-      <Pair command="SOUR1:FSK:STAT OFF" Query="SOUR1:FSK:STAT?" QueryValue="0"/>
-      <Pair command="SOUR1:FSK:STAT?" response="0"/>
+  <!-- ===================== Channel 1 ===================== -->
+  <!-- Output state / load (output starts OFF) -->
+  <Pair command="OUTP1:STAT ON" Query="OUTP1:STAT?" QueryValue="1"/>
+  <Pair command="OUTP1:STAT OFF" Query="OUTP1:STAT?" QueryValue="0"/>
+  <Pair command="OUTP1:STAT?" response="0"/>
+  <Pair command="OUTP1:IMP" Query="OUTP1:IMP?"/>
+  <Pair command="OUTP1:IMP?" response="50"/>
 
-      <!-- Sweep is switched with FREQ:MODE (no SWE:STAT on the AFG1000). FIX reads back as CW -->
-      <Pair command="SOUR1:FREQ:MODE SWE" Query="SOUR1:FREQ:MODE?" QueryValue="SWE"/>
-      <Pair command="SOUR1:FREQ:MODE FIX" Query="SOUR1:FREQ:MODE?" QueryValue="CW"/>
-      <Pair command="SOUR1:FREQ:MODE?" response="CW"/>
+  <!-- Function / frequency / amplitude / offset / phase / pulse / burst / sweep / modulation.
+           Channel 1 power-on defaults = scope probe-compensation signal: 5 V (0 to 5 V) square wave, 1 kHz
+           (5 Vpp, 2.5 V offset). The output itself still starts OFF (OUTP1:STAT? below). -->
+  <Pair command="SOUR1:FUNC" Query="SOUR1:FUNC?"/>
+  <Pair command="SOUR1:FUNC?" response="SQU"/>
+  <Pair command="SOUR1:FREQ" Query="SOUR1:FREQ?"/>
+  <Pair command="SOUR1:FREQ?" response="1000"/>
+  <Pair command="SOUR1:VOLT" Query="SOUR1:VOLT?"/>
+  <Pair command="SOUR1:VOLT?" response="5"/>
+  <Pair command="SOUR1:VOLT:OFFS" Query="SOUR1:VOLT:OFFS?"/>
+  <Pair command="SOUR1:VOLT:OFFS?" response="2.5"/>
+  <Pair command="SOUR1:PHAS" Query="SOUR1:PHAS?"/>
+  <Pair command="SOUR1:PHAS?" response="0"/>
+  <Pair command="SOUR1:PULS:DCYC" Query="SOUR1:PULS:DCYC?"/>
+  <Pair command="SOUR1:PULS:DCYC?" response="50"/>
+  <Pair command="SOUR1:BURS:MODE" Query="SOUR1:BURS:MODE?"/>
+  <Pair command="SOUR1:BURS:MODE?" response="TRIG"/>
+  <Pair command="SOUR1:BURS:NCYC" Query="SOUR1:BURS:NCYC?"/>
+  <Pair command="SOUR1:BURS:NCYC?" response="1"/>
+  <Pair command="SOUR1:BURS:SOUR" Query="SOUR1:BURS:SOUR?"/>
+  <Pair command="SOUR1:BURS:SOUR?" response="TIM"/>
+  <Pair command="SOUR1:SWE:SPAC" Query="SOUR1:SWE:SPAC?"/>
+  <Pair command="SOUR1:SWE:SPAC?" response="LIN"/>
+  <Pair command="SOUR1:SWE:TIME" Query="SOUR1:SWE:TIME?"/>
+  <Pair command="SOUR1:SWE:TIME?" response="1"/>
+  <Pair command="SOUR1:SWE:SOUR" Query="SOUR1:SWE:SOUR?"/>
+  <Pair command="SOUR1:SWE:SOUR?" response="TIM"/>
+  <Pair command="SOUR1:FREQ:STAR" Query="SOUR1:FREQ:STAR?"/>
+  <Pair command="SOUR1:FREQ:STAR?" response="100"/>
+  <Pair command="SOUR1:FREQ:STOP" Query="SOUR1:FREQ:STOP?"/>
+  <Pair command="SOUR1:FREQ:STOP?" response="1000"/>
+  <Pair command="SOUR1:AM:SOUR" Query="SOUR1:AM:SOUR?"/>
+  <Pair command="SOUR1:AM:SOUR?" response="INT"/>
+  <Pair command="SOUR1:AM:DEPT" Query="SOUR1:AM:DEPT?"/>
+  <Pair command="SOUR1:AM:DEPT?" response="100"/>
+  <Pair command="SOUR1:AM:INT:FUNC" Query="SOUR1:AM:INT:FUNC?"/>
+  <Pair command="SOUR1:AM:INT:FUNC?" response="SIN"/>
+  <Pair command="SOUR1:AM:INT:FREQ" Query="SOUR1:AM:INT:FREQ?"/>
+  <Pair command="SOUR1:AM:INT:FREQ?" response="100"/>
+  <Pair command="SOUR1:FM:SOUR" Query="SOUR1:FM:SOUR?"/>
+  <Pair command="SOUR1:FM:SOUR?" response="INT"/>
+  <Pair command="SOUR1:FM:DEV" Query="SOUR1:FM:DEV?"/>
+  <Pair command="SOUR1:FM:DEV?" response="100"/>
+  <Pair command="SOUR1:FM:INT:FUNC" Query="SOUR1:FM:INT:FUNC?"/>
+  <Pair command="SOUR1:FM:INT:FUNC?" response="SIN"/>
+  <Pair command="SOUR1:FM:INT:FREQ" Query="SOUR1:FM:INT:FREQ?"/>
+  <Pair command="SOUR1:FM:INT:FREQ?" response="10"/>
+  <Pair command="SOUR1:FSK:SOUR" Query="SOUR1:FSK:SOUR?"/>
+  <Pair command="SOUR1:FSK:SOUR?" response="INT"/>
+  <Pair command="SOUR1:FSK:FREQ" Query="SOUR1:FSK:FREQ?"/>
+  <Pair command="SOUR1:FSK:FREQ?" response="2000"/>
+  <Pair command="SOUR1:FSK:INT:RATE" Query="SOUR1:FSK:INT:RATE?"/>
+  <Pair command="SOUR1:FSK:INT:RATE?" response="10"/>
 
-      <!-- ===================== Channel 2 ===================== -->
-      <!-- Output state / load (output starts OFF) -->
-      <Pair command="OUTP2:STAT ON" Query="OUTP2:STAT?" QueryValue="1"/>
-      <Pair command="OUTP2:STAT OFF" Query="OUTP2:STAT?" QueryValue="0"/>
-      <Pair command="OUTP2:STAT?" response="0"/>
-      <Pair command="OUTP2:IMP" Query="OUTP2:IMP?"/>
-      <Pair command="OUTP2:IMP?" response="50"/>
+  <!-- ON / OFF states -->
+  <Pair command="SOUR1:BURS:STAT ON" Query="SOUR1:BURS:STAT?" QueryValue="1"/>
+  <Pair command="SOUR1:BURS:STAT OFF" Query="SOUR1:BURS:STAT?" QueryValue="0"/>
+  <Pair command="SOUR1:BURS:STAT?" response="0"/>
+  <Pair command="SOUR1:AM:STAT ON" Query="SOUR1:AM:STAT?" QueryValue="1"/>
+  <Pair command="SOUR1:AM:STAT OFF" Query="SOUR1:AM:STAT?" QueryValue="0"/>
+  <Pair command="SOUR1:AM:STAT?" response="0"/>
+  <Pair command="SOUR1:FM:STAT ON" Query="SOUR1:FM:STAT?" QueryValue="1"/>
+  <Pair command="SOUR1:FM:STAT OFF" Query="SOUR1:FM:STAT?" QueryValue="0"/>
+  <Pair command="SOUR1:FM:STAT?" response="0"/>
+  <Pair command="SOUR1:FSK:STAT ON" Query="SOUR1:FSK:STAT?" QueryValue="1"/>
+  <Pair command="SOUR1:FSK:STAT OFF" Query="SOUR1:FSK:STAT?" QueryValue="0"/>
+  <Pair command="SOUR1:FSK:STAT?" response="0"/>
 
-      <!-- Function / frequency / amplitude / offset / phase / pulse / burst / sweep / modulation -->
-      <Pair command="SOUR2:FUNC" Query="SOUR2:FUNC?"/>
-      <Pair command="SOUR2:FUNC?" response="SIN"/>
-      <Pair command="SOUR2:FREQ" Query="SOUR2:FREQ?"/>
-      <Pair command="SOUR2:FREQ?" response="1000"/>
-      <Pair command="SOUR2:VOLT" Query="SOUR2:VOLT?"/>
-      <Pair command="SOUR2:VOLT?" response="1"/>
-      <Pair command="SOUR2:VOLT:OFFS" Query="SOUR2:VOLT:OFFS?"/>
-      <Pair command="SOUR2:VOLT:OFFS?" response="0"/>
-      <Pair command="SOUR2:PHAS" Query="SOUR2:PHAS?"/>
-      <Pair command="SOUR2:PHAS?" response="0"/>
-      <Pair command="SOUR2:PULS:DCYC" Query="SOUR2:PULS:DCYC?"/>
-      <Pair command="SOUR2:PULS:DCYC?" response="50"/>
-      <Pair command="SOUR2:BURS:MODE" Query="SOUR2:BURS:MODE?"/>
-      <Pair command="SOUR2:BURS:MODE?" response="TRIG"/>
-      <Pair command="SOUR2:BURS:NCYC" Query="SOUR2:BURS:NCYC?"/>
-      <Pair command="SOUR2:BURS:NCYC?" response="1"/>
-      <Pair command="SOUR2:BURS:SOUR" Query="SOUR2:BURS:SOUR?"/>
-      <Pair command="SOUR2:BURS:SOUR?" response="TIM"/>
-      <Pair command="SOUR2:SWE:SPAC" Query="SOUR2:SWE:SPAC?"/>
-      <Pair command="SOUR2:SWE:SPAC?" response="LIN"/>
-      <Pair command="SOUR2:SWE:TIME" Query="SOUR2:SWE:TIME?"/>
-      <Pair command="SOUR2:SWE:TIME?" response="1"/>
-      <Pair command="SOUR2:SWE:SOUR" Query="SOUR2:SWE:SOUR?"/>
-      <Pair command="SOUR2:SWE:SOUR?" response="TIM"/>
-      <Pair command="SOUR2:FREQ:STAR" Query="SOUR2:FREQ:STAR?"/>
-      <Pair command="SOUR2:FREQ:STAR?" response="100"/>
-      <Pair command="SOUR2:FREQ:STOP" Query="SOUR2:FREQ:STOP?"/>
-      <Pair command="SOUR2:FREQ:STOP?" response="1000"/>
-      <Pair command="SOUR2:AM:SOUR" Query="SOUR2:AM:SOUR?"/>
-      <Pair command="SOUR2:AM:SOUR?" response="INT"/>
-      <Pair command="SOUR2:AM:DEPT" Query="SOUR2:AM:DEPT?"/>
-      <Pair command="SOUR2:AM:DEPT?" response="100"/>
-      <Pair command="SOUR2:AM:INT:FUNC" Query="SOUR2:AM:INT:FUNC?"/>
-      <Pair command="SOUR2:AM:INT:FUNC?" response="SIN"/>
-      <Pair command="SOUR2:AM:INT:FREQ" Query="SOUR2:AM:INT:FREQ?"/>
-      <Pair command="SOUR2:AM:INT:FREQ?" response="100"/>
-      <Pair command="SOUR2:FM:SOUR" Query="SOUR2:FM:SOUR?"/>
-      <Pair command="SOUR2:FM:SOUR?" response="INT"/>
-      <Pair command="SOUR2:FM:DEV" Query="SOUR2:FM:DEV?"/>
-      <Pair command="SOUR2:FM:DEV?" response="100"/>
-      <Pair command="SOUR2:FM:INT:FUNC" Query="SOUR2:FM:INT:FUNC?"/>
-      <Pair command="SOUR2:FM:INT:FUNC?" response="SIN"/>
-      <Pair command="SOUR2:FM:INT:FREQ" Query="SOUR2:FM:INT:FREQ?"/>
-      <Pair command="SOUR2:FM:INT:FREQ?" response="10"/>
-      <Pair command="SOUR2:FSK:SOUR" Query="SOUR2:FSK:SOUR?"/>
-      <Pair command="SOUR2:FSK:SOUR?" response="INT"/>
-      <Pair command="SOUR2:FSK:FREQ" Query="SOUR2:FSK:FREQ?"/>
-      <Pair command="SOUR2:FSK:FREQ?" response="2000"/>
-      <Pair command="SOUR2:FSK:INT:RATE" Query="SOUR2:FSK:INT:RATE?"/>
-      <Pair command="SOUR2:FSK:INT:RATE?" response="10"/>
+  <!-- Sweep is switched with FREQ:MODE (no SWE:STAT on the AFG1000). FIX reads back as CW -->
+  <Pair command="SOUR1:FREQ:MODE SWE" Query="SOUR1:FREQ:MODE?" QueryValue="SWE"/>
+  <Pair command="SOUR1:FREQ:MODE FIX" Query="SOUR1:FREQ:MODE?" QueryValue="CW"/>
+  <Pair command="SOUR1:FREQ:MODE?" response="CW"/>
 
-      <!-- ON / OFF states -->
-      <Pair command="SOUR2:BURS:STAT ON" Query="SOUR2:BURS:STAT?" QueryValue="1"/>
-      <Pair command="SOUR2:BURS:STAT OFF" Query="SOUR2:BURS:STAT?" QueryValue="0"/>
-      <Pair command="SOUR2:BURS:STAT?" response="0"/>
-      <Pair command="SOUR2:AM:STAT ON" Query="SOUR2:AM:STAT?" QueryValue="1"/>
-      <Pair command="SOUR2:AM:STAT OFF" Query="SOUR2:AM:STAT?" QueryValue="0"/>
-      <Pair command="SOUR2:AM:STAT?" response="0"/>
-      <Pair command="SOUR2:FM:STAT ON" Query="SOUR2:FM:STAT?" QueryValue="1"/>
-      <Pair command="SOUR2:FM:STAT OFF" Query="SOUR2:FM:STAT?" QueryValue="0"/>
-      <Pair command="SOUR2:FM:STAT?" response="0"/>
-      <Pair command="SOUR2:FSK:STAT ON" Query="SOUR2:FSK:STAT?" QueryValue="1"/>
-      <Pair command="SOUR2:FSK:STAT OFF" Query="SOUR2:FSK:STAT?" QueryValue="0"/>
-      <Pair command="SOUR2:FSK:STAT?" response="0"/>
+  <!-- ===================== Channel 2 ===================== -->
+  <!-- Output state / load (output starts OFF) -->
+  <Pair command="OUTP2:STAT ON" Query="OUTP2:STAT?" QueryValue="1"/>
+  <Pair command="OUTP2:STAT OFF" Query="OUTP2:STAT?" QueryValue="0"/>
+  <Pair command="OUTP2:STAT?" response="0"/>
+  <Pair command="OUTP2:IMP" Query="OUTP2:IMP?"/>
+  <Pair command="OUTP2:IMP?" response="50"/>
 
-      <!-- Sweep is switched with FREQ:MODE (no SWE:STAT on the AFG1000). FIX reads back as CW -->
-      <Pair command="SOUR2:FREQ:MODE SWE" Query="SOUR2:FREQ:MODE?" QueryValue="SWE"/>
-      <Pair command="SOUR2:FREQ:MODE FIX" Query="SOUR2:FREQ:MODE?" QueryValue="CW"/>
-      <Pair command="SOUR2:FREQ:MODE?" response="CW"/>
+  <!-- Function / frequency / amplitude / offset / phase / pulse / burst / sweep / modulation -->
+  <Pair command="SOUR2:FUNC" Query="SOUR2:FUNC?"/>
+  <Pair command="SOUR2:FUNC?" response="SIN"/>
+  <Pair command="SOUR2:FREQ" Query="SOUR2:FREQ?"/>
+  <Pair command="SOUR2:FREQ?" response="1000"/>
+  <Pair command="SOUR2:VOLT" Query="SOUR2:VOLT?"/>
+  <Pair command="SOUR2:VOLT?" response="1"/>
+  <Pair command="SOUR2:VOLT:OFFS" Query="SOUR2:VOLT:OFFS?"/>
+  <Pair command="SOUR2:VOLT:OFFS?" response="0"/>
+  <Pair command="SOUR2:PHAS" Query="SOUR2:PHAS?"/>
+  <Pair command="SOUR2:PHAS?" response="0"/>
+  <Pair command="SOUR2:PULS:DCYC" Query="SOUR2:PULS:DCYC?"/>
+  <Pair command="SOUR2:PULS:DCYC?" response="50"/>
+  <Pair command="SOUR2:BURS:MODE" Query="SOUR2:BURS:MODE?"/>
+  <Pair command="SOUR2:BURS:MODE?" response="TRIG"/>
+  <Pair command="SOUR2:BURS:NCYC" Query="SOUR2:BURS:NCYC?"/>
+  <Pair command="SOUR2:BURS:NCYC?" response="1"/>
+  <Pair command="SOUR2:BURS:SOUR" Query="SOUR2:BURS:SOUR?"/>
+  <Pair command="SOUR2:BURS:SOUR?" response="TIM"/>
+  <Pair command="SOUR2:SWE:SPAC" Query="SOUR2:SWE:SPAC?"/>
+  <Pair command="SOUR2:SWE:SPAC?" response="LIN"/>
+  <Pair command="SOUR2:SWE:TIME" Query="SOUR2:SWE:TIME?"/>
+  <Pair command="SOUR2:SWE:TIME?" response="1"/>
+  <Pair command="SOUR2:SWE:SOUR" Query="SOUR2:SWE:SOUR?"/>
+  <Pair command="SOUR2:SWE:SOUR?" response="TIM"/>
+  <Pair command="SOUR2:FREQ:STAR" Query="SOUR2:FREQ:STAR?"/>
+  <Pair command="SOUR2:FREQ:STAR?" response="100"/>
+  <Pair command="SOUR2:FREQ:STOP" Query="SOUR2:FREQ:STOP?"/>
+  <Pair command="SOUR2:FREQ:STOP?" response="1000"/>
+  <Pair command="SOUR2:AM:SOUR" Query="SOUR2:AM:SOUR?"/>
+  <Pair command="SOUR2:AM:SOUR?" response="INT"/>
+  <Pair command="SOUR2:AM:DEPT" Query="SOUR2:AM:DEPT?"/>
+  <Pair command="SOUR2:AM:DEPT?" response="100"/>
+  <Pair command="SOUR2:AM:INT:FUNC" Query="SOUR2:AM:INT:FUNC?"/>
+  <Pair command="SOUR2:AM:INT:FUNC?" response="SIN"/>
+  <Pair command="SOUR2:AM:INT:FREQ" Query="SOUR2:AM:INT:FREQ?"/>
+  <Pair command="SOUR2:AM:INT:FREQ?" response="100"/>
+  <Pair command="SOUR2:FM:SOUR" Query="SOUR2:FM:SOUR?"/>
+  <Pair command="SOUR2:FM:SOUR?" response="INT"/>
+  <Pair command="SOUR2:FM:DEV" Query="SOUR2:FM:DEV?"/>
+  <Pair command="SOUR2:FM:DEV?" response="100"/>
+  <Pair command="SOUR2:FM:INT:FUNC" Query="SOUR2:FM:INT:FUNC?"/>
+  <Pair command="SOUR2:FM:INT:FUNC?" response="SIN"/>
+  <Pair command="SOUR2:FM:INT:FREQ" Query="SOUR2:FM:INT:FREQ?"/>
+  <Pair command="SOUR2:FM:INT:FREQ?" response="10"/>
+  <Pair command="SOUR2:FSK:SOUR" Query="SOUR2:FSK:SOUR?"/>
+  <Pair command="SOUR2:FSK:SOUR?" response="INT"/>
+  <Pair command="SOUR2:FSK:FREQ" Query="SOUR2:FSK:FREQ?"/>
+  <Pair command="SOUR2:FSK:FREQ?" response="2000"/>
+  <Pair command="SOUR2:FSK:INT:RATE" Query="SOUR2:FSK:INT:RATE?"/>
+  <Pair command="SOUR2:FSK:INT:RATE?" response="10"/>
+
+  <!-- ON / OFF states -->
+  <Pair command="SOUR2:BURS:STAT ON" Query="SOUR2:BURS:STAT?" QueryValue="1"/>
+  <Pair command="SOUR2:BURS:STAT OFF" Query="SOUR2:BURS:STAT?" QueryValue="0"/>
+  <Pair command="SOUR2:BURS:STAT?" response="0"/>
+  <Pair command="SOUR2:AM:STAT ON" Query="SOUR2:AM:STAT?" QueryValue="1"/>
+  <Pair command="SOUR2:AM:STAT OFF" Query="SOUR2:AM:STAT?" QueryValue="0"/>
+  <Pair command="SOUR2:AM:STAT?" response="0"/>
+  <Pair command="SOUR2:FM:STAT ON" Query="SOUR2:FM:STAT?" QueryValue="1"/>
+  <Pair command="SOUR2:FM:STAT OFF" Query="SOUR2:FM:STAT?" QueryValue="0"/>
+  <Pair command="SOUR2:FM:STAT?" response="0"/>
+  <Pair command="SOUR2:FSK:STAT ON" Query="SOUR2:FSK:STAT?" QueryValue="1"/>
+  <Pair command="SOUR2:FSK:STAT OFF" Query="SOUR2:FSK:STAT?" QueryValue="0"/>
+  <Pair command="SOUR2:FSK:STAT?" response="0"/>
+
+  <!-- Sweep is switched with FREQ:MODE (no SWE:STAT on the AFG1000). FIX reads back as CW -->
+  <Pair command="SOUR2:FREQ:MODE SWE" Query="SOUR2:FREQ:MODE?" QueryValue="SWE"/>
+  <Pair command="SOUR2:FREQ:MODE FIX" Query="SOUR2:FREQ:MODE?" QueryValue="CW"/>
+  <Pair command="SOUR2:FREQ:MODE?" response="CW"/>
 
 </AwgSim>

@@ -2,7 +2,7 @@
 <TestPlan type="OpenTap.TestPlan">
   <Steps>
     <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
-      <Name Metadata="Step Name">Tuturial #7: Communication</Name>
+      <Name Metadata="Step Name">Tutorial #7: Communication</Name>
       <ChildTestSteps>
         <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
           <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
@@ -761,7 +761,7 @@
           <Name Metadata="Step Name">Dialog to Select DUT</Name>
           <ChildTestSteps />
         </TestStep>
-        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="373f6ad7-759d-4424-8e2d-1718c296f149">
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="373f6ad7-759d-4424-8e2d-1718c296f149" OpenTap.Visibility="Visible">
           <Name Metadata="Step Name">I2C Validation</Name>
           <ChildTestSteps>
             <TestStep type="InterconnectIOBox.Communication.ItcCfg" Id="0073d699-97a8-4752-976c-595c782f05a0">
@@ -866,7 +866,7 @@
               <SelectedCom>I2C</SelectedCom>
               <NumericMode>true</NumericMode>
               <StringMode>false</StringMode>
-              <WriteRegister>0</WriteRegister>
+              <WriteRegister>8</WriteRegister>
               <WriteData>4660</WriteData>
               <ReadRegister>0</ReadRegister>
               <ExpectedRead>0</ExpectedRead>
@@ -885,7 +885,7 @@
               <StringMode>false</StringMode>
               <WriteRegister>0</WriteRegister>
               <WriteData>55</WriteData>
-              <ReadRegister>0</ReadRegister>
+              <ReadRegister>8</ReadRegister>
               <ExpectedRead>60875</ExpectedRead>
               <WriteDataStr />
               <ExpectedReadStr />
@@ -1084,7 +1084,7 @@
     </TestStep>
   </Steps>
   <Package.Dependencies>
-    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="OpenTAP" Version="^9.34.0+f498d3b6" />
     <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
   </Package.Dependencies>
 </TestPlan>

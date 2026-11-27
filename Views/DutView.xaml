@@ -75,17 +75,12 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
+                            <!-- Same pill style as the Restart button: dull red while the fault is off,
+                                 bright red and pulsing while it is injected (Active). -->
                             <Button Content="{Binding Label}" Margin="0,0,6,0"
+                                    Style="{StaticResource FaultPillButton}"
                                     Command="{Binding DataContext.ToggleFaultCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                    CommandParameter="{Binding}">
-                                <Button.Style>
-                                    <MultiBinding Converter="{StaticResource BoolToStyleMultiConverter}">
-                                        <Binding Path="Active"/>
-                                        <Binding Source="{StaticResource FaultButton}"/>
-                                        <Binding Source="{StaticResource ClearFaultButton}"/>
-                                    </MultiBinding>
-                                </Button.Style>
-                            </Button>
+                                    CommandParameter="{Binding}"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>

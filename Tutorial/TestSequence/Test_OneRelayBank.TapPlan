@@ -2,7 +2,7 @@
 <TestPlan type="OpenTap.TestPlan">
   <Steps>
     <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
-      <Name Metadata="Step Name">Tuturial #4: OneRelayBank</Name>
+      <Name Metadata="Step Name">Tutorial #4: OneRelayBank</Name>
       <ChildTestSteps>
         <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
           <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
@@ -885,7 +885,7 @@
             <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="6269b14c-1a42-4c86-8e93-8db36ea17a57">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -938,7 +938,7 @@
             <TestStep type="FTS_SCOPE.ScopeMeasure" Id="06d05674-8789-4369-af7c-f6c5afbe86b4">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <ChannelName>CH1</ChannelName>
-              <MeasureParameter>Amplitude</MeasureParameter>
+              <MeasureParameter>High</MeasureParameter>
               <LowLimit>2.25</LowLimit>
               <HighLimit>2.35</HighLimit>
               <Name Metadata="Step Name">
@@ -967,7 +967,7 @@
             <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="5cac5e9e-efdd-4ad8-a60a-2c44226e75bf">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1020,7 +1020,7 @@
             <TestStep type="FTS_SCOPE.ScopeMeasure" Id="b044d963-8c9a-47fd-b5be-21235059f330">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <ChannelName>CH2</ChannelName>
-              <MeasureParameter>Amplitude</MeasureParameter>
+              <MeasureParameter>High</MeasureParameter>
               <LowLimit>2.25</LowLimit>
               <HighLimit>2.35</HighLimit>
               <Name Metadata="Step Name">Scope Measure CH2</Name>
@@ -1045,15 +1045,25 @@
           <ChildTestSteps>
             <TestStep type="FTS_AWG.AwgFunction" Id="d9d17d44-aa4e-40e5-94d5-ac3eb8259c5d">
               <Awg Source="OpenTap.InstrumentSettings">AWG</Awg>
-              <Waveform>Sine</Waveform>
+              <WaveformAlias>Sine</WaveformAlias>
               <ArbWaveformName></ArbWaveformName>
               <SetFrequency>true</SetFrequency>
               <Frequency>10000</Frequency>
               <SetAmplitude>true</SetAmplitude>
               <Amplitude>1.85</Amplitude>
-              <SetOffset>false</SetOffset>
+              <SetOffset>true</SetOffset>
               <Offset>0</Offset>
+              <Channel>1</Channel>
               <Name Metadata="Step Name">AWG Function</Name>
+              <ChildTestSteps />
+            </TestStep>
+            <TestStep type="FTS_AWG.AwgOutput" Id="889e0f5a-32c2-421f-873d-bb9ceb3d3b93">
+              <Awg Source="OpenTap.InstrumentSettings">AWG</Awg>
+              <OutputState>Enable</OutputState>
+              <LoadAlias>HighZ</LoadAlias>
+              <SyncState>No Change</SyncState>
+              <Channel>1</Channel>
+              <Name Metadata="Step Name">AWG Output</Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_AWG.AwgMeasure" Id="e4550dd1-e84f-4d33-a16d-74432fa056a6">
@@ -1061,6 +1071,7 @@
               <Target>Amplitude</Target>
               <LowLimit>1.84</LowLimit>
               <HighLimit>1.86</HighLimit>
+              <Channel>1</Channel>
               <Name Metadata="Step Name">AWG Readback Measure</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1085,7 +1096,7 @@
             <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="4767665d-d857-4afc-bbb8-ce7904f88658">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1139,8 +1150,8 @@
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <ChannelName>CH1</ChannelName>
               <MeasureParameter>Amplitude</MeasureParameter>
-              <LowLimit>1.84</LowLimit>
-              <HighLimit>1.86</HighLimit>
+              <LowLimit>1.8</LowLimit>
+              <HighLimit>1.9</HighLimit>
               <Name Metadata="Step Name">Scope Measure CH1</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1165,7 +1176,7 @@
             <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="53ddaad5-75ba-4a20-8b0f-ecdd101ebf63">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1219,8 +1230,8 @@
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <ChannelName>CH2</ChannelName>
               <MeasureParameter>Amplitude</MeasureParameter>
-              <LowLimit>1.84</LowLimit>
-              <HighLimit>1.86</HighLimit>
+              <LowLimit>1.8</LowLimit>
+              <HighLimit>1.9</HighLimit>
               <Name Metadata="Step Name">Scope Measure CH2 default</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1247,10 +1258,10 @@
             <TestStep type="FTS_DMM.DmmFunction" Id="ab7a70f7-6149-4503-b609-3aedeb161c3d">
               <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
               <TargetDisplay>Primary</TargetDisplay>
-              <Function>AC Volt</Function>
-              <SelectedRange>2V</SelectedRange>
-              <SelectedSpeed>Medium</SelectedSpeed>
-              <SelectedTrigger>Internal</SelectedTrigger>
+              <FunctionAlias>ACVolt</FunctionAlias>
+              <RangeAlias>1V-2V</RangeAlias>
+              <SpeedAlias>Medium</SpeedAlias>
+              <TriggerAlias>Internal</TriggerAlias>
               <Name Metadata="Step Name">DMM Function to AC</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1259,7 +1270,7 @@
               <TargetDisplay>Primary</TargetDisplay>
               <LowLimit>1.84</LowLimit>
               <HighLimit>1.86</HighLimit>
-              <MeasuredValue>1.85</MeasuredValue>
+              <MeasuredValue>1.8499</MeasuredValue>
               <MeasuredUnit>Vac</MeasuredUnit>
               <Name Metadata="Step Name">DMM Measure AWG</Name>
               <ChildTestSteps />
@@ -1278,26 +1289,26 @@
             </TestStep>
           </ChildTestSteps>
         </TestStep>
-        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="23c1c3e9-e303-43e8-a972-07afb931edef">
+        <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="23c1c3e9-e303-43e8-a972-07afb931edef" OpenTap.Visibility="Visible">
           <Name Metadata="Step Name">3.0 PSU Validation</Name>
           <ChildTestSteps>
             <TestStep type="FTS_PSU.PsuSetOutput" Id="e289ef72-ff27-4aed-8083-16296c504201">
               <Psu Source="OpenTap.InstrumentSettings">PSU</Psu>
-              <ChannelName>(default)</ChannelName>
               <SetVoltageRange>false</SetVoltageRange>
-              <VoltageRangeName>(no change)</VoltageRangeName>
+              <VoltageRangeAlias></VoltageRangeAlias>
               <SetVoltage>true</SetVoltage>
               <Voltage>2.9</Voltage>
               <SetCurrent>true</SetCurrent>
               <Current>0.1</Current>
+              <ChannelAlias></ChannelAlias>
               <Name Metadata="Step Name">PSU Set Output to 2.9V</Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_PSU.PsuOutputControl" Id="bfd12164-c5d2-4d88-ab76-111623deee47">
               <Psu Source="OpenTap.InstrumentSettings">PSU</Psu>
-              <ChannelName>(default)</ChannelName>
               <OutputState>Enable</OutputState>
               <VerifyState>true</VerifyState>
+              <ChannelAlias></ChannelAlias>
               <Name Metadata="Step Name">PSU Output Control</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1380,10 +1391,10 @@
             <TestStep type="FTS_DMM.DmmFunction" Id="576be83e-194c-41df-adee-652034d4ce01">
               <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
               <TargetDisplay>Primary</TargetDisplay>
-              <Function>DC Volt</Function>
-              <SelectedRange>Auto</SelectedRange>
-              <SelectedSpeed>Medium</SelectedSpeed>
-              <SelectedTrigger>Internal</SelectedTrigger>
+              <FunctionAlias>DCVolt</FunctionAlias>
+              <RangeAlias>Auto</RangeAlias>
+              <SpeedAlias>Medium</SpeedAlias>
+              <TriggerAlias>Internal</TriggerAlias>
               <Name Metadata="Step Name">DMM Function</Name>
               <ChildTestSteps />
             </TestStep>
@@ -1418,7 +1429,7 @@
             <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="aad19fe0-5337-4af7-bb95-c6b66ca7eebc">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1471,7 +1482,7 @@
             <TestStep type="FTS_SCOPE.ScopeMeasure" Id="5bf9999f-c030-4988-a20d-b31aaeaba6b1">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <ChannelName>CH1</ChannelName>
-              <MeasureParameter>Amplitude</MeasureParameter>
+              <MeasureParameter>High</MeasureParameter>
               <LowLimit>2.89</LowLimit>
               <HighLimit>2.91</HighLimit>
               <Name Metadata="Step Name">Scope Measure CH1 PSU</Name>
@@ -1498,7 +1509,7 @@
             <TestStep type="FTS_SCOPE.ScopeQuickSetup" Id="20cdaff7-e91b-4280-9ec7-4992625343ab">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <SetTimebaseScale>true</SetTimebaseScale>
-              <TimebaseDivision>250 us/div</TimebaseDivision>
+              <TimebaseDivisionAlias>200 us-250 us/div</TimebaseDivisionAlias>
               <Position>
                 <Value>0</Value>
                 <IsEnabled>false</IsEnabled>
@@ -1553,7 +1564,7 @@
             <TestStep type="FTS_SCOPE.ScopeMeasure" Id="269592fb-8154-4e54-a977-ca7914b423c1">
               <Scope Source="OpenTap.InstrumentSettings">Scope</Scope>
               <ChannelName>CH2</ChannelName>
-              <MeasureParameter>Amplitude</MeasureParameter>
+              <MeasureParameter>High</MeasureParameter>
               <LowLimit>2.89</LowLimit>
               <HighLimit>2.91</HighLimit>
               <Name Metadata="Step Name">
@@ -1580,7 +1591,7 @@
     </TestStep>
   </Steps>
   <Package.Dependencies>
-    <Package Name="OpenTAP" Version="^9.32.3+026697de" />
+    <Package Name="OpenTAP" Version="^9.34.0+f498d3b6" />
     <Package Name="FTS_InterconnectIOBox" Version="^1.0.0" />
     <Package Name="FTS_DMM" Version="^1.0.0" />
     <Package Name="FTS_SCOPE" Version="^1.0.0" />

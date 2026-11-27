@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Specialized;
 using System.Text;
 using System.Windows;
@@ -10,7 +11,21 @@ namespace FTS_Simulator
     {
         public MainWindow()
         {
-            InitializeComponent();
+            // MainViewModel is created by MainWindow.xaml (DataContext), so a configuration problem
+            // (e.g. no enabled AWG in SimulationSetup.xml) surfaces here as a XamlParseException.
+            // Show the real cause instead of the crash, then quit: the simulator cannot run without it.
+            try
+            {
+                InitializeComponent();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.GetBaseException().Message + "\n\nFix Instruments\\SimulationSetup.xml and start the simulator again.",
+                    "FTS Simulator - configuration error", MessageBoxButton.OK, MessageBoxImage.Error);
+                Environment.Exit(1);
+            }
+
             Title = AppInfo.Title;
             Loaded += MainWindow_Loaded;
             Closing += MainWindow_Closing;
@@ -34,6 +49,10 @@ namespace FTS_Simulator
             if (DataContext is MainViewModel vm)
                 vm.Shutdown();
         }
+
+        // Restarts the simulator so the instrument selection saved in SimulationSetup.xml is applied.
+        private void RestartSimulator_Click(object sender, RoutedEventArgs e) =>
+            InstrumentPicker.Restart();
 
         /// <summary>
         /// Wired from MainWindow.xaml via a CommandBinding on LogListView

@@ -4,7 +4,10 @@
   Simulator profile for InstSimulator (com0com serial loopback).
 
   COVERAGE: IEEE-488/system common, CONF:xxx function select for all 10 functions,
-  per-function range/NPLC/autorange, trigger source, INIT/READ?/FETC?.
+  per-function range/NPLC/autorange, trigger source, INIT/READ?/FETC?, math (null / dB /
+  dBm / limit / average), measurement configuration, display, beeper, status registers.
+  CONF? answers the bare function token (VOLT:DC ...), the same text as the DMM definition's
+  ScpiValue (a real 34401A answers e.g. "VOLT +1.000000E+01,+1.000000E-03").
 
   ADJUST "port" BELOW to match the com0com virtual COM port pair you have
   reserved for this instrument (the OpenTAP driver connects to the other
@@ -20,26 +23,64 @@
        this element for instant (0 ms) responses, as before. -->
   <ResponseDelay MinMs="20" MaxMs="85" />
 
+  <!-- Dialect: what DmmViewModel needs to know about this model (see Fluke_8808A-Sim.xml).
+       READ? is the reading query; the live DUT wiring (short HI-LO etc.) overrides it. -->
+  <Dialect>
+    <Queries Func="CONF?" Measure="READ?,FETC?"
+             Trigger="TRIG:SOUR?" Range="SENS:{Sense}:RANG?" AutoRange="SENS:{Sense}:RANG:AUTO?" Rate="SENS:{Sense}:NPLC?"/>
+    <Func Id="VOLT:DC" Sense="VOLT:DC" Unit="V" Kind="Voltage"/>
+    <Func Id="VOLT:AC" Sense="VOLT:AC" Unit="V" Kind="Voltage"/>
+    <Func Id="CURR:DC" Sense="CURR:DC" Unit="A" Kind="Current"/>
+    <Func Id="CURR:AC" Sense="CURR:AC" Unit="A" Kind="Current"/>
+    <Func Id="RES"     Sense="RES"     Unit="&#937;" Kind="Resistance"/>
+    <Func Id="FRES"    Sense="FRES"    Unit="&#937;" Kind="Resistance"/>
+    <Func Id="FREQ"    Unit="Hz"/>
+    <Func Id="PER"     Unit="s"/>
+    <Func Id="CONT"    Unit=""/>
+    <Func Id="DIOD"    Unit="V"  Kind="Voltage"/>
+  </Dialect>
+
       <!-- IEEE-488 / system common -->
       <Pair command="*IDN?" response="HEWLETT-PACKARD,34401A (SIM),0,11-5-2"/>
-      <Pair command="*RST" response=""/>
+      <Pair command="*RST" response="" ResetState="true"/>
       <Pair command="*CLS" response=""/>
       <Pair command="*OPC?" response="1"/>
       <Pair command="SYST:ERR?" response='+0,"No error"'/>
       <Pair command="SYST:REM" response=""/>
       <Pair command="SYST:LOC" response=""/>
+      <Pair command="SYST:RWL" response=""/>
+      <Pair command="SYST:VERS?" response="1994.0"/>
+      <Pair command="ROUT:TERM?" response="FRON"/>
+      <Pair command="*TRG" response=""/>
+      <Pair command="*OPC" response=""/>
+      <Pair command="*STB?" response="0"/>
+      <Pair command="*ESR?" response="0"/>
+      <Pair command="*TST?" response="0"/>
+      <Pair command="*SRE" Query="*SRE?"/>
+      <Pair command="*SRE?" response="0"/>
+      <Pair command="*ESE" Query="*ESE?"/>
+      <Pair command="*ESE?" response="0"/>
+      <Pair command="*PSC" Query="*PSC?"/>
+      <Pair command="*PSC?" response="1"/>
+      <Pair command="STAT:PRES" response=""/>
+      <Pair command="STAT:QUES:ENAB" Query="STAT:QUES:ENAB?"/>
+      <Pair command="STAT:QUES:ENAB?" response="0"/>
+      <Pair command="STAT:QUES:EVEN?" response="0"/>
+      <Pair command="STAT:QUES:COND?" response="0"/>
+  <!-- Power-on function: DC volts (replaced by the value of the last CONF:xxx command) -->
+  <Pair command="CONF?" response="VOLT:DC"/>
 
       <!-- Function selection (CONF:xxx) — updates FUNC? readback -->
-      <Pair command="CONF:VOLT:DC" Query="CONF?" QueryValue='"VOLT:DC"'/>
-      <Pair command="CONF:VOLT:AC" Query="CONF?" QueryValue='"VOLT:AC"'/>
-      <Pair command="CONF:CURR:DC" Query="CONF?" QueryValue='"CURR:DC"'/>
-      <Pair command="CONF:CURR:AC" Query="CONF?" QueryValue='"CURR:AC"'/>
-      <Pair command="CONF:RES" Query="CONF?" QueryValue='"RES"'/>
-      <Pair command="CONF:FRES" Query="CONF?" QueryValue='"FRES"'/>
-      <Pair command="CONF:FREQ" Query="CONF?" QueryValue='"FREQ"'/>
-      <Pair command="CONF:PER" Query="CONF?" QueryValue='"PER"'/>
-      <Pair command="CONF:CONT" Query="CONF?" QueryValue='"CONT"'/>
-      <Pair command="CONF:DIOD" Query="CONF?" QueryValue='"DIOD"'/>
+      <Pair command="CONF:VOLT:DC" Query="CONF?" QueryValue="VOLT:DC"/>
+      <Pair command="CONF:VOLT:AC" Query="CONF?" QueryValue="VOLT:AC"/>
+      <Pair command="CONF:CURR:DC" Query="CONF?" QueryValue="CURR:DC"/>
+      <Pair command="CONF:CURR:AC" Query="CONF?" QueryValue="CURR:AC"/>
+      <Pair command="CONF:RES" Query="CONF?" QueryValue="RES"/>
+      <Pair command="CONF:FRES" Query="CONF?" QueryValue="FRES"/>
+      <Pair command="CONF:FREQ" Query="CONF?" QueryValue="FREQ"/>
+      <Pair command="CONF:PER" Query="CONF?" QueryValue="PER"/>
+      <Pair command="CONF:CONT" Query="CONF?" QueryValue="CONT"/>
+      <Pair command="CONF:DIOD" Query="CONF?" QueryValue="DIOD"/>
  
 
       <!-- Per-function range / NPLC rate / autorange -->
@@ -92,4 +133,75 @@
       <Pair command="INIT" response=""/>
       <Pair command="READ?" response="{RAND}"/>
       <Pair command="FETC?" response="{RAND}"/>
+
+      <!-- Trigger configuration (TRIG:SOUR IMM|BUS|EXT is echoed back by the generic pair above) -->
+      <Pair command="TRIG:DEL" Query="TRIG:DEL?"/>
+      <Pair command="TRIG:DEL?" response="0.1"/>
+      <Pair command="TRIG:DEL:AUTO ON" Query="TRIG:DEL:AUTO?" QueryValue="1"/>
+      <Pair command="TRIG:DEL:AUTO OFF" Query="TRIG:DEL:AUTO?" QueryValue="0"/>
+      <Pair command="TRIG:DEL:AUTO?" response="1"/>
+      <Pair command="SAMP:COUN" Query="SAMP:COUN?"/>
+      <Pair command="SAMP:COUN?" response="1"/>
+      <Pair command="TRIG:COUN" Query="TRIG:COUN?"/>
+      <Pair command="TRIG:COUN INF" Query="TRIG:COUN?" QueryValue="9.9E+37"/>
+      <Pair command="TRIG:COUN?" response="1"/>
+      <Pair command="DATA:POIN?" response="0"/>
+
+      <!-- Math: CALC:FUNC NULL|DB|DBM|AVER|LIM and CALC:STAT ON|OFF (":CALC:STAT ON" after ';' is handled by the simulator) -->
+      <Pair command="CALC:FUNC NULL" Query="CALC:FUNC?" QueryValue="NULL"/>
+      <Pair command="CALC:FUNC DB" Query="CALC:FUNC?" QueryValue="DB"/>
+      <Pair command="CALC:FUNC DBM" Query="CALC:FUNC?" QueryValue="DBM"/>
+      <Pair command="CALC:FUNC AVER" Query="CALC:FUNC?" QueryValue="AVER"/>
+      <Pair command="CALC:FUNC AVERAGE" Query="CALC:FUNC?" QueryValue="AVER"/>
+      <Pair command="CALC:FUNC LIM" Query="CALC:FUNC?" QueryValue="LIM"/>
+      <Pair command="CALC:FUNC LIMIT" Query="CALC:FUNC?" QueryValue="LIM"/>
+      <Pair command="CALC:FUNC?" response="NULL"/>
+      <Pair command="CALC:STAT ON" Query="CALC:STAT?" QueryValue="1"/>
+      <Pair command="CALC:STAT OFF" Query="CALC:STAT?" QueryValue="0"/>
+      <Pair command="CALC:STAT?" response="0"/>
+      <Pair command="CALC:NULL:OFFS" Query="CALC:NULL:OFFS?"/>
+      <Pair command="CALC:NULL:OFFS?" response="0"/>
+      <Pair command="CALC:DB:REF" Query="CALC:DB:REF?"/>
+      <Pair command="CALC:DB:REF?" response="0"/>
+      <Pair command="CALC:DBM:REF" Query="CALC:DBM:REF?"/>
+      <Pair command="CALC:DBM:REF?" response="600"/>
+      <Pair command="CALC:LIM:LOW" Query="CALC:LIM:LOW?"/>
+      <Pair command="CALC:LIM:LOW?" response="0"/>
+      <Pair command="CALC:LIM:UPP" Query="CALC:LIM:UPP?"/>
+      <Pair command="CALC:LIM:UPP?" response="0"/>
+      <Pair command="CALC:AVER:MIN?" response="0"/>
+      <Pair command="CALC:AVER:MAX?" response="0"/>
+      <Pair command="CALC:AVER:AVER?" response="0"/>
+      <Pair command="CALC:AVER:COUN?" response="1"/>
+
+      <!-- Measurement configuration -->
+      <Pair command="SENS:ZERO:AUTO ON" Query="SENS:ZERO:AUTO?" QueryValue="1"/>
+      <Pair command="SENS:ZERO:AUTO OFF" Query="SENS:ZERO:AUTO?" QueryValue="0"/>
+      <Pair command="SENS:ZERO:AUTO ONCE" Query="SENS:ZERO:AUTO?" QueryValue="0"/>
+      <Pair command="SENS:ZERO:AUTO?" response="1"/>
+      <Pair command="INP:IMP:AUTO ON" Query="INP:IMP:AUTO?" QueryValue="1"/>
+      <Pair command="INP:IMP:AUTO OFF" Query="INP:IMP:AUTO?" QueryValue="0"/>
+      <Pair command="INP:IMP:AUTO?" response="0"/>
+      <Pair command="SENS:DET:BAND" Query="SENS:DET:BAND?"/>
+      <Pair command="SENS:DET:BAND?" response="20"/>
+      <Pair command="SENS:FREQ:APER" Query="SENS:FREQ:APER?"/>
+      <Pair command="SENS:FREQ:APER?" response="0.1"/>
+      <Pair command="SENS:PER:APER" Query="SENS:PER:APER?"/>
+      <Pair command="SENS:PER:APER?" response="0.1"/>
+      <Pair command="SENS:FREQ:VOLT:RANG" Query="SENS:FREQ:VOLT:RANG?"/>
+      <Pair command="SENS:FREQ:VOLT:RANG?" response="10"/>
+      <Pair command="SENS:PER:VOLT:RANG" Query="SENS:PER:VOLT:RANG?"/>
+      <Pair command="SENS:PER:VOLT:RANG?" response="10"/>
+
+      <!-- Display / beeper -->
+      <Pair command="DISP ON" Query="DISP?" QueryValue="1"/>
+      <Pair command="DISP OFF" Query="DISP?" QueryValue="0"/>
+      <Pair command="DISP?" response="1"/>
+      <Pair command="DISP:TEXT:CLE" Query="DISP:TEXT?" QueryValue='""'/>
+      <Pair command="DISP:TEXT" Query="DISP:TEXT?"/>
+      <Pair command="DISP:TEXT?" response='""'/>
+      <Pair command="SYST:BEEP" response=""/>
+      <Pair command="SYST:BEEP:STAT ON" Query="SYST:BEEP:STAT?" QueryValue="1"/>
+      <Pair command="SYST:BEEP:STAT OFF" Query="SYST:BEEP:STAT?" QueryValue="0"/>
+      <Pair command="SYST:BEEP:STAT?" response="1"/>
 </DmmSim>

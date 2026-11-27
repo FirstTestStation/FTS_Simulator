@@ -92,7 +92,7 @@ namespace FTS_Simulator.ViewModels
     public class TelecomParamVm : ViewModelBase
     {
         public string Label { get; set; } = "";
-        private string _value = "";
+        private string _value = "—";
         public string Value { get => _value; set => SetField(ref _value, value); }
     }
 
@@ -370,6 +370,9 @@ namespace FTS_Simulator.ViewModels
 
         // ── Live refresh ────────────────────────────────────────────────
 
+        /// <summary>Silence from the real SCPI master after which the Telecom / Analog values are cleared.</summary>
+        private static readonly TimeSpan MasterIdleTimeout = TimeSpan.FromSeconds(10);
+
         private void RefreshAll()
         {
             foreach (var bank in RelayBanks)
@@ -450,6 +453,11 @@ namespace FTS_Simulator.ViewModels
                     s.IsActive = OutputOn;
             }
 
+            // The master (OpenTAP) is considered gone once it has been silent for MasterIdleTimeout: the values it last
+            // set or received are forgotten, so the Telecom / Analog read-outs go back to "—" instead of staying forever.
+            if (_sim.LastExternalCommandUtc is DateTime lastCmd && DateTime.UtcNow - lastCmd > MasterIdleTimeout)
+                _sim.ClearLastResponses();
+
             foreach (var bus in TelecomBuses)
             {
                 if (TryQuery($"COM:INITIALIZE:STATUS? {bus.Name}", out var v))
@@ -460,8 +468,7 @@ namespace FTS_Simulator.ViewModels
                 if (TelecomParamDefs.TryGetValue(bus.Name, out var defs))
                 {
                     for (int i = 0; i < defs.Length && i < bus.Params.Count; i++)
-                        if (_sim.TryPeekLastResponse(defs[i].Query, out var pv))
-                            bus.Params[i].Value = pv;
+                        bus.Params[i].Value = _sim.TryPeekLastResponse(defs[i].Query, out var pv) ? pv : "—";
                 }
             }
 
@@ -476,8 +483,7 @@ namespace FTS_Simulator.ViewModels
         private void RefreshAnalogGroup(ObservableCollection<TelecomParamVm> channels, (string Label, string Query)[] defs)
         {
             for (int i = 0; i < defs.Length && i < channels.Count; i++)
-                if (_sim.TryPeekLastResponse(defs[i].Query, out var v))
-                    channels[i].Value = FormatAnalog(v);
+                channels[i].Value = _sim.TryPeekLastResponse(defs[i].Query, out var v) ? FormatAnalog(v) : "—";
         }
 
         // The simulator answers in native SCPI scientific notation (e.g. "+1.23456780E+00"),

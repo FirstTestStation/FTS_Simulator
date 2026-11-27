@@ -1,3 +1,4 @@
+using System.Windows;
 using System.Windows.Controls;
 
 namespace FTS_Simulator.Views
@@ -8,5 +9,7 @@ namespace FTS_Simulator.Views
         {
             InitializeComponent();
         }
+        private void SelectInstrument_Click(object sender, RoutedEventArgs e) =>
+          InstrumentPicker.Show((Button)sender, "DMM");
     }
 }

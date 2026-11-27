@@ -42,11 +42,12 @@ namespace SimulatorApp
         public Handshake Handshake { get; set; } = Handshake.None;
         public string NewLine { get; set; } = "\n";
 
-        /// <summary>True when the loaded XML sets PromptAfterQueries="true" on &lt;Protocol&gt;: the instrument
-        /// answers a query with its value line AND then the success prompt on a second line
-        /// (Fluke 8808A: "ADC\r\n=>\r\n"). SerialSimServer then sends the prompt after queries too.
-        /// Default false: most instruments answer a query with one line only.</summary>
-        public bool PromptAfterQueries { get; private set; }
+        /// <summary>
+        /// Set via PromptAfterQueries="true" on &lt;Protocol&gt;. For instruments (Fluke 8808A) whose drivers
+        /// wait for the success prompt ("=>") after a query's value as well as after a write.
+        /// Read by SerialSimServer.Start().
+        /// </summary>
+        public bool PromptAfterQueries { get; set; } = false;
 
         /// <summary>Simulator-side COM port, if set via the "port" attribute on the XML root.</summary>
         public string? DefaultPort { get; private set; }
@@ -88,16 +89,39 @@ namespace SimulatorApp
         private Dictionary<string, string?> _commandLinks = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
         private Dictionary<string, string?> _queryValues = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
 
+        // Optional Format="..." attribute of a Pair: .NET custom numeric format applied to the value a
+        // setting command stores for its query, so the readback has the real instrument's number
+        // format (e.g. Format="+0.00000E+000;-0.00000E+000": "TIM:SCAL 10E-3" is read back as
+        // +1.00000E-002). Values that are not numbers (ON, CH1, INF ...) are stored unchanged.
+        private Dictionary<string, string> _queryFormats = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        // Commands whose Pair has ResetState="true" (typically *RST): like a real instrument returning to
+        // its factory settings, every value stored by earlier setting commands is forgotten, so queries
+        // answer their XML default again. Opt-in per Pair; stored *SAV slots and ARB memories are kept.
+        private HashSet<string> _resetCommands = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        // Pair with Join="q1;q2;q3": the answer to that query is the answers to q1, q2 and q3, read at the
+        // moment of the query and joined with ';' (e.g. Tektronix CURSor:VBArs? = units;position1;position2),
+        // so it is always consistent with the individual settings, whatever was just written.
+        private Dictionary<string, string[]> _joinQueries = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+
+        private string ApplyQueryFormat(string commandKey, string value)
+        {
+            if (!_queryFormats.TryGetValue(commandKey, out string? format)) return value;
+            return double.TryParse(value, System.Globalization.NumberStyles.Float,
+                       System.Globalization.CultureInfo.InvariantCulture, out double d)
+                ? d.ToString(format, System.Globalization.CultureInfo.InvariantCulture)
+                : value;
+        }
+
         // Optional second state updated by the same command, from the Pair attributes
         // Query2/QueryValue2 (e.g. RANGE n also sets AUTO? to 0, since a fixed range
         // switches auto-range off on the real instrument).
         private Dictionary<string, (string Query, string Value)> _secondaryLinks = new Dictionary<string, (string Query, string Value)>(StringComparer.OrdinalIgnoreCase);
 
-        // Bit-flag links (Pair attributes BitQuery / SetBit / ClearBit): a command sets and/or clears bits of a
-        // status word that a query returns as a decimal sum, e.g. Fluke 8808A MOD? (REL = 32, HOLD = 4, ...).
-        // _bitMemory keeps the current word per query so several modifiers add up (dB + REL = 40).
+        // BitQuery / SetBit / ClearBit: a command that switches bits of a status word on or off, e.g. the 8808A's REL sets
+        // bit 32 of MOD? and RELCLR clears it. The word is the numeric answer of the query (0 until a command touches it).
         private Dictionary<string, (string Query, int Set, int Clear)> _bitLinks = new Dictionary<string, (string Query, int Set, int Clear)>(StringComparer.OrdinalIgnoreCase);
-        private Dictionary<string, int> _bitMemory = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
         private List<PatternRule> _patternRules = new List<PatternRule>();
         private Dictionary<string, string> _patternMemory = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -467,9 +491,11 @@ namespace SimulatorApp
                 _dynamicMemory.Clear();
                 _lastRealResponses.Clear();
                 _queryValues.Clear();
+                _queryFormats.Clear();
+                _resetCommands.Clear();
+                _joinQueries.Clear();
                 _secondaryLinks.Clear();
                 _bitLinks.Clear();
-                _bitMemory.Clear();
                 _patternRules.Clear();
                 _patternMemory.Clear();
                 _arbUserSlots.Clear();
@@ -479,7 +505,6 @@ namespace SimulatorApp
                 _bankReverse.Clear();
                 _minResponseDelayMs = 0;
                 _maxResponseDelayMs = 0;
-                PromptAfterQueries = false;
 
                 // The root tag name is no longer hardcoded (DmmSimulator, InstrumentSimulator, etc.)
                 var root = doc.Root;
@@ -513,7 +538,8 @@ namespace SimulatorApp
                     if (Enum.TryParse(protocol.Attribute("StopBits")?.Value, out StopBits s)) StopBits = s;
                     if (Enum.TryParse(protocol.Attribute("Handshake")?.Value, out Handshake h)) Handshake = h;
 
-                    PromptAfterQueries = string.Equals(protocol.Attribute("PromptAfterQueries")?.Value, "true", StringComparison.OrdinalIgnoreCase);
+                    PromptAfterQueries = string.Equals(
+                        protocol.Attribute("PromptAfterQueries")?.Value, "true", StringComparison.OrdinalIgnoreCase);
 
                     string? nl = protocol.Attribute("NewLine")?.Value;
                     if (!string.IsNullOrEmpty(nl))
@@ -529,8 +555,15 @@ namespace SimulatorApp
                     string? res = pair.Attribute("response")?.Value;
                     string? queryAttr = pair.Attribute("Query")?.Value?.Trim().ToUpper();
                     string? queryValue = pair.Attribute("QueryValue")?.Value?.Trim();
+                    string? queryFormat = pair.Attribute("Format")?.Value;
 
                     if (string.IsNullOrEmpty(cmd)) continue;
+                    if (!string.IsNullOrEmpty(queryFormat)) _queryFormats[cmd!] = queryFormat!;
+                    if (string.Equals(pair.Attribute("ResetState")?.Value, "true", StringComparison.OrdinalIgnoreCase))
+                        _resetCommands.Add(cmd!);
+                    string? joinAttr = pair.Attribute("Join")?.Value;
+                    if (!string.IsNullOrWhiteSpace(joinAttr))
+                        _joinQueries[cmd!] = joinAttr.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
                     _responses[cmd] = res;
                     count++;
@@ -546,10 +579,9 @@ namespace SimulatorApp
                     string? bitQueryAttr = pair.Attribute("BitQuery")?.Value?.Trim().ToUpper();
                     if (!string.IsNullOrEmpty(bitQueryAttr))
                     {
-                        int.TryParse(pair.Attribute("SetBit")?.Value, out int setMask);
-                        int.TryParse(pair.Attribute("ClearBit")?.Value, out int clearMask);
-                        string bitQueryKey = bitQueryAttr!.Contains("?") ? bitQueryAttr : bitQueryAttr + "?";
-                        _bitLinks[cmd] = (bitQueryKey, setMask, clearMask);
+                        int.TryParse(pair.Attribute("SetBit")?.Value, out int setBits);
+                        int.TryParse(pair.Attribute("ClearBit")?.Value, out int clearBits);
+                        _bitLinks[cmd] = (bitQueryAttr!.Contains("?") ? bitQueryAttr : bitQueryAttr + "?", setBits, clearBits);
                     }
 
                     if (!string.IsNullOrEmpty(queryAttr))
@@ -710,6 +742,26 @@ namespace SimulatorApp
         // memory before any later part queries it); only response text from parts
         // that are themselves queries is kept, joined with ';' like a real instrument's
         // compound-query reply.
+        private long _lastExternalTicks;
+
+        /// <summary>UTC time of the last command received from the real SCPI master (null until one arrives).
+        /// Internal calls (GetFullResponse) from the UI do not count.</summary>
+        public DateTime? LastExternalCommandUtc
+        {
+            get
+            {
+                long t = System.Threading.Volatile.Read(ref _lastExternalTicks);
+                return t == 0 ? (DateTime?)null : new DateTime(t, DateTimeKind.Utc);
+            }
+        }
+
+        /// <summary>Forgets what TryPeekLastResponse remembers (the values the master last set or received), e.g. once the master
+        /// is considered disconnected. Does not touch the instrument's own state (relays, settings...).</summary>
+        public void ClearLastResponses()
+        {
+            lock (_stateLock) _lastRealResponses.Clear();
+        }
+
         /// <summary>Entry point for a real incoming SCPI command (from the serial
         /// port / socket listener) — applies the configured simulated response
         /// delay, then returns GetFullResponse(command) unchanged. Internal code
@@ -718,6 +770,7 @@ namespace SimulatorApp
         /// doesn't accumulate a delay per internal sub-query.</summary>
         public ResponseData GetFullResponseForExternalCommand(string command)
         {
+            System.Threading.Volatile.Write(ref _lastExternalTicks, DateTime.UtcNow.Ticks);   // the real master is alive
             int max = _maxResponseDelayMs; // read once — LoadConfig can change these between calls
             int min = _minResponseDelayMs;
             if (max > 0)
@@ -734,15 +787,16 @@ namespace SimulatorApp
             if (string.IsNullOrWhiteSpace(command))
                 return new ResponseData { Text = "", SendPrompt = false };
 
+            // A leading ':' (as in "CALC:FUNC NULL;:CALC:STAT ON") only means "start from the root".
             if (!command.Contains(';'))
-                return GetFullResponseSingle(command);
+                return GetFullResponseSingle(command.TrimStart(':'));
 
             var responses = new List<string>();
             bool sendPrompt = false;
 
             foreach (var part in command.Split(';'))
             {
-                string trimmedPart = part.Trim();
+                string trimmedPart = part.Trim().TrimStart(':');
                 if (trimmedPart.Length == 0) continue;
 
                 var sub = GetFullResponseSingle(trimmedPart);
@@ -784,7 +838,7 @@ namespace SimulatorApp
         // so it can never drift out of sync with a stale value of its own.
         // Example: some drivers query "FUNC1?" for a dual-display DMM's primary
         // function, while this simulator's XML only defines the bare "FUNC?".
-        private static readonly Dictionary<string, string> FullCommandAliases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        internal static readonly Dictionary<string, string> FullCommandAliases = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
             ["FUNC1?"] = "FUNC?",
             ["MEAS1?"] = "MEAS?",
@@ -837,6 +891,17 @@ namespace SimulatorApp
             bool shouldSendExtraPrompt = false;
             bool isQuery = upperCmd.Contains("?");
 
+            // CASE -3: ResetState command (e.g. *RST): forget the stored settings first, so the Pair's own
+            // QueryValue (e.g. OPER:COND? = 8) is stored again right after by the normal flow below.
+            if (!isQuery && _resetCommands.Contains(upperCmd))
+            {
+                _dynamicMemory.Clear();
+                _lastRealResponses.Clear();
+            }
+
+            // Status-word bits (BitQuery / SetBit / ClearBit), e.g. REL -> MOD? gets bit 32.
+            if (!isQuery) ApplyBitLinks(upperCmd);
+
             // CASE -2: latched OVP trip — answers the trip query and forces the output state OFF,
             // taking priority over the external interceptor, live overrides and dynamic memory.
             if (isQuery && TryHandleOvpTripQuery(upperCmd, out string? ovpEarly))
@@ -887,6 +952,12 @@ namespace SimulatorApp
                 responseText = ovpTripResponse;
                 shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt);
             }
+            // CASE A.2: joined query (Join="q1;q2;q3")
+            else if (isQuery && _joinQueries.TryGetValue(upperCmd, out string[]? joinParts))
+            {
+                responseText = string.Join(";", joinParts!.Select(q => (GetFullResponse(q).Text ?? "").Trim()));
+                shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt);
+            }
             // CASE A: Dynamic memory — last set value takes priority for queries
             else if (isQuery && _dynamicMemory.TryGetValue(upperCmd, out string? learned))
             {
@@ -914,7 +985,7 @@ namespace SimulatorApp
                     else
                     {
                         string[] parts = upperCmd.Split(' ');
-                        linkedValue = parts.Length > 1 ? StripUnit(parts[1].Trim()) : upperCmd;
+                        linkedValue = parts.Length > 1 ? ApplyQueryFormat(upperCmd, StripUnit(parts[1].Trim())) : upperCmd;
                     }
 
                     _dynamicMemory[queryKey!] = linkedValue;
@@ -927,9 +998,6 @@ namespace SimulatorApp
                     _lastRealResponses[queryKey!] = linkedValue;
                     ApplySecondaryLink(upperCmd);
                 }
-
-                if (!isQuery)
-                    ApplyBitLink(upperCmd);
 
                 shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt)
                                         && responseText != SuccessPrompt;
@@ -985,7 +1053,7 @@ namespace SimulatorApp
                         {
                             int spaceIdx = upperCmd.IndexOf(' ');
                             linkedValue = spaceIdx >= 0
-                                ? StripUnit(upperCmd.Substring(spaceIdx + 1).Trim())
+                                ? ApplyQueryFormat(prefixMatch, StripUnit(upperCmd.Substring(spaceIdx + 1).Trim()))
                                 : upperCmd;
                         }
 
@@ -996,8 +1064,6 @@ namespace SimulatorApp
                         _lastRealResponses[queryKey!] = linkedValue;
                         ApplySecondaryLink(prefixMatch);
                     }
-
-                    ApplyBitLink(prefixMatch);
 
                     shouldSendExtraPrompt = !string.IsNullOrEmpty(SuccessPrompt)
                                             && responseText != SuccessPrompt;
@@ -1243,19 +1309,25 @@ namespace SimulatorApp
             return m.Success ? m.Groups[1].Value : value;
         }
 
-        /// <summary>Applies the optional BitQuery/SetBit/ClearBit of a Pair: sets and clears bits of the status
-        /// word returned by BitQuery (decimal sum), so several modifiers can be active at once.</summary>
-        private void ApplyBitLink(string commandKey)
+        /// <summary>Sets / clears the bits of the Pair's BitQuery word: (word | SetBit) &amp; ~ClearBit. The command is matched as
+        /// written first ("RELSET 0.1"), then by its first word ("RELSET 0.5" -> "RELSET").</summary>
+        private void ApplyBitLinks(string upperCmd)
         {
-            if (!_bitLinks.TryGetValue(commandKey, out var link)) return;
+            if (_bitLinks.Count == 0) return;
 
-            _bitMemory.TryGetValue(link.Query, out int word);
-            word = (word | link.Set) & ~link.Clear;
-            _bitMemory[link.Query] = word;
+            if (!_bitLinks.TryGetValue(upperCmd, out var link))
+            {
+                int space = upperCmd.IndexOf(' ');
+                if (space <= 0 || !_bitLinks.TryGetValue(upperCmd.Substring(0, space), out link)) return;
+            }
 
-            string text = word.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            _dynamicMemory[link.Query] = text;
-            _lastRealResponses[link.Query] = text;
+            int word = 0;
+            if (_dynamicMemory.TryGetValue(link.Query, out var current))
+                int.TryParse(current, System.Globalization.NumberStyles.Integer, System.Globalization.CultureInfo.InvariantCulture, out word);
+
+            string next = ((word | link.Set) & ~link.Clear).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            _dynamicMemory[link.Query] = next;
+            _lastRealResponses[link.Query] = next;
         }
 
         /// <summary>Applies the optional Query2/QueryValue2 of a Pair: the same command

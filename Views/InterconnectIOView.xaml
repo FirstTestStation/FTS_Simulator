@@ -166,17 +166,13 @@
                     <TextBlock Text="{Binding Label}" FontFamily="Consolas" FontWeight="Bold" FontSize="11"
                                Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,4"/>
                     <ItemsControl ItemsSource="{Binding Bits}">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <StackPanel Orientation="Horizontal"/>
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <StackPanel Width="42" Margin="1,0" HorizontalAlignment="Center">
+                                <!-- One row per bit: B# | dot | IN/OUT badge | signal name -->
+                                <StackPanel Orientation="Horizontal" Margin="0,1">
                                     <TextBlock Text="{Binding Bit, StringFormat='B{0}'}" FontFamily="Consolas" FontSize="8"
-                                               Foreground="#FFAAAAAA" HorizontalAlignment="Center"/>
-                                    <Ellipse Width="8" Height="8" Margin="0,2" HorizontalAlignment="Center">
+                                               Foreground="#FFAAAAAA" Width="16" VerticalAlignment="Center"/>
+                                    <Ellipse Width="8" Height="8" Margin="0,0,5,0" VerticalAlignment="Center">
                                         <Ellipse.Style>
                                             <Style TargetType="Ellipse" BasedOn="{StaticResource ContactDot}">
                                                 <Style.Triggers>
@@ -189,7 +185,7 @@
                                     </Ellipse>
                                     <!-- Direction badge: IN (blue) vs OUT (orange), same crossover/reversed
                                          color convention used for relay banks. -->
-                                    <Border Width="28" Height="12" CornerRadius="2" HorizontalAlignment="Center" Margin="0,1">
+                                    <Border Width="28" Height="12" CornerRadius="2" VerticalAlignment="Center" Margin="0,0,5,0">
                                         <Border.Style>
                                             <Style TargetType="Border">
                                                 <Setter Property="Background" Value="#FF2A4A6A"/>
@@ -216,8 +212,8 @@
                                             </TextBlock.Style>
                                         </TextBlock>
                                     </Border>
-                                    <TextBlock Text="{Binding Signal.Name}" FontFamily="Consolas" FontSize="6" Foreground="#FF999999"
-                                               HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Signal.Name}" FontFamily="Consolas" FontSize="7" Foreground="#FF999999"
+                                               MinWidth="50" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
@@ -248,7 +244,7 @@
              driven by COM:INITIALIZE:ENABLE/DISABLE <bus> sent from the real SCPI
              master, reflected here via COM:INITIALIZE:STATUS? <bus>. -->
         <DataTemplate x:Key="TelecomBusTemplate">
-            <Border Background="#FF242424" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="3" Padding="6" Margin="0,2">
+            <Border Background="#FF242424" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="3" Padding="6" Margin="2">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <Ellipse Width="8" Height="8" Margin="0,0,5,0">
@@ -285,20 +281,24 @@
 
         <!-- One analog readout row (ADC channel, VSYS, TEMP, or a PWR block value). -->
         <DataTemplate x:Key="AnalogChannelTemplate">
-            <StackPanel Orientation="Horizontal" Margin="0,1">
+            <Grid Margin="0,1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="AnalogLabel"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
                 <TextBlock Text="{Binding Label}" FontFamily="Consolas" FontSize="8"
-                           Foreground="#FF888888" Width="62"/>
-                <TextBlock Text="{Binding Value}" FontFamily="Consolas" FontSize="8" FontWeight="Bold"
+                           Foreground="#FF888888" Margin="0,0,6,0"/>
+                <TextBlock Grid.Column="1" Text="{Binding Value}" FontFamily="Consolas" FontSize="8" FontWeight="Bold"
                            Foreground="#FF7EC8FF"/>
-            </StackPanel>
+            </Grid>
         </DataTemplate>
 
         <!-- Named GPIO row (populated only from SignalMap — no generic D0.0-D3.7 grid anymore).
              These pins are bidirectional on the real board, hence the IN/OUT badge, same
              color convention as the digital port bit ladder. -->
         <DataTemplate x:Key="NamedGpioTemplate">
-            <StackPanel Margin="2" HorizontalAlignment="Center">
-                <Ellipse Width="10" Height="10" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Margin="0,1,10,1">
+                <Ellipse Width="8" Height="8" Margin="0,0,5,0" VerticalAlignment="Center">
                     <Ellipse.Style>
                         <Style TargetType="Ellipse">
                             <Setter Property="Fill" Value="#FF2A2A2A"/>
@@ -310,7 +310,7 @@
                         </Style>
                     </Ellipse.Style>
                 </Ellipse>
-                <Border Width="28" Height="12" CornerRadius="2" HorizontalAlignment="Center" Margin="0,2,0,0">
+                <Border Width="28" Height="12" CornerRadius="2" VerticalAlignment="Center" Margin="0,0,5,0">
                     <Border.Style>
                         <Style TargetType="Border">
                             <Setter Property="Background" Value="#FF2A4A6A"/>
@@ -337,151 +337,191 @@
                         </TextBlock.Style>
                     </TextBlock>
                 </Border>
-                <TextBlock Text="{Binding Name}" FontFamily="Consolas" FontSize="9" Foreground="#FF888888" HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding Name}" FontFamily="Consolas" FontSize="8" Foreground="#FF888888" VerticalAlignment="Center"/>
             </StackPanel>
         </DataTemplate>
     </UserControl.Resources>
 
     <StackPanel>
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="INTERCONNECTIO" Style="{StaticResource PanelTitle}"/>
+            <!-- Same look as the GENERATOR / scope titles, but no instrument selection: no arrows, not clickable. -->
+            <Button Content="INTERCONNECTIO" Margin="0,0,6,2"
+                    VerticalAlignment="Center" FontSize="12" Padding="10,2"
+                    IsHitTestVisible="False" Focusable="False" IsTabStop="False"
+                    Style="{StaticResource SelectInstrumentButton}"/>
             <TextBlock Text="{Binding ModelName, StringFormat='  {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
             <TextBlock Text="{Binding Port, StringFormat=' · {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
         </StackPanel>
 
-        <Grid Margin="0,4,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="220"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-
-            <!-- Left: named GPIO + 5V UUT + fault controls -->
-            <StackPanel Grid.Column="0" Margin="0,0,8,0">
-                <Border Style="{StaticResource LcdDisplay}">
+        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+            <!-- GPIO column first: pin list, 5V UUT and ERROR LED -->
+            <StackPanel VerticalAlignment="Top">
+                <Border Style="{StaticResource LcdDisplay}" Margin="3">
                     <StackPanel>
                         <TextBlock Text="GPIO" Style="{StaticResource RackLabel}" Margin="0,0,0,2"/>
+                        <!-- Pins listed top to bottom; flows into a second column when the list is longer than MaxHeight -->
                         <ItemsControl ItemsSource="{Binding NamedGpios}" ItemTemplate="{StaticResource NamedGpioTemplate}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <UniformGrid Columns="3"/>
+                                    <WrapPanel Orientation="Vertical" MaxHeight="130"/>
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
                         </ItemsControl>
                     </StackPanel>
                 </Border>
 
-                <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
-                    <TextBlock Text="5V UUT" Style="{StaticResource RackLabel}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                    <Ellipse Width="14" Height="14">
-                        <Ellipse.Style>
-                            <Style TargetType="Ellipse">
-                                <Setter Property="Fill" Value="#FF2A2A2A"/>
+                <!-- 5V UUT: display that lights green when the 5 V supply to the UUT is on -->
+                <Border Margin="3,4,3,0" Padding="8,4" CornerRadius="3" BorderThickness="1" HorizontalAlignment="Stretch">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="#FF2A2A2A"/>
+                            <Setter Property="BorderBrush" Value="#FF3A3A3A"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding OutputOn}" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource LcdGreen}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock Text="5V UUT" FontFamily="Consolas" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#FF888888"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding OutputOn}" Value="True">
-                                        <Setter Property="Fill" Value="{StaticResource LcdGreen}"/>
+                                        <Setter Property="Foreground" Value="#FF101010"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </Ellipse.Style>
-                    </Ellipse>
-                </StackPanel>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
 
-                <!-- Error LED, driven by SYSTEM:LED:ERROR ON/OFF <-> SYSTEM:LED:ERROR? -->
-                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                    <TextBlock Text="ERROR LED" Style="{StaticResource RackLabel}" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                    <Ellipse Width="14" Height="14">
-                        <Ellipse.Style>
-                            <Style TargetType="Ellipse">
-                                <Setter Property="Fill" Value="#FF2A2A2A"/>
+                <!-- Error LED, driven by SYSTEM:LED:ERROR ON/OFF <-> SYSTEM:LED:ERROR?: lights red -->
+                <Border Margin="3,4,3,0" Padding="8,4" CornerRadius="3" BorderThickness="1" HorizontalAlignment="Stretch">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="#FF2A2A2A"/>
+                            <Setter Property="BorderBrush" Value="#FF3A3A3A"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ErrorLedOn}" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource FaultRed}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock Text="ERROR LED" FontFamily="Consolas" FontSize="10" FontWeight="Bold" HorizontalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#FF888888"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding ErrorLedOn}" Value="True">
-                                        <Setter Property="Fill" Value="{StaticResource FaultRed}"/>
+                                        <Setter Property="Foreground" Value="White"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
-                        </Ellipse.Style>
-                    </Ellipse>
-                </StackPanel>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
             </StackPanel>
 
-            <!-- Right: digital ports (bit ladder), named power relays / OC, relay bank ladders -->
-            <StackPanel Grid.Column="1" Orientation="Horizontal">
-                <ItemsControl ItemsSource="{Binding DigitalPorts}" ItemTemplate="{StaticResource DigitalPortTemplate}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <UniformGrid Columns="1"/>
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                </ItemsControl>
+            <!-- GPIO | PORT 0 | PORT 1 side by side, each with its pins listed vertically -->
+            <ItemsControl ItemsSource="{Binding DigitalPorts}" ItemTemplate="{StaticResource DigitalPortTemplate}" VerticalAlignment="Top">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
 
-                <StackPanel Margin="3">
-                    <Border Background="#FF1E1E1E" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="4" Padding="6">
-                        <StackPanel>
-                            <TextBlock Text="UTILITY RELAYS" FontFamily="Consolas" FontWeight="Bold" FontSize="11"
-                                       Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,4"/>
-                            <ItemsControl ItemsSource="{Binding PowerRelays}" ItemTemplate="{StaticResource NamedRelayTemplate}"/>
-                        </StackPanel>
-                    </Border>
-
-                    <Border Background="#FF1E1E1E" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,3,0,0">
-                        <StackPanel>
-                            <TextBlock Text="OPEN COLLECTOR" FontFamily="Consolas" FontWeight="Bold" FontSize="11"
-                                       Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,4"/>
-                            <ItemsControl ItemsSource="{Binding OcRelays}" ItemTemplate="{StaticResource NamedRelayTemplate}"/>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-
-                <ItemsControl ItemsSource="{Binding RelayBanks}" ItemTemplate="{StaticResource RelayBankTemplate}">
-                    <ItemsControl.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <UniformGrid Rows="1"/>
-                        </ItemsPanelTemplate>
-                    </ItemsControl.ItemsPanel>
-                </ItemsControl>
-
-                <Border Background="#FF1E1E1E" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="4" Padding="6" Margin="3"
-                        VerticalAlignment="Top">
+            <!-- Named power relays / OC, relay bank ladders -->
+            <StackPanel Margin="3">
+                <Border Background="#FF1E1E1E" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="4" Padding="6">
                     <StackPanel>
-                        <TextBlock Text="TELECOM" FontFamily="Consolas" FontWeight="Bold" FontSize="11"
+                        <TextBlock Text="UTILITY RELAYS" FontFamily="Consolas" FontWeight="Bold" FontSize="11"
                                    Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,4"/>
-                        <ItemsControl ItemsSource="{Binding TelecomBuses}" ItemTemplate="{StaticResource TelecomBusTemplate}"/>
+                        <ItemsControl ItemsSource="{Binding PowerRelays}" ItemTemplate="{StaticResource NamedRelayTemplate}"/>
                     </StackPanel>
                 </Border>
 
-                <Border Background="#FF1E1E1E" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="4" Padding="6" Margin="3"
-                        VerticalAlignment="Top">
+                <Border Background="#FF1E1E1E" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="4" Padding="6" Margin="0,3,0,0">
                     <StackPanel>
-                        <TextBlock Text="ANALOG" FontFamily="Consolas" FontWeight="Bold" FontSize="11"
+                        <TextBlock Text="OPEN COLLECTOR" FontFamily="Consolas" FontWeight="Bold" FontSize="11"
                                    Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                        <ItemsControl ItemsSource="{Binding OcRelays}" ItemTemplate="{StaticResource NamedRelayTemplate}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
 
-                        <Border Background="#FF242424" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="3" Padding="6" Margin="0,0,0,3">
+            <ItemsControl ItemsSource="{Binding RelayBanks}" ItemTemplate="{StaticResource RelayBankTemplate}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="1"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+
+
+            <!-- TELECOM: the buses on 2 columns -->
+            <Border Background="#FF1E1E1E" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="4" Padding="6" Margin="3"
+                    VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="TELECOM" Style="{StaticResource RackLabel}" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                    <ItemsControl ItemsSource="{Binding TelecomBuses}" ItemTemplate="{StaticResource TelecomBusTemplate}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- ANALOG on 2 columns: ADC over DAC on the left, POWER on the right -->
+            <Border Background="#FF1E1E1E" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="4" Padding="6" Margin="3"
+                    VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="ANALOG" Style="{StaticResource RackLabel}" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Grid.Row="0" Grid.Column="0" Background="#FF242424" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="3" Padding="6" Margin="0,0,3,3">
                             <StackPanel>
                                 <TextBlock Text="ADC" FontFamily="Consolas" FontWeight="Bold" FontSize="9"
                                            Foreground="#FFCCCCCC" HorizontalAlignment="Center" Margin="0,0,0,2"/>
-                                <ItemsControl ItemsSource="{Binding AdcChannels}" ItemTemplate="{StaticResource AnalogChannelTemplate}"/>
+                                <ItemsControl ItemsSource="{Binding AdcChannels}" ItemTemplate="{StaticResource AnalogChannelTemplate}" Grid.IsSharedSizeScope="True"/>
                             </StackPanel>
                         </Border>
 
-                        <Border Background="#FF242424" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="3" Padding="6" Margin="0,0,0,3">
+                        <Border Grid.Row="1" Grid.Column="0" Background="#FF242424" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="3" Padding="6" Margin="0,0,3,0">
                             <StackPanel>
                                 <TextBlock Text="DAC" FontFamily="Consolas" FontWeight="Bold" FontSize="9"
                                            Foreground="#FFCCCCCC" HorizontalAlignment="Center" Margin="0,0,0,2"/>
-                                <ItemsControl ItemsSource="{Binding DacChannels}" ItemTemplate="{StaticResource AnalogChannelTemplate}"/>
+                                <ItemsControl ItemsSource="{Binding DacChannels}" ItemTemplate="{StaticResource AnalogChannelTemplate}" Grid.IsSharedSizeScope="True"/>
                             </StackPanel>
                         </Border>
 
-                        <Border Background="#FF242424" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="3" Padding="6">
+                        <!-- POWER: a single column of channels, like the SERIAL bus -->
+                        <Border Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Background="#FF242424" BorderBrush="#FF3A3A3A" BorderThickness="1" CornerRadius="3" Padding="6" Margin="3,0,0,0"
+                                VerticalAlignment="Top">
                             <StackPanel>
                                 <TextBlock Text="POWER" FontFamily="Consolas" FontWeight="Bold" FontSize="9"
                                            Foreground="#FFCCCCCC" HorizontalAlignment="Center" Margin="0,0,0,2"/>
-                                <ItemsControl ItemsSource="{Binding PowerChannels}" ItemTemplate="{StaticResource AnalogChannelTemplate}"/>
+                                <ItemsControl ItemsSource="{Binding PowerChannels}" ItemTemplate="{StaticResource AnalogChannelTemplate}" Grid.IsSharedSizeScope="True"/>
                             </StackPanel>
                         </Border>
-                    </StackPanel>
-                </Border>
-            </StackPanel>
-        </Grid>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
 
     </StackPanel>
 </UserControl>

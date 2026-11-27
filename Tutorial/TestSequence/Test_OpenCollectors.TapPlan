@@ -2,7 +2,7 @@
 <TestPlan type="OpenTap.TestPlan">
   <Steps>
     <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="37044715-acab-4fe9-9b13-381628038a65" OpenTap.Visibility="Visible">
-      <Name Metadata="Step Name">Tuturial #3: OpenCollectors</Name>
+      <Name Metadata="Step Name">Tutorial #3: OpenCollectors</Name>
       <ChildTestSteps>
         <TestStep type="OpenTap.Plugins.BasicSteps.SequenceStep" Id="9aa1fcc9-060d-4a89-8dbe-a2baf6725202">
           <Name Metadata="Step Name">0.1 Reset InterconnectIO Module</Name>
@@ -766,31 +766,31 @@
           <ChildTestSteps>
             <TestStep type="FTS_PSU.PsuSetOutput" Id="e289ef72-ff27-4aed-8083-16296c504201">
               <Psu Source="OpenTap.InstrumentSettings">PSU</Psu>
-              <ChannelName>(default)</ChannelName>
               <SetVoltageRange>false</SetVoltageRange>
-              <VoltageRangeName>(no change)</VoltageRangeName>
+              <VoltageRangeAlias></VoltageRangeAlias>
               <SetVoltage>true</SetVoltage>
               <Voltage>6</Voltage>
               <SetCurrent>true</SetCurrent>
               <Current>1</Current>
+              <ChannelAlias></ChannelAlias>
               <Name Metadata="Step Name">PSU Set Output</Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_PSU.PsuOutputControl" Id="bfd12164-c5d2-4d88-ab76-111623deee47">
               <Psu Source="OpenTap.InstrumentSettings">PSU</Psu>
-              <ChannelName>(default)</ChannelName>
               <OutputState>Enable</OutputState>
               <VerifyState>true</VerifyState>
+              <ChannelAlias></ChannelAlias>
               <Name Metadata="Step Name">PSU Output Control</Name>
               <ChildTestSteps />
             </TestStep>
             <TestStep type="FTS_DMM.DmmFunction" Id="576be83e-194c-41df-adee-652034d4ce01">
               <Dmm Source="OpenTap.InstrumentSettings">DMM</Dmm>
               <TargetDisplay>Primary</TargetDisplay>
-              <Function>DC Volt</Function>
-              <SelectedRange>20V</SelectedRange>
-              <SelectedSpeed>Medium</SelectedSpeed>
-              <SelectedTrigger>Internal</SelectedTrigger>
+              <FunctionAlias>DCVolt</FunctionAlias>
+              <RangeAlias>10V-20V</RangeAlias>
+              <SpeedAlias>Medium</SpeedAlias>
+              <TriggerAlias>Internal</TriggerAlias>
               <Name Metadata="Step Name">DMM Function</Name>
               <ChildTestSteps />
             </TestStep>

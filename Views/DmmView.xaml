@@ -7,8 +7,12 @@
 
     <StackPanel>
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="MULTIMETER" Style="{StaticResource PanelTitle}"/>
-            <TextBlock Text="{Binding ModelName, StringFormat='  {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
+            <!-- The panel title is the button: click it to pick another DMM model (opens the model menu). -->
+            <Button Content="MULTIMETER  ⇄" ToolTip="Select instrument" Margin="0,0,6,2"
+                    VerticalAlignment="Center" FontSize="12" Padding="10,2"
+                    Click="SelectInstrument_Click"
+                    Style="{StaticResource SelectInstrumentButton}"/>
+            <TextBlock Text="{Binding ModelName}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
             <TextBlock Text="{Binding Port, StringFormat=' · {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
         </StackPanel>
 

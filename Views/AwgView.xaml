@@ -1,10 +1,19 @@
 <UserControl x:Class="FTS_Simulator.Views.AwgView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Titles and values in two colours (same as the scope panel) -->
+        <SolidColorBrush x:Key="FieldLabelBrush" Color="#FF6FA8DC"/>
+        <SolidColorBrush x:Key="FieldValueBrush" Color="#FFFFE08A"/>
+    </UserControl.Resources>
     <StackPanel>
         <StackPanel Orientation="Horizontal">
-            <TextBlock Text="GENERATOR" Style="{StaticResource PanelTitle}"/>
-            <TextBlock Text="{Binding ModelName, StringFormat='  {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
+            <!-- The panel title is the button: click it to pick another AWG model (opens the model menu). -->
+            <Button Content="GENERATOR  ⇄" ToolTip="Select instrument" Margin="0,0,6,2"
+                    VerticalAlignment="Center" FontSize="12" Padding="10,2"
+                    Click="SelectInstrument_Click"
+                    Style="{StaticResource SelectInstrumentButton}"/>
+            <TextBlock Text="{Binding ModelName}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
             <TextBlock Text="{Binding Port, StringFormat=' · {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
         </StackPanel>
         <ItemsControl ItemsSource="{Binding Channels}">
@@ -17,27 +26,88 @@
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
-                    <Border Background="#FF262626" CornerRadius="4" Padding="6" Margin="0,3,6,3">
+                    <Border Background="#FF262626" CornerRadius="4" Padding="5" Margin="0,2,6,2">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="{Binding Name}" Foreground="White" FontWeight="Bold" FontFamily="Consolas" FontSize="11" Width="34" VerticalAlignment="Center"/>
-                                <TextBlock Text="{Binding Shape}" Style="{StaticResource RackLabel}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="{Binding ShapeText}" Style="{StaticResource RackLabel}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <TextBlock Text="{Binding OutputOn, StringFormat='OUT={0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding LoadText, StringFormat='LOAD {0}'}" Style="{StaticResource RackLabel}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                             </StackPanel>
 
-                            <Border Style="{StaticResource LcdDisplay}" Margin="0,4,0,4">
-                                <Polyline Points="{Binding Preview}" Stroke="{StaticResource LcdGreen}" StrokeThickness="1.3" Width="280" Height="60"/>
+                            <Border Style="{StaticResource LcdDisplay}" Margin="0,3,0,3">
+                                <!-- 200 x 48 screen with an 8 x 4 graticule (25 px x 12 px per division, same as
+                                     AwgViewModel.DivisionsX / DivisionsY). One division = VoltsPerDiv, so the
+                                     waveform height gives the amplitude and its centre the offset. -->
+                                <!-- The 200 x 48 drawing area (units of AwgViewModel.W / H) is scaled to the width of the panel,
+                                     so the screen fills the space on the right; MaxWidth keeps it reasonable on very wide windows. -->
+                                <Viewbox Stretch="Uniform" StretchDirection="Both" MaxWidth="420">
+                                <Grid Width="200" Height="48">
+                                    <Grid.Background>
+                                        <DrawingBrush Viewport="0,0,25,12" ViewportUnits="Absolute" TileMode="Tile" Opacity="0.25">
+                                            <DrawingBrush.Drawing>
+                                                <GeometryDrawing>
+                                                    <GeometryDrawing.Pen>
+                                                        <Pen Brush="{StaticResource LcdGreen}" Thickness="0.6"/>
+                                                    </GeometryDrawing.Pen>
+                                                    <GeometryDrawing.Geometry>
+                                                        <GeometryGroup>
+                                                            <LineGeometry StartPoint="0,0" EndPoint="25,0"/>
+                                                            <LineGeometry StartPoint="0,0" EndPoint="0,12"/>
+                                                        </GeometryGroup>
+                                                    </GeometryDrawing.Geometry>
+                                                </GeometryDrawing>
+                                            </DrawingBrush.Drawing>
+                                        </DrawingBrush>
+                                    </Grid.Background>
+                                    <!-- outer frame and brighter centre axes (0 V line and time axis centre) -->
+                                    <Rectangle Stroke="{StaticResource LcdGreen}" StrokeThickness="0.6" Opacity="0.25"/>
+                                    <Line X1="0" Y1="24" X2="200" Y2="24" Stroke="{StaticResource LcdGreen}" StrokeThickness="0.8" Opacity="0.5"/>
+                                    <Line X1="100" Y1="0" X2="100" Y2="48" Stroke="{StaticResource LcdGreen}" StrokeThickness="0.8" Opacity="0.5"/>
+                                    <Polyline Points="{Binding Preview}" Stroke="{StaticResource LcdGreen}" StrokeThickness="1.3"/>
+                                    <TextBlock Text="{Binding VoltsPerDiv, StringFormat='{}{0:G3} V/div'}" Foreground="{StaticResource LcdGreen}"
+                                               FontFamily="Consolas" FontSize="9" Opacity="0.7"
+                                               HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="2,0,0,1"/>
+                                </Grid>
+                                </Viewbox>
                             </Border>
 
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding Frequency, StringFormat='F {0:F0}Hz'}" Style="{StaticResource RackLabel}" Margin="0,0,10,0"/>
-                                <TextBlock Text="{Binding Amplitude, StringFormat='A {0:F2}V'}" Style="{StaticResource RackLabel}" Margin="0,0,10,0"/>
+                                <TextBlock Text="{Binding Frequency, StringFormat='F {0:F0}Hz'}" Style="{StaticResource RackLabel}" Margin="0,0,6,0"/>
+                                <TextBlock Text="{Binding Amplitude, StringFormat='A {0:F2}V'}" Style="{StaticResource RackLabel}" Margin="0,0,6,0"/>
                                 <TextBlock Text="{Binding Offset, StringFormat='Off {0:F2}V'}" Style="{StaticResource RackLabel}"/>
                             </StackPanel>
+
+                            <!-- Active ARB waveform: name, points and where it is stored. Hidden when the output is not an ARB signal. -->
+                            <TextBlock Style="{StaticResource RackLabel}" TextWrapping="Wrap" MaxWidth="200" Margin="0,2,0,0">
+                                <TextBlock.Visibility>
+                                    <Binding Path="IsArb">
+                                        <Binding.Converter>
+                                            <BooleanToVisibilityConverter/>
+                                        </Binding.Converter>
+                                    </Binding>
+                                </TextBlock.Visibility>
+                                <Run Text="ARB file: " Foreground="{StaticResource FieldLabelBrush}"/><Run Text="{Binding ArbInfo, Mode=OneWay}" Foreground="{StaticResource FieldValueBrush}"/>
+                            </TextBlock>
                         </StackPanel>
                     </Border>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+
+        <!-- User waveform memory (33120A: 4 slots; AFG1000: USER1..4). Hidden when the model has none. -->
+        <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding ArbMemoryText}" Value="">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
+            <TextBlock Text="User memory: " Style="{StaticResource RackLabel}" Foreground="{StaticResource FieldLabelBrush}"/>
+            <TextBlock Text="{Binding ArbMemoryText, Mode=OneWay}" Style="{StaticResource RackLabel}" Foreground="{StaticResource FieldValueBrush}"/>
+        </StackPanel>
     </StackPanel>
 </UserControl>

@@ -29,14 +29,15 @@
   <Dut name="Demo_board" />
 
   <Instruments>
-    <Instrument role="AWG"           model="Keysight_33120A"      xmlProfile="Keysight_33120A-Sim.xml"      enabled="false" />
-    <Instrument role="AWG"           model="Tektronix_AFG1000"    xmlProfile="Tektronix_AFG1000-Sim.xml"    enabled="true" />
-    <Instrument role="DMM"           model="Fluke_8808A"          xmlProfile="Fluke_8808A-Sim.xml"          enabled="false" />
-    <Instrument role="DMM"           model="Keysight_34401A"      xmlProfile="Keysight_34401A-Sim.xml"      enabled="true" />
+    <Instrument role="AWG"           model="Keysight_33120A"      xmlProfile="Keysight_33120A-Sim.xml"      enabled="true" />
+    <Instrument role="AWG"           model="Tektronix_AFG1000"    xmlProfile="Tektronix_AFG1000-Sim.xml"    enabled="false" />
+    <Instrument role="DMM"           model="Fluke_8808A"          xmlProfile="Fluke_8808A-Sim.xml"          enabled="true" />
+    <Instrument role="DMM"           model="Keysight_34401A"      xmlProfile="Keysight_34401A-Sim.xml"      enabled="false" />
     <Instrument role="PSU"           model="Keysight_E3644A"      xmlProfile="Keysight_E3644A-Sim.xml"      enabled="true" />
-	<Instrument role="PSU"           model="Tektronix_PWS4205"    xmlProfile="Tektronix_PWS4205-Sim.xml"  	enabled="false" />
-	<Instrument role="PSU"           model="Rigol_DP821"          xmlProfile="Rigol_DP821-Sim.xml"  		enabled="false" />
+	  <Instrument role="PSU"           model="Tektronix_PWS4205"    xmlProfile="Tektronix_PWS4205-Sim.xml"  	enabled="false" />
+	  <Instrument role="PSU"           model="Rigol_DP821"          xmlProfile="Rigol_DP821-Sim.xml"  		enabled="false" />
     <Instrument role="Scope"         model="Tektronix_TBS1052B"   xmlProfile="Tektronix_TBS1052B-Sim.xml"   enabled="true" />
+    <Instrument role="Scope"         model="Keysight_EDUX1052A"   xmlProfile="Keysight_EDUX1052A-Sim.xml"   enabled="false" />
     <Instrument role="InterconnectIO" model="InterconnectIO_800-1010" xmlProfile="InterconnectIO-Sim.xml"  enabled="true" />
   </Instruments>
 

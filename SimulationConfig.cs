@@ -10,7 +10,7 @@ namespace FTS_Simulator
     public record InstrumentConfig(string Role, string Model, string XmlProfile, string Port, bool Enabled);
 
     /// <summary>
-    /// Reads SimulationSetup.xml (see Instrument/SimulationSetup.xml) to resolve which
+    /// Reads SimulationSetup.xml (see Instruments/SimulationSetup.xml) to resolve which
     /// instrument profile(s) are currently enabled, so ViewModels and the serial host
     /// don't hardcode a model/file name. "role" values match the OpenTAP instrument
     /// type: Scope / Dmm / Psu / Awg / InterconnectIO.
@@ -26,7 +26,7 @@ namespace FTS_Simulator
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, InstrumentFolder, SetupFileName);
 
         // Any other root-level config file (e.g. SignalMap.xml), resolved next to the
-        // exe, not inside Instrument/. If SignalMap.xml was moved into Instrument/ as
+        // exe, not inside Instruments/. If SignalMap.xml was moved into Instruments/ as
         // well, add InstrumentFolder to this Path.Combine.
         public static string ResolveConfigPath(string fileName) =>
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
@@ -61,7 +61,7 @@ namespace FTS_Simulator
         public static List<InstrumentConfig> LoadEnabledInstruments() =>
             LoadAllInstruments().Where(i => i.Enabled).ToList();
 
-        // Full path to a profile file inside Instrument/, from its file name alone.
+        // Full path to a profile file inside Instruments/, from its file name alone.
         public static string ResolveProfilePath(string xmlProfileFileName) =>
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, InstrumentFolder, xmlProfileFileName);
 
@@ -76,6 +76,21 @@ namespace FTS_Simulator
                 throw new InvalidOperationException($"No enabled '{role}' instrument found in {SetupFileName}.");
 
             return ResolveProfilePath(entry.XmlProfile);
+        }
+
+        // Enables the given model of a role and disables the other models of that role,
+        // then saves SimulationSetup.xml (comments and indentation are preserved).
+        public static void SelectInstrument(string role, string model)
+        {
+            var doc = XDocument.Load(SetupPath, LoadOptions.PreserveWhitespace);
+
+            foreach (var e in doc.Root!.Element("Instruments")!.Elements("Instrument")
+                .Where(e => string.Equals((string?)e.Attribute("role"), role, StringComparison.OrdinalIgnoreCase)))
+            {
+                e.SetAttributeValue("enabled", (string?)e.Attribute("model") == model ? "true" : "false");
+            }
+
+            doc.Save(SetupPath, SaveOptions.DisableFormatting);
         }
     }
 }
