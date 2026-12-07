@@ -1,4 +1,4 @@
-; FTS_Simulator — Windows installer script (Inno Setup)
+; FTS_Simulator - Windows installer script (Inno Setup)
 ; ============================================================================
 ; Requires Inno Setup 6: https://jrsoftware.org/isdl.php
 ; Build:  1) Set <Version> in the .csproj (single source of truth for the version)
@@ -39,7 +39,7 @@ AppPublisherURL={#MyAppURL}
 AppSupportURL={#MyAppURL}
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-DefaultDirName={autopf}\{#MyAppName}
+DefaultDirName={autopf}\FTS_Simulator
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 ; Per-machine by default (Program Files, needs admin); switch to "auto" or
@@ -47,7 +47,7 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 OutputDir=Installer
 OutputBaseFilename=FTS_Simulator_Setup_{#MyAppVersion}
-SetupIconFile=Themes\FtsSim.ico
+SetupIconFile=Themes\FtsSimulator.ico
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -59,6 +59,13 @@ Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+
+[Dirs]
+; The simulator rewrites SimulationSetup.xml in the install folder (instrument
+; switching) and writes session logs, so normal users need modify rights.
+; Program Files only grants Users read/execute by default.
+Name: "{app}"; Permissions: users-modify
+Name: "{app}\Logs"; Permissions: users-modify
 
 [Files]
 ; Everything dotnet publish produced: exe, dll, .deps.json, .runtimeconfig.json,
@@ -74,6 +81,10 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+
+[UninstallDelete]
+; Log files are created after install, so the uninstaller does not know them.
+Type: filesandordirs; Name: "{app}\Logs"
 
 [Code]
 // .NET 9 Desktop Runtime check - the installer only carries the app itself

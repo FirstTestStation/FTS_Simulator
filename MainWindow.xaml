@@ -5,7 +5,7 @@
         xmlns:vm="clr-namespace:FTS_Simulator.ViewModels"
         xmlns:local="clr-namespace:FTS_Simulator"
         Title="Instrument Rack Simulator" Height="1024" Width="1470"
-        Icon="Themes/FtsSim.ico"
+        Icon="Themes/FtsSimulator.ico"
         Background="#FF1A1A1A" WindowStartupLocation="CenterScreen">
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>

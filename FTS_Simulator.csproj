@@ -8,7 +8,7 @@
     <RootNamespace>FTS_Simulator</RootNamespace>
     <AssemblyName>FTS_Simulator</AssemblyName>
     <LangVersion>latest</LangVersion>
-    <ApplicationIcon>Themes\FtsSim.ico</ApplicationIcon>
+    <ApplicationIcon>Themes\FtsSimulator.ico</ApplicationIcon>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <!-- Embedded as a WPF resource so MainWindow.xaml's Icon="Themes/FtsSim.ico" resolves at runtime -->
-    <Resource Include="Themes\FtsSim.ico" />
+    <Resource Include="Themes\FtsSimulator.ico" />
   </ItemGroup>
 
   <ItemGroup>

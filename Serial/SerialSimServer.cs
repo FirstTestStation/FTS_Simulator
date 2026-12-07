@@ -206,9 +206,9 @@ namespace SimulatorApp
                     prefixLength--;
                 }
 
-                string prefix = Encoding.ASCII.GetString(_rxBuffer.GetRange(0, prefixLength).ToArray()).Trim();
-                string suffix = Encoding.ASCII.GetString(
-                    _rxBuffer.GetRange(payloadEnd, lfAfterBlock - payloadEnd).ToArray()).TrimEnd('\r').Trim();
+                string prefix = BytesToCommandText(_rxBuffer.GetRange(0, prefixLength).ToArray());
+                string suffix = BytesToCommandText(
+                    _rxBuffer.GetRange(payloadEnd, lfAfterBlock - payloadEnd).ToArray());
 
                 // Preserve any SCPI text after the block (for example ;*OPC?).
                 command = suffix.Length == 0
@@ -228,9 +228,20 @@ namespace SimulatorApp
             if (textLength > 0 && _rxBuffer[textLength - 1] == (byte)'\r')
                 textLength--;
 
-            command = Encoding.ASCII.GetString(_rxBuffer.GetRange(0, textLength).ToArray()).Trim();
+            command = BytesToCommandText(_rxBuffer.GetRange(0, textLength).ToArray());
             _rxBuffer.RemoveRange(0, lfIndex + 1);
             return true;
+        }
+
+        /// <summary>
+        /// Converts the text part of a message (never a binary payload) to a command string.
+        /// NUL bytes are dropped: a client opening the port can emit a stray 0x00 before its
+        /// first command, and string.Trim() does not remove it, so "\0*IDN?" would not match.
+        /// </summary>
+        private static string BytesToCommandText(byte[] bytes)
+        {
+            byte[] clean = bytes.Where(b => b != 0x00).ToArray();
+            return Encoding.ASCII.GetString(clean).Trim();
         }
 
         private int IndexOfByte(byte value, int startIndex)

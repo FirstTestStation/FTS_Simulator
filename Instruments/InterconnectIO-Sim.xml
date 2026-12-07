@@ -39,13 +39,16 @@
   <Pair command="*SRE?"   response="0" />
   <Pair command="*SRE 0"  response="" Query="*SRE?" QueryValue="0" />
   <Pair command="*STB?"   response="0" />
-  <Pair command="*TST?"   response="0" />
+  <Pair command="*TST?"   response="OK" />
   <Pair command="*WAI"    response="" />
 
   <!-- ── System / errors ─────────────────────────────────────────────── -->
   <Pair command="SYSTEM:ERROR?"       response="0,&quot;No error&quot;" />
   <Pair command="SYSTEM:ERROR:NEXT?"  response="0,&quot;No error&quot;" />
   <Pair command="SYSTEM:ERROR:COUNT?" response="0" />
+  <Pair command="SYST:ERR:COUN?"      response="0" />
+  <Pair command="SYST:ERR?"           response="0,&quot;No error&quot;" />
+  <Pair command="SYST:ERR:NEXT?"      response="0,&quot;No error&quot;" />
   <Pair command="SYSTEM:VERSION?"     response="1999.0" />
 
   <!-- ── STATus registers (simulated static values) ────────────────── -->
@@ -134,7 +137,7 @@
   <Pair command="ANALOG:DAC:SAVE" response="" />
   <Pair command="ANALOG:ADC0:VOLT?" response="{RAND}" />
   <Pair command="ANALOG:ADC1:VOLT?" response="{RAND}" />
-  <Pair command="ANALOG:ADC:VSYS?"  response="+3.30000000E+00" />
+  <Pair command="ANALOG:ADC:VSYS?"  response="+5.00000000E+00" />
   <Pair command="ANALOG:ADC:TEMP?"  response="+2.50000000E+01" />
   <Pair command="ANALOG:PWR:VOLT?"  response="{RAND}" />
   <Pair command="ANALOG:PWR:SHUNT?" response="{RAND}" />
@@ -143,7 +146,7 @@
   <Pair command="ANALOG:PWR:CAL"    response="" />
 
   <!-- ── System: outputs, UUT power, Pico slaves, config ──────────────── -->
-  <Pair command="SYSTEM:DEVICE:VERSION?" response="1.0,1.0,1.0,1.0" />
+  <Pair command="SYSTEM:DEVICE:VERSION?" response="1.1,1.1,1.1,1.1" />
   <Pair command="SYSTEM:BEEPER" response="" />
 
   <Pair command="SYSTEM:LED:ERROR 0"   response="" Query="SYSTEM:LED:ERROR?" QueryValue="0" />
@@ -171,6 +174,8 @@
   <Pair command="CFG:WRITE:EEPROM:DEFAULT" response="" />
   <Pair command="CFG:READ:EEPROM:FULL?"    response="partnumber=500-1000-010,serialnumber=00001" />
   <Pair command="CFG:READ:EEPROM:STR?"     response="500-1000-010" />
+  <Pair command="CFG:READ:EEPROM:STR? PARTNUMBER" response="500-1010" />
+  <Pair command="CFG:READ:EEPROM:STR? TEST"       response="CFGTEST" />
 
   <!-- ══════════════════════════════════════════════════════════════════
        ADDRESSABLE COMMANDS (device/pin/port/channel encoded in the command)

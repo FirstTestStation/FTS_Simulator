@@ -105,6 +105,24 @@
   <Pair command="FSK:FREQ" Query="FSK:FREQ?"/>
   <Pair command="FSK:FREQ?" response="2000"/>
 
+  <!-- AM / FM / FSK internal source, function, frequency, rate -->
+  <Pair command="AM:SOUR" Query="AM:SOUR?"/>
+  <Pair command="AM:SOUR?" response="BOTH"/>
+  <Pair command="AM:INT:FUNC" Query="AM:INT:FUNC?"/>
+  <Pair command="AM:INT:FUNC?" response="SIN"/>
+  <Pair command="AM:INT:FREQ" Query="AM:INT:FREQ?"/>
+  <Pair command="AM:INT:FREQ?" response="100"/>
+
+  <Pair command="FM:INT:FUNC" Query="FM:INT:FUNC?"/>
+  <Pair command="FM:INT:FUNC?" response="SIN"/>
+  <Pair command="FM:INT:FREQ" Query="FM:INT:FREQ?"/>
+  <Pair command="FM:INT:FREQ?" response="10"/>
+
+  <Pair command="FSK:SOUR" Query="FSK:SOUR?"/>
+  <Pair command="FSK:SOUR?" response="INT"/>
+  <Pair command="FSK:INT:RATE" Query="FSK:INT:RATE?"/>
+  <Pair command="FSK:INT:RATE?" response="10"/>
+
   <!-- Pulse duty cycle / phase -->
   <Pair command="PULS:DCYC" Query="PULS:DCYC?"/>
   <Pair command="PULS:DCYC?" response="50"/>
