@@ -821,10 +821,21 @@ namespace FTS_Simulator.ViewModels
 
             // Release only what this pass did NOT re-connect / re-register. Compared without the
             // trailing '+'/'-' because "DMM+" and "DMM-" resolve to the same probe terminal.
+            // The '-' side of a bare Scope/Dmm pin is reference-only (see ConnectOrBindReader): it
+            // never connects anything, so it must neither keep its '+' partner alive (otherwise an
+            // open-wire fault on e.g. SCOPE_CH1+ is ignored because "GND -> SCOPE_CH1-" is still
+            // applied) nor be released on its own.
             static string Bare(string pin) => pin.Trim().TrimEnd('+', '-');
+            static bool IsReferenceSide(string pin) => pin.TrimEnd().EndsWith("-", StringComparison.Ordinal);
             foreach (var to in previousTargets)
-                if (!_appliedWireTargets.Any(n => string.Equals(Bare(n), Bare(to), StringComparison.OrdinalIgnoreCase)))
+            {
+                if (IsReferenceSide(to)) continue;
+                bool stillApplied = _appliedWireTargets.Any(n =>
+                    !IsReferenceSide(n) &&
+                    string.Equals(Bare(n), Bare(to), StringComparison.OrdinalIgnoreCase));
+                if (!stillApplied)
                     DisconnectPin(to);
+            }
 
             var currentCommands = CollectRegisteredCommands();
             foreach (var cmd in previousCommands)
